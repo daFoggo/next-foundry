@@ -27,7 +27,8 @@ Shared components live in `packages/ui/src/components`. Apps import them from `@
   "name": "badge",
   "type": "registry:ui",
   "title": "Badge",
-  "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["utils"],
   "files": [
     {
       "path": "../../packages/ui/src/components/badge.tsx",
@@ -55,4 +56,4 @@ pnpm dlx shadcn@latest add https://<docs-origin>/r/button.json
 
 Set `NEXT_PUBLIC_REGISTRY_URL` for the docs build so the command shown by `ComponentPreview` uses your deployed origin. Without it the command uses `http://localhost:3002`.
 
-> The component files import `cn` from the `cn` package or from `@workspace/ui/lib/utils`. A consuming project must provide a `cn` helper at the path its `components.json` names, or adjust the import after install.
+> The component files import `cn` from `@workspace/ui/lib/utils`. Every item depends on the `utils` registry item (the `cn` helper built on `clsx` and `tailwind-merge`), so it installs with them. A consuming project whose `components.json` maps `utils` elsewhere may need to adjust the import after install.
