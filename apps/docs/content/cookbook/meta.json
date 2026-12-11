@@ -1,0 +1,10 @@
+{
+  "title": "Cookbook",
+  "pages": [
+    "index",
+    "add-a-feature",
+    "add-an-auth-provider",
+    "add-a-ui-component",
+    "theme-tokens"
+  ]
+}

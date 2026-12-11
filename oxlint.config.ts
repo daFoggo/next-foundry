@@ -3,6 +3,7 @@ import { defineConfig } from "oxlint"
 import {
   appImportBans,
   appSyntax,
+  designSyntax,
   uiImportBans,
 } from "./lint/design-system.mjs"
 
@@ -97,6 +98,15 @@ export default defineConfig({
       rules: {
         "rs/no-restricted-syntax": restrictedSyntax(appSyntax),
         "no-restricted-imports": restrictedImports(appImportBans),
+      },
+    },
+    {
+      // The docs site is English only, has no [locale] routing and its examples are literal UI: skip the
+      // locale-message rules and the next-intl navigation bans; keep the design-syntax and UI import bans.
+      files: ["apps/docs/**/*.{ts,tsx}"],
+      rules: {
+        "rs/no-restricted-syntax": restrictedSyntax(designSyntax),
+        "no-restricted-imports": restrictedImports(uiImportBans),
       },
     },
     {

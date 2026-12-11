@@ -1,0 +1,58 @@
+---
+title: Add a UI component
+description: Add a shared component and publish it through the shadcn registry.
+---
+
+Shared components live in `packages/ui/src/components`. Apps import them from `@workspace/ui/components/<name>`. This site builds the same files into a [shadcn registry](https://ui.shadcn.com/docs/registry), so other projects can install a component with one command.
+
+## Add the component
+
+1. Add the component with the shadcn CLI from `packages/ui`, which has a `components.json`:
+
+   ```bash
+   cd packages/ui
+   pnpm dlx shadcn@latest add <component>
+   ```
+
+2. Import Base UI primitives only inside `packages/ui`. Apps never import `@base-ui/react`.
+3. Add an example at `apps/docs/registry/examples/<name>.tsx` with a default export, and register it in `apps/docs/registry/examples/index.ts`.
+4. Add a page at `apps/docs/content/components/<name>.mdx` that renders `<ComponentPreview name="<name>" />`, and list it in that folder's `meta.json`.
+
+## Publish it to the registry
+
+`apps/docs/registry.json` lists one item per component. Add an item with the component's file, its npm `dependencies` and its `registryDependencies`:
+
+```json
+{
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+  "files": [
+    {
+      "path": "../../packages/ui/src/components/badge.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}
+```
+
+Build the registry:
+
+```bash
+pnpm --filter docs registry:build
+```
+
+The command runs `shadcn build` and writes one JSON file per item to `apps/docs/public/r/`. The docs site serves them at `/r/<name>.json`. `pnpm --filter docs build` runs it first, and Git ignores the output.
+
+## Install from the registry
+
+In a project that has a `components.json`:
+
+```bash
+pnpm dlx shadcn@latest add https://<docs-origin>/r/button.json
+```
+
+Set `NEXT_PUBLIC_REGISTRY_URL` for the docs build so the command shown by `ComponentPreview` uses your deployed origin. Without it the command uses `http://localhost:3002`.
+
+> The component files import `cn` from the `cn` package or from `@workspace/ui/lib/utils`. A consuming project must provide a `cn` helper at the path its `components.json` names, or adjust the import after install.

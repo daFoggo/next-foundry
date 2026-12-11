@@ -11,3 +11,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - lucide-react@1.90.0
+  - fumadocs-mdx@16.1.2

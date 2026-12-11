@@ -1,0 +1,40 @@
+---
+title: Add an auth provider
+description: Register a new sign-in method behind the provider seam.
+---
+
+The dashboard selects one registered provider at startup through `AUTH_PROVIDER`. The auth core in `@workspace/auth` never imports a provider, so an app bundles only the providers it registers. The full reference is the [auth providers standard](/standards/auth-providers).
+
+## Use a provider that exists
+
+Register the providers the app needs in `apps/dashboard/config/auth.ts`:
+
+```ts
+import { resolveAuth } from "@workspace/auth/provider"
+import { keycloak, oidc } from "@workspace/auth/providers/oidc"
+import { jwt } from "@workspace/auth/providers/jwt"
+
+export const auth = resolveAuth([keycloak, oidc, jwt])
+```
+
+Then set `AUTH_PROVIDER` to `oidc`, `keycloak` or `jwt`, and supply that provider's variables (for example `AUTH_ISSUER`, `AUTH_CLIENT_ID` and `AUTH_CLIENT_SECRET`). The standard lists every variable. Each provider validates its own variables at startup.
+
+## Write a new provider
+
+1. Create `packages/auth/src/providers/<id>/` and add a Zod schema for its variables.
+2. Register the definition with `defineAuthProvider({ id, schema, create })`.
+3. For a token backend, return an engine from `create`. The engine calls the identity provider and verifies access tokens. The core manages the session cookies and the refresh in `proxy.ts`.
+4. For a service that owns its session (Better Auth, Auth.js, Clerk), return the `custom` branch of `AuthBackend`. Implement `custom.getProvider(options)` and `custom.updateSession(request, options)`.
+5. Export the definition from `src/providers/<id>/provider.ts`. The `./providers/*` entry in `packages/auth/package.json` exposes it as `@workspace/auth/providers/<id>`.
+6. Import it in `config/auth.ts` and add it to the list passed to `resolveAuth`.
+
+## Rules that bind a provider
+
+- Verify JWT access tokens locally. Opaque tokens are unsupported.
+- Give every identity provider call a timeout.
+- Refresh tokens only in `proxy.ts`.
+- Use `AuthError.expected` to mark which errors are safe to show.
+
+## Check
+
+Test valid and missing configuration, session verification, and the sign-in and sign-out flows. Test refresh if the provider supports it. Then run `pnpm check`.
