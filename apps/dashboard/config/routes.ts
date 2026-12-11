@@ -1,6 +1,5 @@
 export const HOME_PATH = "/"
 export const INVOICES_PATH = "/invoices"
-export const FORBIDDEN_PATH = "/forbidden"
 
 export const SIGN_IN_PATH = "/sign-in"
 export const OAUTH_CALLBACK_PATH = "/auth/callback"
