@@ -1,0 +1,10 @@
+{
+  "language": {
+    "label": "Ngôn ngữ",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "theme": {
+    "toggle": "Đổi giao diện"
+  }
+}

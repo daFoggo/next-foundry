@@ -1,7 +1,14 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
-  "globalPassThroughEnv": ["NODE_ENV", "NEXT_PHASE", "SKIP_ENV_VALIDATION"],
+  "globalPassThroughEnv": [
+    "NODE_ENV",
+    "NEXT_PHASE",
+    "SKIP_ENV_VALIDATION",
+    "CI",
+    "BASE_URL",
+    "E2E_PORT"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

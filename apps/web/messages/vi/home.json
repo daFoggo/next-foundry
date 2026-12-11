@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "Xây dựng trên nền tảng vững chắc",
+    "description": "Next Foundry là bộ khởi đầu cho ứng dụng Next.js thực tế: có kiểu dữ liệu, đa ngôn ngữ và sẵn sàng triển khai."
+  },
+  "hero": {
+    "eyebrow": "Bộ khởi đầu mở",
+    "title": "Xây dựng trên nền tảng vững chắc",
+    "description": "Nền tảng trung lập cho ứng dụng Next.js: định tuyến, đa ngôn ngữ và dữ liệu SEO đã sẵn sàng.",
+    "primary": "Mở bảng điều khiển",
+    "secondary": "Tìm hiểu thêm"
+  },
+  "features": {
+    "title": "Bạn nhận được gì",
+    "items": {
+      "typed": {
+        "title": "Có kiểu dữ liệu từ đầu đến cuối",
+        "description": "TypeScript nghiêm ngặt, được kiểm tra và định dạng sau mỗi thay đổi."
+      },
+      "localized": {
+        "title": "Đa ngôn ngữ ngay từ đầu",
+        "description": "Mọi chuỗi nằm trong bộ thông điệp, bằng tiếng Anh và tiếng Việt."
+      },
+      "fast": {
+        "title": "Nhanh theo mặc định",
+        "description": "Trang được dựng sẵn khi build và gửi rất ít mã phía client."
+      }
+    }
+  }
+}
