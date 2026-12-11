@@ -6,12 +6,12 @@ Command: `npx shadcn@latest init --preset b2 --template next --monorepo --rtl --
 
 - Scaffold from shadcn. Its `npm install` failed (404 on `eslint-scope`), so the project was moved to pnpm 12.14 by hand: `pnpm-workspace.yaml`, `workspace:*` deps, `packageManager`, no `package-lock.json`.
 - Next.js 16.4.6 -> 16.5.1 (npm `latest`, 2026-12-11). 16.5 post: https://nextjs.org/blog/next-16-5
-- Added `button` with `shadcn add`; it did not write its dependencies, so `class-variance-authority`, `cn`, `radix-ui` were added to `packages/ui/package.json` by hand.
+- Added `button` with `shadcn add`; it did not write its dependencies, so `class-variance-authority`, `cn`, `@base-ui/react` were added to `packages/ui/package.json` by hand.
 - Verified: `turbo run lint typecheck build` passes (4 + 1 tasks).
 
 ## Things to know
 
-- Preset `b2` resolved to `style: radix-nova`, `iconLibrary: lucide`. It is Radix, not Base UI.
+- Preset `b2` first resolved to `radix-nova`. Switched to `base-nova` (Base UI) by editing `components.json` and re-adding `button`.
 - `apps/web/next.config.ts` still has `transpilePackages: ["@workspace/ui"]`; the old repo rule says Turbopack does not need it.
 - No `minimumReleaseAge` in `pnpm-workspace.yaml` (16.5.1 is under 48 h old). Add it back once the version ages.
 - Next.js security release scheduled 2026-12-15: https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026
