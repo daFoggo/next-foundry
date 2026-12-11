@@ -1,3 +1,9 @@
+---
+title: Writing standard
+description: How to write docs, READMEs, reports and commit text.
+group: standards
+---
+
 # Documentation writing standard
 
 Use this standard for next-foundry docs, README files, reports, slides, commits, and pull request descriptions.

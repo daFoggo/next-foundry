@@ -1,42 +1,29 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs"
-import path from "node:path"
 import { describe, expect, it } from "vitest"
 
-// Crawls the prerendered pages of `next build`: run `pnpm test` (it builds first).
-const root = path.join(process.cwd(), ".next/server/app")
-
-function htmlFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) return htmlFiles(full)
-    return entry.name.endsWith(".html") ? [full] : []
-  })
-}
-
-// A catch-all index (`standards/[[...slug]].html`) answers its parent URL (`/standards`).
-const route = (file: string) =>
-  "/" +
-  path
-    .relative(root, file)
-    .replaceAll("\\", "/")
-    .replace(/\.html$/, "")
-    .replace(/\/\[\[\.\.\.slug\]\]$/, "")
+import { pages, root } from "./pages"
+import { existsSync } from "node:fs"
 
 describe("built pages", () => {
   it("has built pages", () => {
     expect(existsSync(root), "run `next build` before the link test").toBe(true)
   })
 
-  const pages = new Map(
-    htmlFiles(root)
-      .filter((file) => /^\/(en|vi)(\/|$)/.test(route(file)))
-      .map((file) => [route(file), readFileSync(file, "utf8")])
-  )
-
   it("renders both locales", () => {
     expect([...pages.keys()]).toEqual(
-      expect.arrayContaining(["/en", "/vi", "/vi/docs/components/button"])
+      expect.arrayContaining([
+        "/en",
+        "/vi",
+        "/vi/blocks/login-form",
+        "/en/engineering/adding-a-feature",
+      ])
     )
+  })
+
+  it("does not publish the debt list or the work notes", () => {
+    const published = [...pages.keys()].filter((route) =>
+      /\/(debt|work)(\/|$)/.test(route)
+    )
+    expect(published).toEqual([])
   })
 
   it("links only to pages and anchors that exist", () => {

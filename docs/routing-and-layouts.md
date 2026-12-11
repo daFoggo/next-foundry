@@ -1,3 +1,9 @@
+---
+title: Routing and layouts
+description: Route segments, layouts, parallel and intercepting routes.
+group: architecture
+---
+
 # Routing, layouts, and route segments
 
 The dashboard owns authenticated routes. The public site owns public pages. See [internationalization](internationalization.md) for locale prefixes and [data fetching](data-fetching.md) for request-time rendering.

@@ -1,0 +1,27 @@
+---
+title: Login form
+description: Thẻ đăng nhập với trường email, mật khẩu và nút gửi rộng hết chiều ngang.
+---
+
+<ComponentPreview name="login-form" />
+
+## Nguồn gốc và giấy phép
+
+- Nguồn gốc: bố cục `login-01` của [shadcn/ui blocks](https://ui.shadcn.com/blocks).
+- Giấy phép: MIT.
+
+## Những gì đã đổi khi viết lại
+
+- Viết lại từ bố cục, không sao chép: một thẻ, hai trường, một nút.
+- Chỉ dựng trên các primitive của `@workspace/ui`.
+- Bỏ nút mạng xã hội và liên kết đăng ký, vì block không chứa route.
+- Nút gửi dùng `h-10` nên mục tiêu cảm ứng cao 40 px.
+
+## Primitive đã dùng
+
+`Button`, `Card`, `Field` và `Input` từ `@workspace/ui/components/*`.
+
+## Liên quan
+
+- Luật: [luật Fitts](/design/principles/fitts-law).
+- Pattern: [Pattern](/design/patterns).

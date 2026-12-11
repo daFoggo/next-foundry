@@ -1,0 +1,15 @@
+---
+title: Design system
+description: The tokens and the theme that every screen shares.
+---
+
+A design system gives every screen the same small set of decisions: color roles, type scale, spacing and radius. A screen uses a role, such as "muted text" or "border", and never a raw color. Changing the role changes every screen, in light and in dark.
+
+## Rules
+
+- Name a color by its role, not by its hue.
+- Define each role once for light and once for dark.
+- Use one spacing scale and one type scale. Do not add a size for one screen.
+- Keep text contrast at 4.5:1 or higher against its background.
+
+The code that holds the tokens is in [change theme tokens](/engineering/change-theme-tokens).

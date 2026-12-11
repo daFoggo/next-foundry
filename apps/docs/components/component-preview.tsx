@@ -7,16 +7,16 @@ import { cacheLife } from "next/cache"
 import { CopyButton } from "@/components/copy-button"
 import { PreviewTabs } from "@/components/preview-tabs"
 import { siteUrl } from "@/lib/site"
-import { examples, type ExampleName } from "@/registry/examples"
+import { blocks, type BlockName } from "@/registry/blocks"
 
-export async function ComponentPreview({ name }: { name: ExampleName }) {
+export async function ComponentPreview({ name }: { name: BlockName }) {
   "use cache"
   // The source file only changes with a deploy.
   cacheLife("max")
 
-  const Example = examples[name]
+  const Example = blocks[name]
   const source = await readFile(
-    path.join(process.cwd(), "registry/examples", `${name}.tsx`),
+    path.join(process.cwd(), "registry/blocks", `${name}.tsx`),
     "utf8"
   )
   const code = await highlight(source, {

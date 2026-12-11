@@ -1,3 +1,9 @@
+---
+title: Internationalization
+description: Locale routing, UI text and formatting.
+group: architecture
+---
+
 # Internationalization
 
 Both apps use next-intl. English is the default locale. Vietnamese is available under `/vi`.
@@ -24,10 +30,10 @@ Format `issuedAt` with the active locale and a consistent time zone. Format invo
 
 ## Docs site
 
-`apps/docs` uses next-intl for UI text, with one `messages/<locale>.json` file per locale, and the Fumadocs loader for page content. It differs from the other apps in three ways.
+`apps/docs` follows the same rules with three differences.
 
 - Every URL carries its locale (`/en`, `/vi`), and `/` redirects to `/en`.
 - A page without a `.vi.mdx` twin shows the English page. The files in `docs/` are English only.
 - The locale comes from the `next/root-params` getter, so pages stay static.
 
-See [add a language](../apps/docs/content/cookbook/add-a-language.mdx).
+To add a language to the docs site, follow [add a locale](add-a-locale.md).

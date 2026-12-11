@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { routing } from "@/i18n/routing"
 import { siteUrl } from "@/lib/site"
 
-/** hreflang alternates for one page; `path` has no locale prefix (`/docs/components`, or `` for home). */
+/** hreflang alternates for one page; `path` has no locale prefix (`/blocks`, or `` for home). */
 export function alternates(locale: string, path = ""): Metadata {
   const url = (code: string) => `${siteUrl}/${code}${path}`
   return {

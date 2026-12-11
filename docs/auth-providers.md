@@ -1,3 +1,9 @@
+---
+title: Auth providers
+description: The registered providers, their rules and the Keycloak methods.
+group: architecture
+---
+
 # Auth providers
 
 The dashboard selects one registered provider at startup. The implementation and provider definitions live in `@workspace/auth`. Each provider validates its own environment variables.
@@ -63,13 +69,4 @@ An app bundles the provider modules it imports. The auth core does not import pr
 - Use `AuthError.expected` to decide which auth errors are safe to show. Keep internal addresses in server logs and use generic browser messages.
 - A token that does not fit one cookie (4096 bytes with name and attributes) is stored in numbered chunks (`<name>.0`, `<name>.1`) and read back transparently. Browsers also cap the total cookies per site, so still keep token claims small.
 
-## Adding a provider
-
-1. Create `packages/auth/src/providers/<id>/`. Add the Zod schema for the provider's variables.
-2. Register the definition with `defineAuthProvider({ id, schema, create })`. Use relative imports inside the package.
-3. For a token backend, return an engine from `create`. The engine handles provider calls and access-token verification. The core manages the session cookies and proxy refresh.
-4. For a service that owns its session, such as Better Auth, Auth.js, or Clerk, return the `custom` branch of `AuthBackend`. Implement `custom.getProvider(options)` to supply the `AuthProvider` contract and `custom.updateSession(request, options)` to handle the proxy step.
-5. Export the definition from `src/providers/<id>/provider.ts`. The `./providers/*` entry in `packages/auth/package.json` exposes it as `@workspace/auth/providers/<id>`. Import it in the app and add it to the list passed to `resolveAuth`.
-6. Test valid and missing configuration, session verification, and the supported sign-in and sign-out flows. Test refresh if the provider supports it.
-
-A provider can move to a separate package later with the same registration contract.
+To write a provider, follow [add an auth provider](add-an-auth-provider.md).

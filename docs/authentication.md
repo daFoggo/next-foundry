@@ -1,3 +1,9 @@
+---
+title: Authentication
+description: "The session model: flow, data access layer and permissions."
+group: architecture
+---
+
 # Authentication
 
 The dashboard uses the provider selected at startup. The public site does not require a session. See [auth providers](auth-providers.md) for configuration and supported sign-in methods.

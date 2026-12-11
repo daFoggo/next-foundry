@@ -1,3 +1,9 @@
+---
+title: Performance
+description: Code splitting, lazy loading and Core Web Vitals.
+group: architecture
+---
+
 # Frontend performance
 
 See [data fetching](data-fetching.md) for network and rendering costs and [advanced patterns](advanced-patterns.md#1-instant-navigation-and-regression-testing) for instant-navigation tests.
