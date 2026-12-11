@@ -36,6 +36,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -52,3 +53,7 @@ next-env.d.ts
 
 # e2e saved sessions
 **/e2e/.auth/
+
+# playwright
+test-results
+playwright-report

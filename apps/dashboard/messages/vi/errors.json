@@ -1,0 +1,15 @@
+{
+  "title": "Đã xảy ra lỗi",
+  "description": "Không tải được trang. Hãy thử lại sau ít phút.",
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn yêu cầu không tồn tại.",
+    "home": "Về trang chủ"
+  },
+  "forbidden": {
+    "title": "Bạn không có quyền truy cập",
+    "description": "Tài khoản của bạn thiếu quyền mà trang này cần.",
+    "home": "Về trang chủ"
+  },
+  "loading": "Đang tải"
+}

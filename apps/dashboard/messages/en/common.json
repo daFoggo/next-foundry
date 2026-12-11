@@ -1,0 +1,14 @@
+{
+  "appName": "Foundry",
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "create": "Create",
+    "retry": "Try again",
+    "signOut": "Sign out"
+  }
+}

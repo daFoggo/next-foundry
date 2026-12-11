@@ -1,21 +1,30 @@
-# shadcn/ui monorepo template
+# next-foundry
 
-This is a Next.js monorepo template with shadcn/ui.
+A pnpm and Turborepo workspace for authenticated Next.js dashboards.
 
-## Adding components
+| Path                  | What it is                                                     |
+| --------------------- | -------------------------------------------------------------- |
+| `apps/dashboard`      | Authenticated app with the invoice feature. Runs on port 3000. |
+| `apps/web`            | Public site. Runs on port 3001.                                |
+| `apps/keycloak-theme` | Keycloak login theme.                                          |
+| `packages/ui`         | Shared shadcn components. Import `@workspace/ui/components/*`. |
+| `packages/auth`       | Auth contracts, session cookies, proxy refresh, and providers. |
 
-To add components to your app, run the following command at the root of your `web` app:
+The rules for each area live in [`docs/`](docs/project-structure.md). Read [`AGENTS.md`](AGENTS.md) first.
 
-```bash
-pnpm dlx shadcn@latest add button -c apps/web
-```
+## Run the dashboard
 
-This will place the ui components in the `packages/ui/src/components` directory.
+1. Run `pnpm install`.
+2. Copy `apps/dashboard/.env.example` to `apps/dashboard/.env.local`. The defaults sign in against the mock API.
+3. Run `pnpm --filter dashboard mock-api` in one terminal. It serves `http://localhost:4010`, with sign-in users `admin`, `member` and `viewer` (the password equals the username). Set `API_BASE_URL` and `AUTH_JWT_LOGIN_URL` in `.env.local` to that address.
+4. Run `pnpm --filter dashboard dev` in another terminal and open `http://localhost:3000`.
 
-## Using components
+## Check
 
-To use the components in your app, import them from the `ui` package.
+- `pnpm check` runs Oxlint, Oxfmt, the type check, and the unit tests.
+- `pnpm --filter dashboard test:e2e` starts the mock API and the dashboard, then runs the Playwright smoke test. Set `E2E_PORT` when port 3000 is taken.
+- `SKIP_ENV_VALIDATION=1 pnpm build` builds without the `AUTH_*` variables.
 
-```tsx
-import { Button } from "@workspace/ui/components/button"
-```
+## Add components
+
+Run `pnpm dlx shadcn@latest add <name> -c apps/web`. The component lands in `packages/ui/src/components`.

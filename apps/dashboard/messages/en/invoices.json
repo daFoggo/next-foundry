@@ -1,0 +1,37 @@
+{
+  "title": "Invoices",
+  "description": "Invoices issued to your customers.",
+  "new": "New invoice",
+  "empty": "No invoices match this filter.",
+  "filter": {
+    "label": "Filter by status",
+    "all": "All"
+  },
+  "status": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "paid": "Paid",
+    "void": "Void"
+  },
+  "columns": {
+    "number": "Number",
+    "customer": "Customer",
+    "amount": "Amount",
+    "status": "Status",
+    "issuedAt": "Issued"
+  },
+  "form": {
+    "title": "New invoice",
+    "description": "Create a draft invoice.",
+    "number": "Invoice number",
+    "customer": "Customer",
+    "amount": "Amount",
+    "currency": "Currency",
+    "submit": "Create invoice",
+    "errors": {
+      "invalid": "Check the fields and try again.",
+      "duplicate": "This invoice number is already used.",
+      "rejected": "The invoice was rejected."
+    }
+  }
+}
