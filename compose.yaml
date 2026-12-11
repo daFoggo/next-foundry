@@ -1,0 +1,144 @@
+# Profiles: mock (mock API + dashboard, jwt provider), keycloak (Keycloak + Postgres + dashboard),
+# sites (public site and docs), theme (builds the Keycloak login theme jar). See docs/deployment.md.
+# Secrets come from .env (copy .env.example). Nothing here is production-ready.
+
+x-dashboard-build: &dashboard-build
+  context: .
+  args:
+    APP: dashboard
+    PORT: "3000"
+    HEALTH_PATH: /sign-in
+    NEXT_PUBLIC_APP_URL: http://localhost:${DASHBOARD_PORT:-3000}
+
+services:
+  mock-api:
+    profiles: [mock]
+    build:
+      context: .
+      target: mock-api
+      args: { APP: dashboard }
+    environment:
+      PORT: "4010"
+      AUTH_JWT_SECRET: ${MOCK_JWT_SECRET:?copy .env.example to .env}
+    ports: ["${MOCK_API_PORT:-4010}:4010"]
+
+  dashboard-mock:
+    profiles: [mock]
+    build: *dashboard-build
+    image: next-foundry/dashboard
+    environment:
+      AUTH_PROVIDER: jwt
+      AUTH_JWT_SECRET: ${MOCK_JWT_SECRET:?copy .env.example to .env}
+      AUTH_JWT_LOGIN_URL: http://mock-api:4010/auth/login
+      AUTH_JWT_LOGIN_FORMAT: json
+      API_BASE_URL: http://mock-api:4010
+    ports: ["${DASHBOARD_PORT:-3000}:3000"]
+    depends_on:
+      mock-api: { condition: service_healthy }
+
+  keycloak-db:
+    profiles: [keycloak]
+    image: postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?copy .env.example to .env}
+    volumes: [keycloak-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Runs once and copies the theme jar into the volume that keycloak mounts. Add `--profile theme`.
+  keycloak-theme:
+    profiles: [theme]
+    build:
+      context: .
+      dockerfile: deploy/keycloak-theme/Dockerfile
+    volumes: [keycloak-providers:/providers]
+
+  keycloak:
+    profiles: [keycloak]
+    image: keycloak/keycloak:26.4@sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?copy .env.example to .env}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?copy .env.example to .env}
+      # The browser and the dashboard container reach Keycloak by the same URL, so the token issuer matches.
+      KC_HOSTNAME: http://${KEYCLOAK_HOST:-keycloak}:${KEYCLOAK_PORT:-8080}
+      KC_HTTP_PORT: ${KEYCLOAK_PORT:-8080}
+      KC_HEALTH_ENABLED: "true"
+      # Substituted into realm.json at import.
+      DASHBOARD_CLIENT_SECRET: ${DASHBOARD_CLIENT_SECRET:?copy .env.example to .env}
+      DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-3000}
+      KEYCLOAK_LOGIN_THEME: ${KEYCLOAK_LOGIN_THEME:-keycloak.v2}
+    volumes:
+      - ./deploy/keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+      - keycloak-providers:/opt/keycloak/providers
+    ports: ["${KEYCLOAK_PORT:-8080}:${KEYCLOAK_PORT:-8080}"]
+    networks:
+      default:
+        aliases: ["${KEYCLOAK_HOST:-keycloak}"]
+    healthcheck:
+      # The image has no curl: speak HTTP to the management port (9000) through bash.
+      test:
+        - CMD-SHELL
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"status": "UP"' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    depends_on:
+      keycloak-db: { condition: service_healthy }
+      keycloak-theme: { condition: service_completed_successfully, required: false }
+
+  dashboard-keycloak:
+    profiles: [keycloak]
+    build: *dashboard-build
+    image: next-foundry/dashboard
+    environment:
+      AUTH_PROVIDER: keycloak
+      AUTH_ISSUER: http://${KEYCLOAK_HOST:-keycloak}:${KEYCLOAK_PORT:-8080}/realms/foundry
+      AUTH_CLIENT_ID: dashboard
+      AUTH_CLIENT_SECRET: ${DASHBOARD_CLIENT_SECRET:?copy .env.example to .env}
+      AUTH_GRANTS: password
+      # No backend in this profile: point this at yours. Keycloak tokens are not mock-api tokens.
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:4010}
+    ports: ["${DASHBOARD_PORT:-3000}:3000"]
+    depends_on:
+      keycloak: { condition: service_healthy }
+
+  web:
+    profiles: [sites]
+    build:
+      context: .
+      args:
+        APP: web
+        PORT: "3001"
+        NEXT_PUBLIC_SITE_URL: http://localhost:${WEB_PORT:-3001}
+        NEXT_PUBLIC_DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-3000}
+    image: next-foundry/web
+    ports: ["${WEB_PORT:-3001}:3001"]
+
+  docs:
+    profiles: [sites]
+    build:
+      context: .
+      args:
+        APP: docs
+        PORT: "3002"
+        NEXT_PUBLIC_REGISTRY_URL: http://localhost:${DOCS_PORT:-3002}
+    image: next-foundry/docs
+    ports: ["${DOCS_PORT:-3002}:3002"]
+
+volumes:
+  keycloak-db:
+  keycloak-providers:

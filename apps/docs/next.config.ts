@@ -1,8 +1,13 @@
 import { createMDX } from "fumadocs-mdx/next"
+import { fileURLToPath } from "node:url"
+
 import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  // The monorepo root, so the standalone trace includes workspace packages.
+  outputFileTracingRoot: fileURLToPath(new URL("../..", import.meta.url)),
   cacheComponents: true,
   partialPrefetching: true,
 }

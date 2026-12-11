@@ -1,0 +1,109 @@
+{
+  "realm": "foundry",
+  "enabled": true,
+  "displayName": "next-foundry",
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["en", "vi"],
+  "defaultLocale": "en",
+  "loginTheme": "${KEYCLOAK_LOGIN_THEME:keycloak.v2}",
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Reads and writes everything." },
+      { "name": "member", "description": "Reads and writes invoices." },
+      { "name": "viewer", "description": "Reads invoices." }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-foundry",
+    "composite": true,
+    "clientRole": false,
+    "composites": { "realm": ["viewer", "offline_access", "uma_authorization"] }
+  },
+  "clients": [
+    {
+      "clientId": "dashboard",
+      "name": "Dashboard (confidential)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${DASHBOARD_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "implicitFlowEnabled": false,
+      "rootUrl": "${DASHBOARD_URL:http://localhost:3000}",
+      "baseUrl": "/",
+      "redirectUris": ["${DASHBOARD_URL:http://localhost:3000}/auth/callback"],
+      "webOrigins": ["${DASHBOARD_URL:http://localhost:3000}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${DASHBOARD_URL:http://localhost:3000}/sign-in##${DASHBOARD_URL:http://localhost:3000}/vi/sign-in"
+      },
+      "defaultClientScopes": ["web-origins", "profile", "roles", "email"],
+      "optionalClientScopes": ["offline_access"]
+    },
+    {
+      "clientId": "dashboard-public",
+      "name": "Dashboard (public, PKCE only)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "implicitFlowEnabled": false,
+      "rootUrl": "${DASHBOARD_URL:http://localhost:3000}",
+      "baseUrl": "/",
+      "redirectUris": ["${DASHBOARD_URL:http://localhost:3000}/auth/callback"],
+      "webOrigins": ["${DASHBOARD_URL:http://localhost:3000}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${DASHBOARD_URL:http://localhost:3000}/sign-in##${DASHBOARD_URL:http://localhost:3000}/vi/sign-in"
+      },
+      "defaultClientScopes": ["web-origins", "profile", "roles", "email"],
+      "optionalClientScopes": ["offline_access"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Ada",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "member",
+      "email": "member@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Max",
+      "lastName": "Member",
+      "credentials": [{ "type": "password", "value": "member", "temporary": false }],
+      "realmRoles": ["member"]
+    },
+    {
+      "username": "viewer",
+      "email": "viewer@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Vera",
+      "lastName": "Viewer",
+      "credentials": [{ "type": "password", "value": "viewer", "temporary": false }],
+      "realmRoles": ["viewer"]
+    }
+  ]
+}
