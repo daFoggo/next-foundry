@@ -16,7 +16,7 @@ Pages with custom UI: sign in, reset password, register. Keycloak's other login 
 pnpm --filter keycloak-theme dev
 ```
 
-Open `http://localhost:3001/?page=login.ftl`. Query options: `page` (any Keycloak page id, such as `register.ftl` or `login-reset-password.ftl`), `lang=en|vi`, `error=1`.
+Open `http://localhost:3003/?page=login.ftl`. Query options: `page` (any Keycloak page id, such as `register.ftl` or `login-reset-password.ftl`), `lang=en|vi`, `error=1`.
 
 ## Build
 

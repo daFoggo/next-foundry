@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { getLocale, getTranslations } from "next-intl/server"
 
-import { Button } from "@workspace/ui/components/button"
+import { buttonVariants } from "@workspace/ui/components/button"
 import {
   Card,
   CardDescription,
@@ -46,16 +46,20 @@ export default async function Home() {
       </div>
       <div className="flex flex-col gap-4">
         {entries.map((entry) => (
-          <Card key={entry.url} size="sm">
-            <CardHeader>
-              <CardTitle>{entry.title}</CardTitle>
-              <CardDescription>{entry.text}</CardDescription>
-            </CardHeader>
-          </Card>
+          <Link key={entry.url} href={entry.url} className="rounded-xl">
+            <Card size="sm" className="transition-colors hover:bg-muted/50">
+              <CardHeader>
+                <CardTitle>{entry.title}</CardTitle>
+                <CardDescription>{entry.text}</CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
         ))}
       </div>
       <div>
-        <Button render={<Link href="/docs/cookbook" />}>{t("start")}</Button>
+        <Link href="/docs/cookbook" className={buttonVariants()}>
+          {t("start")}
+        </Link>
       </div>
     </main>
   )
