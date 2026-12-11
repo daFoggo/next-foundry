@@ -41,7 +41,13 @@ export function defineAuthProvider<S extends z.ZodType>(definition: {
 }): AuthProviderDefinition {
   return {
     id: definition.id,
-    resolve: (env) => definition.create(definition.schema.parse(env)),
+    // A variable that is set but empty (`AUTH_CLIENT_SECRET=` in a .env) means "unset".
+    resolve: (env) =>
+      definition.create(
+        definition.schema.parse(
+          Object.fromEntries(Object.entries(env).filter(([, v]) => v !== ""))
+        )
+      ),
   }
 }
 

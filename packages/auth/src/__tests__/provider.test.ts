@@ -25,6 +25,16 @@ describe("resolveAuth", () => {
     expect(() => resolveAuth([oidc], {})).toThrow(/got nothing/)
   })
 
+  it("treats a variable that is set but empty as unset", () => {
+    const auth = resolveAuth([keycloak], {
+      ...kcEnv,
+      AUTH_CLIENT_SECRET: "",
+      AUTH_AUDIENCE: "",
+      AUTH_TIMEOUT_MS: "",
+    })
+    expect("engine" in auth.backend).toBe(true)
+  })
+
   it("validates only the variables the chosen provider owns", () => {
     expect(() =>
       resolveAuth([keycloak, jwt], { ...kcEnv, AUTH_ISSUER: "not a url" })

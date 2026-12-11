@@ -35,6 +35,20 @@ describe("jwt engine", () => {
     expect(await engine.verify("garbage")).toBeNull()
   })
 
+  it("shares one refresh between concurrent callers of the same token", async () => {
+    const access = await sign({})
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({ access_token: access, refresh_token: "r2" })
+        )
+    )
+    vi.stubGlobal("fetch", fetchMock)
+    const engine = createJwtEngine(config())
+    await Promise.all([engine.refresh("shared-r"), engine.refresh("shared-r")])
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it("posts the login as a form (FastAPI) and takes expiry from the token when the body omits it", async () => {
     const access = await sign({})
     const fetchMock = vi.fn(

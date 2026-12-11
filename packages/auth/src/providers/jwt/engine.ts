@@ -8,7 +8,7 @@ import {
 } from "../../claims"
 import type { Engine } from "../../engine"
 import { AuthError } from "../../errors"
-import { idpFetch, tokenRequest } from "../../idp"
+import { idpFetch, shareRefresh, tokenRequest } from "../../idp"
 import type { TokenSet } from "../../types"
 
 import type { JwtConfig } from "./config"
@@ -65,12 +65,15 @@ export function createJwtEngine(config: JwtConfig): Engine {
     async refresh(refreshToken) {
       if (!config.AUTH_JWT_REFRESH_URL)
         throw new AuthError("AUTH_JWT_REFRESH_URL is not set")
-      return withExpiry(
-        await tokenRequest(
-          config.AUTH_JWT_REFRESH_URL,
-          { refresh_token: refreshToken },
-          timeout,
-          "json"
+      const url = config.AUTH_JWT_REFRESH_URL
+      return shareRefresh(refreshToken, async () =>
+        withExpiry(
+          await tokenRequest(
+            url,
+            { refresh_token: refreshToken },
+            timeout,
+            "json"
+          )
         )
       )
     },
