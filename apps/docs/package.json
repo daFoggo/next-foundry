@@ -12,6 +12,7 @@
     "registry:build": "shadcn build registry.json --output public/r"
   },
   "dependencies": {
+    "@workspace/brand": "workspace:*",
     "@workspace/ui": "workspace:*",
     "@wrksz/themes": "2.1.2",
     "fumadocs-core": "^16.20.4",

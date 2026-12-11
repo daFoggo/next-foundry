@@ -1,7 +1,6 @@
 "use client"
 
-import { useTranslations } from "next-intl"
-
+import { Brand } from "@workspace/brand/components/brand"
 import {
   Sidebar,
   SidebarContent,
@@ -25,7 +24,6 @@ import { Link, usePathname } from "@/i18n/navigation"
 import type { NavSection } from "@/lib/nav"
 
 export function AppSidebar({ sections }: { sections: NavSection[] }) {
-  const t = useTranslations("nav")
   const pathname = usePathname()
   const { setOpenMobile } = useSidebar()
   // Close the mobile sheet once a link is followed.
@@ -34,8 +32,8 @@ export function AppSidebar({ sections }: { sections: NavSection[] }) {
   return (
     <Sidebar>
       <SidebarHeader className="gap-3">
-        <Link href="/" onClick={close} className="px-2 pt-1 font-semibold">
-          {t("brand")}
+        <Link href="/" onClick={close} className="px-2 pt-1">
+          <Brand />
         </Link>
         <Search />
       </SidebarHeader>

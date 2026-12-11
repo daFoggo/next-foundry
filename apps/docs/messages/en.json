@@ -4,7 +4,6 @@
     "description": "Engineering guides, design principles and a gallery of blocks for next-foundry."
   },
   "nav": {
-    "brand": "next-foundry",
     "openNavigation": "Open navigation",
     "language": "Language",
     "toggleTheme": "Toggle theme",

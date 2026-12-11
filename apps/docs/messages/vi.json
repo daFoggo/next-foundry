@@ -4,7 +4,6 @@
     "description": "Hướng dẫn kỹ thuật, nguyên tắc thiết kế và thư viện block cho next-foundry."
   },
   "nav": {
-    "brand": "next-foundry",
     "openNavigation": "Mở điều hướng",
     "language": "Ngôn ngữ",
     "toggleTheme": "Đổi giao diện",
