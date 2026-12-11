@@ -1,3 +1,9 @@
+---
+title: Deployment
+description: Container images, Compose profiles, the Keycloak realm and switching the auth provider.
+group: guides
+---
+
 # Deployment
 
 This page covers the container images, the Compose profiles, the Keycloak realm, and how to switch the dashboard's auth provider. The Compose setup is for local work and demos. It is not a production deployment.

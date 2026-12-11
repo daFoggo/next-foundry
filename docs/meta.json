@@ -5,6 +5,7 @@
     "add-a-locale",
     "change-theme-tokens",
     "add-a-block",
+    "deployment",
     "project-structure",
     "data-fetching",
     "routing-and-layouts",
