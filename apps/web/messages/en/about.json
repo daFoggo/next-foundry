@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "About",
-    "description": "What Next Foundry is and why it exists."
+    "description": "What @next-foundry is and why it exists."
   },
   "title": "About {name}",
   "intro": "{name} is a neutral starting point. It carries the structure that every product needs, and none of the content.",

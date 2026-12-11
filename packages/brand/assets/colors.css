@@ -1,0 +1,12 @@
+/* next-foundry logo colours, Worn lid, Indigo */
+:root {
+  --next-foundry-lid: #b9c6ff;
+  --next-foundry-face-left: #5468f2;
+  --next-foundry-face-right: #2d3cb8;
+  --next-foundry-cut-wall: #4656d8;
+  --next-foundry-cut-depth: #121a5c;
+  --next-foundry-ink: #16161d;
+  --next-foundry-paper: #f5f5f7;
+  --next-foundry-night: #0b0c14;
+  --next-foundry-glow: #3b6cff;
+}

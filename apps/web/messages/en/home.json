@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Build on a solid base",
-    "description": "Next Foundry is a starter for production Next.js apps: typed, localized and ready to ship."
+    "description": "@next-foundry is a starter for production Next.js apps: typed, localized and ready to ship."
   },
   "hero": {
     "eyebrow": "Open starter",

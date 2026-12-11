@@ -6,7 +6,7 @@ import { dashboardHref, site } from "../site"
 
 describe("site config", () => {
   it("normalizes both origins and names the site", () => {
-    expect(site.name).toBe("Next Foundry")
+    expect(site.name).toBe("@next-foundry")
     expect(site.url).toBe(new URL(site.url).origin)
     expect(site.dashboardUrl).toBe(new URL(site.dashboardUrl).origin)
   })

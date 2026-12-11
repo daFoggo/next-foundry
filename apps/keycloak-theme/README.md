@@ -6,7 +6,7 @@ Pages with custom UI: sign in, reset password, register. Keycloak's other login 
 
 ## Customize
 
-- Name: change `WORDMARK` in `src/brand.ts`.
+- Name: change `BRAND_NAME` in `packages/brand/src/config.ts`.
 - Wording: edit `src/login/i18n.ts`. Add a language in `withExtraLanguages` and a matching `messages_<lang>.properties` in `src/email/messages/`.
 - Look: the theme imports `@workspace/ui/globals.css`, so it follows the shared tokens.
 

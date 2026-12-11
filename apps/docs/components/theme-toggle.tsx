@@ -2,7 +2,7 @@
 
 import { MoonIcon, SunIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useTheme } from "next-themes"
+import { useTheme } from "@wrksz/themes/client"
 
 import { Button } from "@workspace/ui/components/button"
 import {

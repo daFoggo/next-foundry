@@ -40,7 +40,7 @@ describe("pageMetadata", () => {
       url: "/vi/about",
       locale: "vi_VN",
       alternateLocale: ["en_US"],
-      siteName: "Next Foundry",
+      siteName: "@next-foundry",
     })
   })
 
@@ -53,7 +53,7 @@ describe("JSON-LD", () => {
   it("describes the organisation", () => {
     expect(organizationJsonLd()).toMatchObject({
       "@type": "Organization",
-      name: "Next Foundry",
+      name: "@next-foundry",
     })
   })
 

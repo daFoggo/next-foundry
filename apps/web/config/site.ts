@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "@workspace/brand/config"
+
 import { getPathname } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 
@@ -10,7 +12,7 @@ const origin = (value: string | undefined, fallback: string) =>
  * link labels live in `messages/<locale>/layout.json` under the same `key`.
  */
 export const site = {
-  name: "Next Foundry",
+  name: BRAND_NAME,
   url: origin(process.env.NEXT_PUBLIC_SITE_URL, "http://localhost:3001"),
   dashboardUrl: origin(
     process.env.NEXT_PUBLIC_DASHBOARD_URL,

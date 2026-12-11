@@ -1,11 +1,11 @@
 import { Suspense } from "react"
 
+import { Brand } from "@workspace/brand/components/brand"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 
 import { LocaleSwitch } from "@/components/layout/locale-switch"
 import { SidebarNav } from "./_components/sidebar-nav"
 import { UserMenuSlot } from "./_components/user-menu-slot"
-import { siteConfig } from "@/config/site"
 
 /** The frame is static; the parts that read the session stream in under their own boundary. */
 export default function DashboardLayout({
@@ -14,7 +14,7 @@ export default function DashboardLayout({
   return (
     <div className="min-h-svh md:flex">
       <aside className="border-b p-3 md:w-56 md:shrink-0 md:border-e md:border-b-0">
-        <p className="mb-3 px-2 font-medium">{siteConfig.name}</p>
+        <Brand className="mb-3 px-2" />
         <Suspense fallback={<Skeleton className="h-16 w-full" />}>
           <SidebarNav />
         </Suspense>

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@workspace/brand": "workspace:*",
     "@workspace/ui": "workspace:*",
     "keycloakify": "11.16.4",
     "react": "19.3.1",

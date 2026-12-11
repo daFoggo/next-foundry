@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from "next-intl"
 
+import { Brand } from "@workspace/brand/components/brand"
 import { buttonVariants } from "@workspace/ui/components/button"
 
 import { LocaleSwitch } from "@/components/locale-switch"
@@ -14,8 +15,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
         <div className="flex items-center gap-6">
-          <Link href="/" className="font-heading font-semibold">
-            {site.name}
+          <Link href="/">
+            <Brand />
           </Link>
           <nav aria-label={t("nav.label")} className="flex items-center gap-4">
             {site.nav.map(({ key, href }) => (

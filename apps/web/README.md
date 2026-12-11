@@ -1,6 +1,6 @@
 # Public site
 
-Neutral marketing site for Next Foundry: home, about, English and Vietnamese. Runs at `http://localhost:3001`.
+Neutral marketing site for @next-foundry: home, about, English and Vietnamese. Runs at `http://localhost:3001`.
 
 ```bash
 pnpm --filter web dev        # dev server
