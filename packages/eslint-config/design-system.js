@@ -1,0 +1,92 @@
+/**
+ * The docs' rules that a machine can check, so an agent or a person cannot miss them:
+ * no arbitrary Tailwind values and no `dark:` color pairs (docs/project-structure.md, UI section),
+ * no client data library (docs/data-fetching.md §3), locale-aware navigation and no hardcoded UI text
+ * (docs/internationalization.md).
+ * A deliberate exception gets `// eslint-disable-next-line <rule> -- <reason with its doc>`.
+ */
+
+// Strings that hold Tailwind classes: className-like props and the class helpers.
+const CLASS_SCOPE =
+  ":matches(JSXAttribute[name.name=/[cC]lassName$/], CallExpression[callee.name=/^(cn|cva|clsx)$/])"
+
+const CLASS_BANS = [
+  // `-[...]` is a value (`mt-[54px]`, `bg-[#123]/50`) unless a variant follows: `data-[state=open]:` or the
+  // named-group form `group-data-[state=open]/item:`.
+  [
+    /-\[[^\]]*\](?!:|\/[\w-]+:)/,
+    "No arbitrary Tailwind values: use the nearest default step.",
+  ],
+  [
+    /(^|[\s:])dark:(bg|text|border|ring|outline|fill|stroke|from|via|to|divide|decoration|caret|accent|placeholder)-/,
+    "Style through the theme tokens, not dark: color pairs; both themes come from globals.css.",
+  ],
+]
+
+export const designSyntaxRule = [
+  "error",
+  ...CLASS_BANS.flatMap(([re, message]) => [
+    { selector: `${CLASS_SCOPE} Literal[value=${re}]`, message },
+    { selector: `${CLASS_SCOPE} TemplateElement[value.raw=${re}]`, message },
+  ]),
+]
+
+const TEXT_MESSAGE =
+  "No hardcoded UI text: add it to messages/<locale>/<namespace>.json and use useTranslations/getTranslations (docs/internationalization.md)."
+const LOCALE_MESSAGE =
+  "Format with the current locale (useLocale()/getLocale()), never a hardcoded one (docs/internationalization.md)."
+
+/** For the apps: UI text comes from messages and numbers and dates format with the current locale. */
+export const appSyntaxRule = [
+  ...designSyntaxRule,
+  { selector: "JSXText[value=/\\p{L}{3,}/u]", message: TEXT_MESSAGE },
+  {
+    selector:
+      "JSXAttribute[name.name=/^(aria-label|placeholder|title|alt|label|description)$/] > Literal[value=/\\p{L}{3,}/u]",
+    message: TEXT_MESSAGE,
+  },
+  {
+    selector:
+      "NewExpression[callee.object.name='Intl'][arguments.0.type='Literal']",
+    message: LOCALE_MESSAGE,
+  },
+  {
+    selector:
+      "CallExpression[callee.property.name=/^toLocale(Date|Time)?String$/][arguments.0.type='Literal']",
+    message: LOCALE_MESSAGE,
+  },
+]
+
+/** For every package with UI code. */
+export const uiImportBans = [
+  ...["@tabler/icons-react", "react-icons"].map((name) => ({
+    name,
+    message: "One icon library: lucide-react.",
+  })),
+  ...["@tanstack/react-query", "swr"].map((name) => ({
+    name,
+    message:
+      "Server-first: read in Server Components, write in Server Actions (docs/data-fetching.md §3).",
+  })),
+  {
+    name: "@base-ui/react",
+    message:
+      "Primitives are imported only inside packages/ui; use @workspace/ui/components/*.",
+  },
+]
+
+/** For the apps, which route through next-intl. */
+export const appImportBans = [
+  ...uiImportBans,
+  {
+    name: "next/link",
+    message:
+      "Use Link from @/i18n/navigation; next/link drops the locale prefix (docs/internationalization.md).",
+  },
+  {
+    name: "next/navigation",
+    importNames: ["redirect", "permanentRedirect", "usePathname", "useRouter"],
+    message:
+      "Use @/i18n/navigation; next/navigation drops the locale prefix. External URLs and route handlers outside [locale] are the exception (docs/internationalization.md).",
+  },
+]

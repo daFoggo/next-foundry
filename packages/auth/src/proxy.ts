@@ -1,0 +1,105 @@
+import { NextResponse } from "next/server"
+import type { NextRequest } from "next/server"
+
+import {
+  DEFAULT_ACCESS_MAX_AGE,
+  DEFAULT_REFRESH_MAX_AGE,
+  getCookieNames,
+  tokenCookieOptions,
+} from "./cookies"
+import type { Engine } from "./engine"
+import { isRejectedGrant } from "./errors"
+import { getEngine } from "./registry"
+import type { AuthOptions, ProxyAuthResult } from "./types"
+
+const CACHE_HEADERS = ["cache-control", "expires", "pragma"]
+
+/**
+ * A redirect built from scratch would drop the refreshed session cookies (single-use refresh tokens would be lost)
+ * and the cache headers that stop a CDN from caching a `Set-Cookie`.
+ */
+export function redirectWithSession(url: URL, session: NextResponse) {
+  const redirect = NextResponse.redirect(url)
+  for (const cookie of session.cookies.getAll()) redirect.cookies.set(cookie)
+  for (const name of CACHE_HEADERS) {
+    const value = session.headers.get(name)
+    if (value) redirect.headers.set(name, value)
+  }
+  const timing = session.headers.get("server-timing")
+  if (timing) redirect.headers.set("Server-Timing", timing)
+  return redirect
+}
+
+/**
+ * Entry used by each app's `proxy.ts`: refreshes the session so Server Components see fresh tokens.
+ * Not `server-only`: the proxy runs outside the RSC graph. `engine` is for tests; the app passes none.
+ */
+export async function updateSession(
+  request: NextRequest,
+  options: AuthOptions,
+  engine: Engine = getEngine()
+): Promise<ProxyAuthResult> {
+  let response = NextResponse.next({ request })
+  const names = getCookieNames(options.cookieName)
+
+  const accessToken = request.cookies.get(names.access)?.value
+  const refreshToken = request.cookies.get(names.refresh)?.value
+
+  if (!accessToken && !refreshToken) return { response, isAuthenticated: false }
+
+  // 1. The access token is good while it has more than 60 s left.
+  const nowSeconds = Math.floor(Date.now() / 1000)
+  const current = accessToken ? await engine.verify(accessToken) : null
+  if (current && current.exp - nowSeconds > 60)
+    return { response, isAuthenticated: true }
+
+  // 2. Missing or expiring: refresh.
+  if (!refreshToken) return { response, isAuthenticated: false }
+
+  try {
+    const tokens = await engine.refresh(refreshToken)
+    const refreshMaxAge = tokens.refresh_expires_in || DEFAULT_REFRESH_MAX_AGE
+    const newRefreshToken = tokens.refresh_token || refreshToken
+
+    // Request cookies for the Server Components that render next, response cookies for the browser.
+    request.cookies.set(names.access, tokens.access_token)
+    request.cookies.set(names.refresh, newRefreshToken)
+    if (tokens.id_token) request.cookies.set(names.id, tokens.id_token)
+
+    response = NextResponse.next({ request })
+    response.cookies.set(
+      names.access,
+      tokens.access_token,
+      tokenCookieOptions(tokens.expires_in || DEFAULT_ACCESS_MAX_AGE)
+    )
+    response.cookies.set(
+      names.refresh,
+      newRefreshToken,
+      tokenCookieOptions(refreshMaxAge)
+    )
+    if (tokens.id_token)
+      response.cookies.set(
+        names.id,
+        tokens.id_token,
+        tokenCookieOptions(refreshMaxAge)
+      )
+    response.headers.set("Cache-Control", "private, no-store")
+
+    // Verification also fails when the key set cannot be fetched. The refresh token was already rotated and the
+    // new cookies are set above, so keep them: deleting would lose the only valid refresh token.
+    const verified = await engine.verify(tokens.access_token)
+    return { response, isAuthenticated: verified !== null }
+  } catch (error) {
+    // An outage (network, 5xx) must not sign everyone out: keep the cookies so the next request retries, and let a
+    // token that has not expired yet keep working. Only a refresh the provider rejected for good ends the session
+    // (invalid_client, a wrong secret, is a deployment mistake and must not).
+    if (!isRejectedGrant(error)) {
+      console.error("[auth] token refresh failed:", error)
+      return { response, isAuthenticated: current !== null }
+    }
+    response.cookies.delete(names.access)
+    response.cookies.delete(names.refresh)
+    response.cookies.delete(names.id)
+    return { response, isAuthenticated: false }
+  }
+}
