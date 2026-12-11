@@ -1,6 +1,6 @@
 # Bootstrap decisions (2026-12-12)
 
-Command: `npx shadcn@latest init --preset b2 --template next --monorepo --rtl --pointer -n next-mono-base -y`
+Command: `npx shadcn@latest init --preset b2 --template next --monorepo --rtl --pointer -n next-foundry -y`
 
 ## What was done
 
