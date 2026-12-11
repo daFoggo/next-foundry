@@ -174,9 +174,9 @@ export default defineConfig({
       },
     },
     {
-      // Registry examples are the source that `shadcn add` copies into other projects: their sample
+      // Registry blocks are the source that `shadcn add` copies into other projects: their sample
       // text stays literal and language-neutral. Everything else in apps/docs keeps the app rules.
-      files: ["apps/docs/registry/examples/**/*.tsx"],
+      files: ["apps/docs/registry/blocks/**/*.tsx"],
       rules: {
         "rs/no-restricted-syntax": restrictedSyntax(designSyntax),
       },

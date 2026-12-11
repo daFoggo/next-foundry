@@ -1,0 +1,32 @@
+---
+title: Get started
+description: What next-foundry is, how to run it and where things live.
+---
+
+next-foundry is a pnpm and Turborepo workspace for authenticated Next.js dashboards. This site holds what you need to extend it: the [engineering](/engineering) guides and rules, the [design](/design) principles, and a gallery of [blocks](/blocks).
+
+## Run the dashboard
+
+1. Run `pnpm install`.
+2. Copy `apps/dashboard/.env.example` to `apps/dashboard/.env.local`. The defaults sign in against the mock API.
+3. Run `pnpm --filter dashboard mock-api` in one terminal. It serves `http://localhost:4010` with the users `admin`, `member` and `viewer`. The password equals the username.
+4. Run `pnpm --filter dashboard dev` in another terminal and open `http://localhost:3000`.
+
+Run `pnpm check` before you call a change done. The [reference](/engineering/reference) lists every script and port.
+
+## Repo map
+
+| Path                  | What it is                                                    | Port |
+| --------------------- | ------------------------------------------------------------- | ---- |
+| `apps/dashboard`      | Authenticated app with the invoice feature.                   | 3000 |
+| `apps/web`            | Public site.                                                  | 3001 |
+| `apps/docs`           | This site.                                                    | 3002 |
+| `apps/keycloak-theme` | Keycloak login theme.                                         | 3003 |
+| `packages/ui`         | Shared components. Import `@workspace/ui/components/*`.       |      |
+| `packages/auth`       | Auth contracts, session cookies, proxy refresh and providers. |      |
+
+## Where next
+
+- Add something: [add a feature](/engineering/adding-a-feature).
+- Understand why the code is shaped this way: [project structure](/engineering/project-structure).
+- Design a screen: [Laws of UX](/design/principles).
