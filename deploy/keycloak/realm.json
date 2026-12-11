@@ -82,7 +82,9 @@
       "enabled": true,
       "firstName": "Ada",
       "lastName": "Admin",
-      "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
+      "credentials": [
+        { "type": "password", "value": "admin", "temporary": false }
+      ],
       "realmRoles": ["admin"]
     },
     {
@@ -92,7 +94,9 @@
       "enabled": true,
       "firstName": "Max",
       "lastName": "Member",
-      "credentials": [{ "type": "password", "value": "member", "temporary": false }],
+      "credentials": [
+        { "type": "password", "value": "member", "temporary": false }
+      ],
       "realmRoles": ["member"]
     },
     {
@@ -102,7 +106,9 @@
       "enabled": true,
       "firstName": "Vera",
       "lastName": "Viewer",
-      "credentials": [{ "type": "password", "value": "viewer", "temporary": false }],
+      "credentials": [
+        { "type": "password", "value": "viewer", "temporary": false }
+      ],
       "realmRoles": ["viewer"]
     }
   ]

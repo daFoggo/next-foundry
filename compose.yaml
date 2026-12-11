@@ -98,7 +98,8 @@ services:
       start_period: 40s
     depends_on:
       keycloak-db: { condition: service_healthy }
-      keycloak-theme: { condition: service_completed_successfully, required: false }
+      keycloak-theme:
+        { condition: service_completed_successfully, required: false }
 
   dashboard-keycloak:
     profiles: [keycloak]

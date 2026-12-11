@@ -17,6 +17,7 @@ RUN --mount=type=cache,target=/pnpm/store \
 # Keycloakify packages the Vite build with Maven, so this stage needs a JDK and Maven.
 FROM ${NODE_IMAGE} AS build
 ENV npm_config_store_dir=/pnpm/store CI=1
+# hadolint ignore=DL3018 -- Alpine drops old package versions, so a pin breaks the build
 RUN apk add --no-cache openjdk21-jdk maven && corepack enable
 WORKDIR /app
 COPY --from=prune /app/out/json/ .
