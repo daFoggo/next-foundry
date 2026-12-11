@@ -102,12 +102,12 @@ Keep invoice-specific code in the dashboard while that app owns the feature. Use
 
 ## 7. Decision matrix
 
-| Need                                                                 | Location                                          |
-| -------------------------------------------------------------------- | ------------------------------------------------- |
-| Route or layout                                                      | `apps/dashboard/app/[locale]/` or `apps/web/app/` |
-| Invoice schema, query, action, or UI                                 | `apps/dashboard/features/invoices/`               |
-| Server request or error handling shared by features                  | `apps/dashboard/lib/`                             |
-| Dashboard route, navigation, permission, auth, or site configuration | `apps/dashboard/config/`                          |
-| Translation                                                          | App-local `messages/<locale>/<namespace>.json`    |
-| Shared shadcn component                                              | `packages/ui/src/components/`                     |
-| Auth provider implementation                                         | `packages/auth/src/providers/<id>/`               |
+| Need                                                                 | Location                                                   |
+| -------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Route or layout                                                      | `apps/dashboard/app/[locale]/` or `apps/web/app/[locale]/` |
+| Invoice schema, query, action, or UI                                 | `apps/dashboard/features/invoices/`                        |
+| Server request or error handling shared by features                  | `apps/dashboard/lib/`                                      |
+| Dashboard route, navigation, permission, auth, or site configuration | `apps/dashboard/config/`                                   |
+| Translation                                                          | App-local `messages/<locale>/<namespace>.json`             |
+| Shared shadcn component                                              | `packages/ui/src/components/`                              |
+| Auth provider implementation                                         | `packages/auth/src/providers/<id>/`                        |

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "Build on a solid base",
+    "description": "Next Foundry is a starter for production Next.js apps: typed, localized and ready to ship."
+  },
+  "hero": {
+    "eyebrow": "Open starter",
+    "title": "Build on a solid base",
+    "description": "A neutral foundation for Next.js apps: routing, localization and search metadata are already in place.",
+    "primary": "Open dashboard",
+    "secondary": "Learn more"
+  },
+  "features": {
+    "title": "What you get",
+    "items": {
+      "typed": {
+        "title": "Typed end to end",
+        "description": "Strict TypeScript, linted and formatted on every change."
+      },
+      "localized": {
+        "title": "Localized from day one",
+        "description": "Every string lives in a message catalog, in English and Vietnamese."
+      },
+      "fast": {
+        "title": "Fast by default",
+        "description": "Pages prerender at build time and ship little client code."
+      }
+    }
+  }
+}

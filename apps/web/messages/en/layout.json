@@ -1,0 +1,14 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About"
+  },
+  "dashboard": "Open dashboard",
+  "footer": {
+    "tagline": "Build on a solid base.",
+    "social": "Social links",
+    "github": "GitHub",
+    "rights": "© {name}. All rights reserved."
+  }
+}
