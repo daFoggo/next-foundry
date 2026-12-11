@@ -11,7 +11,7 @@ Command: `npx shadcn@latest init --preset b2 --template next --monorepo --rtl --
 
 ## Things to know
 
-- Preset `b2` first resolved to `radix-nova`. Switched to `base-nova` (Base UI) by editing `components.json` and re-adding `button`.
+- The first `init` (no `--base`, `npm install` failed midway) left `globals.css` without the theme. Rebuilt from a clean `init --preset b2 --base base`, then converted to pnpm and Next 16.5.1.
 - `apps/web/next.config.ts` still has `transpilePackages: ["@workspace/ui"]`; the old repo rule says Turbopack does not need it.
 - No `minimumReleaseAge` in `pnpm-workspace.yaml` (16.5.1 is under 48 h old). Add it back once the version ages.
 - Next.js security release scheduled 2026-12-15: https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026
