@@ -27,10 +27,10 @@ export default defineConfig({
       env: { PORT: "4010", AUTH_JWT_SECRET: JWT_SECRET },
     },
     {
-      command: `pnpm exec next dev --port ${PORT}`,
+      command: `pnpm exec next build && pnpm exec next start --port ${PORT}`,
       url: `${APP_URL}/sign-in`,
       reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
+      timeout: 300_000,
       env: {
         AUTH_PROVIDER: "jwt",
         AUTH_JWT_SECRET: JWT_SECRET,

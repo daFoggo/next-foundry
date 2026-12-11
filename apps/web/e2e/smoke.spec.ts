@@ -45,7 +45,7 @@ test("the sitemap lists both languages", async ({ request }) => {
   expect(body).toContain('hreflang="en"')
 })
 
-test("robots points at the sitemap", async ({ request }) => {
+test("robots points at the sitemap", async ({ request, baseURL }) => {
   const body = await (await request.get("/robots.txt")).text()
-  expect(body).toContain("Sitemap: http://localhost:3001/sitemap.xml")
+  expect(body).toContain(`Sitemap: ${baseURL}/sitemap.xml`)
 })
