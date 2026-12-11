@@ -1,5 +1,7 @@
 import { Suspense } from "react"
 
+import { Skeleton } from "@workspace/ui/components/skeleton"
+
 import { LocaleSwitch } from "@/components/layout/locale-switch"
 import { DashboardNav } from "./_components/dashboard-nav"
 
@@ -9,7 +11,7 @@ export default function DashboardLayout({
 }: LayoutProps<"/[locale]">) {
   return (
     <div className="grid gap-4 p-4">
-      <Suspense fallback={null}>
+      <Suspense fallback={<Skeleton className="h-6 w-full" />}>
         <DashboardNav />
       </Suspense>
       <LocaleSwitch />

@@ -6,17 +6,15 @@ export type NavItem = {
   /** Key in `messages/<locale>/layout.json` under `nav`. */
   id: "home" | "invoices"
   href: string
-  icon: "home" | "receipt"
   /** Absent: any signed-in user. */
   permission?: Permission
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { id: "home", href: HOME_PATH, icon: "home" },
+  { id: "home", href: HOME_PATH },
   {
     id: "invoices",
     href: INVOICES_PATH,
-    icon: "receipt",
     permission: "invoices:read",
   },
 ]

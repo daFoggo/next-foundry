@@ -31,8 +31,8 @@ Format `issuedAt` with the active locale and a consistent time zone. Format invo
 
 `apps/docs` follows the same rules with three differences.
 
-- Every URL carries its locale (`/en`, `/vi`), and `/` redirects to `/en`.
+- English has no prefix and `/en/*` redirects to `/`; Vietnamese lives under `/vi`. The two languages are separate route trees, `app/(en)` and `app/vi`, with no proxy.
 - A page without a `.vi.mdx` twin shows the English page. The files in `docs/` are English only.
-- The locale comes from the `next/root-params` getter, so pages stay static.
+- Each tree sets its own locale in its layout, so pages stay static.
 
 To add a language to the docs site, follow [add a locale](add-a-locale.md).

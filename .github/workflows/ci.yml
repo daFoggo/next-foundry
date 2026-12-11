@@ -100,13 +100,19 @@ jobs:
           load: true
       - name: Start the image and wait for its health check
         run: |
-          docker run -d --name app \
+          docker run -d --name app -p ${{ matrix.port }}:${{ matrix.port }} \
             -e AUTH_PROVIDER=jwt -e AUTH_JWT_SECRET=ci-only-secret-ci-only-secret-ci-only \
             -e AUTH_JWT_LOGIN_URL=http://localhost:1/auth/login -e API_BASE_URL=http://localhost:1 \
             next-foundry/${{ matrix.app }}:ci
           for _ in $(seq 1 30); do
             status=$(docker inspect -f '{{.State.Health.Status}}' app)
-            [ "$status" = healthy ] && exit 0
+            if [ "$status" = healthy ]; then
+              # The docs image reads its Engineering pages from the repo's docs/ folder: prove they shipped.
+              if [ "${{ matrix.app }}" = docs ]; then
+                curl -fsS "http://localhost:${{ matrix.port }}/engineering/adding-a-feature" | grep -q "Add a feature" || { docker logs app; exit 1; }
+              fi
+              exit 0
+            fi
             sleep 2
           done
           docker logs app

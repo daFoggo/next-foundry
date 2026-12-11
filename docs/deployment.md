@@ -1,7 +1,6 @@
 ---
 title: Deployment
 description: Container images, Compose profiles, the Keycloak realm and switching the auth provider.
-group: guides
 ---
 
 # Deployment

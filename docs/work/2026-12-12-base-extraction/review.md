@@ -25,3 +25,16 @@ Verification after the fix pass: `pnpm check` 9/9, dashboard e2e 8/8 (`E2E_PORT=
 ## Not reviewed yet
 
 `apps/web` (merged afterwards) and the i18n changes to `apps/docs` (worker running): they get their own scoped review before the loop closes.
+
+## R1 (full) on the delta since a23639b
+
+Findings: 1 Must, 2 Should, 3 Minor.
+
+- Must 1, docs image lacked `docs/`: fixed. The `build` stage copies `/app/docs`; the CI docker job publishes the port and checks `/engineering/adding-a-feature` for the docs image.
+- Should 2, `Suspense fallback={null}` in the dashboard layout: fixed with a sized Skeleton.
+- Should 3, `registryDependencies` use shadcn default names: Ruling: kept. The block imports `@workspace/ui/components/*`, so the monorepo primitives are the source and a foreign project must adjust imports; `docs/add-a-block.md` already says so. Cost if wrong: an outside install gets the default shadcn primitives until imports are adjusted.
+- Minor 4, stale docs-site paragraph in `docs/internationalization.md`: fixed.
+- Minor 5, leftovers (`NavItem.icon`, `lucide-react` in web and dashboard, `common.theme`, `group` in `docs/deployment.md`): removed.
+- Minor 6, tracked `apps/web/test-results/.last-run.json`: untracked.
+
+Not checked by the reviewer, and not by me: standalone trace of `ComponentPreview`'s `readFile`; request header size with large chunked Keycloak tokens. R2 not run; no Must or Should is open.

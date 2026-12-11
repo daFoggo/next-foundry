@@ -36,6 +36,8 @@ COPY --from=prune /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
 RUN --mount=type=cache,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts
 COPY --from=prune /app/out/full/ .
+# The docs site reads its Engineering pages from the repo's docs/ folder, which turbo prune leaves out.
+COPY --from=prune /app/docs ./docs
 # The build does not need the auth variables; the server validates them at start.
 RUN mkdir -p apps/${APP}/public \
     && SKIP_ENV_VALIDATION=1 pnpm turbo run build --filter="$APP"
