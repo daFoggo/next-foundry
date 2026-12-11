@@ -6,11 +6,14 @@ import { cookies } from "next/headers"
 import {
   DEFAULT_ACCESS_MAX_AGE,
   DEFAULT_REFRESH_MAX_AGE,
+  deleteTokenCookie,
   getCookieNames,
   parsePkceCookie,
   pkceCookieName,
+  readTokenCookie,
   STATE_PATTERN,
   tokenCookieOptions,
+  writeTokenCookie,
 } from "./cookies"
 import type { Engine } from "./engine"
 import { AuthError } from "./errors"
@@ -41,24 +44,35 @@ export function createProvider(
   /** Writes the token cookies; the one place for the callback, the refresh and a token sign-in. */
   function storeTokens(store: CookieStore, tokens: TokenSet) {
     const refreshMaxAge = tokens.refresh_expires_in || DEFAULT_REFRESH_MAX_AGE
-    store.set(
+    const existing = store.getAll().map((c) => c.name)
+    writeTokenCookie(
+      store,
+      existing,
       names.access,
       tokens.access_token,
-      tokenCookieOptions(tokens.expires_in || DEFAULT_ACCESS_MAX_AGE)
+      tokens.expires_in || DEFAULT_ACCESS_MAX_AGE
     )
     if (tokens.refresh_token)
-      store.set(
+      writeTokenCookie(
+        store,
+        existing,
         names.refresh,
         tokens.refresh_token,
-        tokenCookieOptions(refreshMaxAge)
+        refreshMaxAge
       )
     if (tokens.id_token)
-      store.set(names.id, tokens.id_token, tokenCookieOptions(refreshMaxAge))
+      writeTokenCookie(
+        store,
+        existing,
+        names.id,
+        tokens.id_token,
+        refreshMaxAge
+      )
   }
 
   async function getSession(): Promise<Session | null> {
     await io()
-    const accessToken = (await cookies()).get(names.access)?.value
+    const accessToken = readTokenCookie(await cookies(), names.access)
     if (!accessToken) return null
     const claims = await engine.verify(accessToken)
     if (!claims) return null
@@ -71,13 +85,22 @@ export function createProvider(
     }
   }
 
+  /** Verifies the tokens (signature, issuer, client) before any cookie is written, then stores them. */
+  async function acceptTokens(store: CookieStore, tokens: TokenSet) {
+    if (!(await engine.verify(tokens.access_token))) {
+      const opaque = tokens.access_token.split(".").length !== 3
+      throw new AuthError(
+        opaque
+          ? "Access token rejected: it is not a JWT. Configure the provider to issue JWT access tokens."
+          : "Access token rejected: not valid for this app",
+        { expected: true }
+      )
+    }
+    storeTokens(store, tokens)
+  }
+
   async function signInWithTokens(tokens: TokenSet) {
-    // Same checks as getSession (signature, issuer, client) before any cookie is written.
-    if (!(await engine.verify(tokens.access_token)))
-      throw new AuthError("Access token rejected: not valid for this app", {
-        expected: true,
-      })
-    storeTokens(await cookies(), tokens)
+    await acceptTokens(await cookies(), tokens)
   }
 
   return {
@@ -97,8 +120,8 @@ export function createProvider(
 
     async signOut(redirectTo) {
       const store = await cookies()
-      const refreshToken = store.get(names.refresh)?.value
-      const idToken = store.get(names.id)?.value
+      const refreshToken = readTokenCookie(store, names.refresh)
+      const idToken = readTokenCookie(store, names.id)
       try {
         if (redirectTo && idToken && engine.endSessionUrl) {
           const url = await engine.endSessionUrl(idToken, redirectTo)
@@ -108,9 +131,10 @@ export function createProvider(
       } catch (error) {
         console.warn("[auth] logout error:", error)
       } finally {
-        store.delete(names.access)
-        store.delete(names.refresh)
-        store.delete(names.id)
+        const existing = store.getAll().map((c) => c.name)
+        deleteTokenCookie(store, existing, names.access)
+        deleteTokenCookie(store, existing, names.refresh)
+        deleteTokenCookie(store, existing, names.id)
         // One PKCE cookie per sign-in attempt, named after its state: drop every one that is left.
         for (const { name } of store.getAll())
           if (name.startsWith(`${names.pkce}.`)) store.delete(name)
@@ -171,7 +195,7 @@ export function createProvider(
             expected: true,
           })
 
-        storeTokens(
+        await acceptTokens(
           store,
           await engine.exchangeCode({
             code,

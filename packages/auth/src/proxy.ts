@@ -4,8 +4,11 @@ import type { NextRequest } from "next/server"
 import {
   DEFAULT_ACCESS_MAX_AGE,
   DEFAULT_REFRESH_MAX_AGE,
+  deleteTokenCookie,
   getCookieNames,
-  tokenCookieOptions,
+  planTokenCookies,
+  readTokenCookie,
+  writeTokenCookie,
 } from "./cookies"
 import type { Engine } from "./engine"
 import { isRejectedGrant } from "./errors"
@@ -53,10 +56,11 @@ export async function refreshWithEngine(
   let response = NextResponse.next({ request })
   const names = getCookieNames(options.cookieName)
 
-  const accessToken = request.cookies.get(names.access)?.value
-  const refreshToken = request.cookies.get(names.refresh)?.value
+  const accessToken = readTokenCookie(request.cookies, names.access)
+  const refreshToken = readTokenCookie(request.cookies, names.refresh)
 
   if (!accessToken && !refreshToken) return { response, isAuthenticated: false }
+  const existing = request.cookies.getAll().map((c) => c.name)
 
   // 1. The access token is good while it has more than 60 s left.
   const nowSeconds = Math.floor(Date.now() / 1000)
@@ -73,26 +77,39 @@ export async function refreshWithEngine(
     const newRefreshToken = tokens.refresh_token || refreshToken
 
     // Request cookies for the Server Components that render next, response cookies for the browser.
-    request.cookies.set(names.access, tokens.access_token)
-    request.cookies.set(names.refresh, newRefreshToken)
-    if (tokens.id_token) request.cookies.set(names.id, tokens.id_token)
+    for (const [name, value] of [
+      [names.access, tokens.access_token],
+      [names.refresh, newRefreshToken],
+      ...(tokens.id_token ? [[names.id, tokens.id_token]] : []),
+    ] as const) {
+      const plan = planTokenCookies(existing, name, value)
+      for (const stale of plan.remove) request.cookies.delete(stale)
+      for (const cookie of plan.set)
+        request.cookies.set(cookie.name, cookie.value)
+    }
 
     response = NextResponse.next({ request })
-    response.cookies.set(
+    writeTokenCookie(
+      response.cookies,
+      existing,
       names.access,
       tokens.access_token,
-      tokenCookieOptions(tokens.expires_in || DEFAULT_ACCESS_MAX_AGE)
+      tokens.expires_in || DEFAULT_ACCESS_MAX_AGE
     )
-    response.cookies.set(
+    writeTokenCookie(
+      response.cookies,
+      existing,
       names.refresh,
       newRefreshToken,
-      tokenCookieOptions(refreshMaxAge)
+      refreshMaxAge
     )
     if (tokens.id_token)
-      response.cookies.set(
+      writeTokenCookie(
+        response.cookies,
+        existing,
         names.id,
         tokens.id_token,
-        tokenCookieOptions(refreshMaxAge)
+        refreshMaxAge
       )
     response.headers.set("Cache-Control", "private, no-store")
 
@@ -108,9 +125,9 @@ export async function refreshWithEngine(
       console.error("[auth] token refresh failed:", error)
       return { response, isAuthenticated: current !== null }
     }
-    response.cookies.delete(names.access)
-    response.cookies.delete(names.refresh)
-    response.cookies.delete(names.id)
+    deleteTokenCookie(response.cookies, existing, names.access)
+    deleteTokenCookie(response.cookies, existing, names.refresh)
+    deleteTokenCookie(response.cookies, existing, names.id)
     return { response, isAuthenticated: false }
   }
 }

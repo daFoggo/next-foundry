@@ -57,11 +57,11 @@ An app bundles the provider modules it imports. The auth core does not import pr
 
 ## Rules
 
-- Verify JWT access tokens locally. The `oidc` provider requires JWT access tokens. Opaque access tokens are unsupported.
+- Verify JWT access tokens locally. The `oidc` provider requires JWT access tokens: an opaque token is rejected at sign-in with a message saying so. For a provider that issues opaque tokens, write a provider that introspects them (see Adding a provider).
 - Give every identity provider call a timeout, including discovery, key retrieval, refresh, and logout.
 - Refresh session tokens only in `proxy.ts`. Clear per-state PKCE cookies during sign-out.
 - Use `AuthError.expected` to decide which auth errors are safe to show. Keep internal addresses in server logs and use generic browser messages.
-- Token cookies can exceed the roughly 4 KB browser limit when tokens carry many claims. Keep token claims small and test with your largest role set.
+- A token that does not fit one cookie (4096 bytes with name and attributes) is stored in numbered chunks (`<name>.0`, `<name>.1`) and read back transparently. Browsers also cap the total cookies per site, so still keep token claims small.
 
 ## Adding a provider
 

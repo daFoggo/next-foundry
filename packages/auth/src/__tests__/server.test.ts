@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
+import { CHUNK_SIZE } from "../cookies"
 import type { Engine } from "../engine"
 import { AuthError, isExpectedAuthError } from "../errors"
 import type { TokenSet, VerifiedClaims } from "../types"
@@ -95,6 +96,21 @@ describe("session cookies", () => {
     ])
   })
 
+  it("signs in with a token too big for one cookie, reads it back and signs out clean", async () => {
+    const big = "b".repeat(CHUNK_SIZE * 2)
+    const provider = createProvider(
+      engine({ verify: async (t) => (t === big ? good : null) }),
+      OPTIONS
+    )
+    await provider.signInWithTokens({ ...tokens, access_token: big })
+    expect(
+      [...jar.map.keys()].filter((k) => k.startsWith("app.access"))
+    ).toEqual(["app.access.0", "app.access.1"])
+    expect((await provider.getSession())?.accessToken).toBe(big)
+    await provider.signOut()
+    expect(jar.map.size).toBe(0)
+  })
+
   it("rejects tokens that fail verification before writing any cookie", async () => {
     const provider = createProvider(
       engine({ verify: async () => null }),
@@ -106,6 +122,23 @@ describe("session cookies", () => {
 })
 
 describe("redirect flow", () => {
+  it("rejects an opaque access token from the redirect flow with a clear expected error", async () => {
+    const provider = createProvider(
+      engine({
+        exchangeCode: async () => ({ ...tokens, access_token: "opaque" }),
+      }),
+      OPTIONS
+    )
+    const url = await provider.oauth.start("http://app.test/auth/callback")
+    const state = new URL(url).searchParams.get("state")
+    const error = await provider.oauth.exchangeCode("c", state).catch((e) => e)
+    expect(isExpectedAuthError(error)).toBe(true)
+    expect(String(error.message)).toContain("not a JWT")
+    expect([...jar.map.keys()].some((k) => k.startsWith("app.access"))).toBe(
+      false
+    )
+  })
+
   it("keeps one PKCE cookie per state and consumes it once", async () => {
     const provider = createProvider(engine(), OPTIONS)
     const a = new URL(
@@ -194,5 +227,21 @@ describe("fresh verification", () => {
     const proves = createProvider(engine({ refresh }), OPTIONS)
     expect((await proves.verifySessionFresh())?.userId).toBe("u1")
     expect(refresh).not.toHaveBeenCalled()
+  })
+})
+
+describe("a custom backend", () => {
+  it("is asked for the provider with the app's options", async () => {
+    const { getAuthProvider } = await import("../server")
+    const provided = { id: "custom" } as never
+    const getProvider = vi.fn(async () => provided)
+    const out = await getAuthProvider(
+      {
+        backend: { custom: { id: "x", getProvider, updateSession: vi.fn() } },
+      } as never,
+      OPTIONS
+    )
+    expect(out).toBe(provided)
+    expect(getProvider).toHaveBeenCalledWith(OPTIONS)
   })
 })

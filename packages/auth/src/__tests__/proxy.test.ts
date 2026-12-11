@@ -1,6 +1,7 @@
-import { NextRequest } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 import { describe, expect, it, vi } from "vitest"
 
+import { CHUNK_SIZE } from "../cookies"
 import type { Engine } from "../engine"
 import { TokenError } from "../errors"
 import { refreshWithEngine as updateSession } from "../proxy"
@@ -88,6 +89,40 @@ describe("updateSession", () => {
     )
   })
 
+  it("stores a token too big for one cookie in chunks and drops the old whole cookie", async () => {
+    const big = "t".repeat(CHUNK_SIZE + 50)
+    const result = await updateSession(
+      request({ "app.access": "old", "app.refresh": "r" }),
+      OPTIONS,
+      engine({
+        verify: (t) => (t === big ? claims(now() + 300) : claims(now() + 10)),
+        refresh: async () => ({
+          access_token: big,
+          refresh_token: "r2",
+          expires_in: 300,
+        }),
+      })
+    )
+    expect(result.isAuthenticated).toBe(true)
+    const set = result.response.cookies.getAll().filter((c) => c.value)
+    expect(set.map((c) => c.name).toSorted()).toEqual([
+      "app.access.0",
+      "app.access.1",
+      "app.refresh",
+    ])
+    expect(
+      set
+        .filter((c) => c.name.startsWith("app.access"))
+        .map((c) => c.value)
+        .join("")
+    ).toBe(big)
+    // The old whole cookie is cleared, or the browser would keep sending both.
+    expect(
+      result.response.cookies.getAll().find((c) => c.name === "app.access")
+        ?.value
+    ).toBe("")
+  })
+
   it("keeps the cookies and a still-valid token during an outage", async () => {
     const result = await updateSession(
       request({ "app.access": "a", "app.refresh": "r" }),
@@ -158,5 +193,25 @@ describe("updateSession", () => {
     )
     expect(result.isAuthenticated).toBe(false)
     expect(names(result)).toContain("app.refresh")
+  })
+})
+
+describe("a custom backend", () => {
+  it("handles the proxy step itself", async () => {
+    const { updateSession: route } = await import("../proxy")
+    const result = { response: NextResponse.next(), isAuthenticated: true }
+    const customStep = vi.fn(async () => result)
+    const req = request({})
+    const out = await route(req, OPTIONS, {
+      backend: {
+        custom: {
+          id: "x",
+          getProvider: async () => ({}) as never,
+          updateSession: customStep,
+        },
+      },
+    } as never)
+    expect(out).toBe(result)
+    expect(customStep).toHaveBeenCalledWith(req, OPTIONS)
   })
 })
