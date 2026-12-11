@@ -1,7 +1,6 @@
 ---
 title: Advanced patterns
 description: Large uploads, streaming, telemetry and instant-navigation tests.
-group: architecture
 ---
 
 # Advanced data fetching and production patterns

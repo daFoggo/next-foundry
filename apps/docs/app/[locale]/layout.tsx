@@ -1,70 +1,44 @@
+import { DocsLayout } from "fumadocs-ui/layouts/docs"
+import { RootProvider } from "fumadocs-ui/provider/next"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
-import { hasLocale, NextIntlClientProvider } from "next-intl"
-import { getTranslations } from "next-intl/server"
 import { locale as rootLocale } from "next/root-params"
 
-import "@workspace/ui/globals.css"
-import "../shiki.css"
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@workspace/ui/components/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-import { ThemeProvider } from "@/components/theme-provider"
-import { routing } from "@/i18n/routing"
-import { getNav } from "@/lib/nav"
-import { cn } from "@workspace/ui/lib/utils"
-
-const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
-const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+import "../global.css"
+import { i18n } from "@/lib/i18n"
+import { provider } from "@/lib/i18n-ui"
+import { source } from "@/lib/source"
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }))
+  return i18n.languages.map((locale) => ({ locale }))
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("meta")
-  return {
-    title: { default: t("siteName"), template: `%s | ${t("siteName")}` },
-    description: t("description"),
-  }
+export const metadata: Metadata = {
+  title: { default: "next-foundry docs", template: "%s | next-foundry docs" },
+  description:
+    "Engineering guides, design principles and a gallery of blocks for next-foundry.",
 }
 
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const locale = await rootLocale()
-  if (!hasLocale(routing.locales, locale)) {
+  if (!(i18n.languages as readonly string[]).includes(locale)) {
     notFound()
   }
-  const t = await getTranslations("nav")
 
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={cn(fontSans.variable, fontMono.variable, "font-sans")}
-    >
-      <body className="bg-background text-foreground antialiased">
-        <NextIntlClientProvider>
-          <ThemeProvider>
-            <SidebarProvider>
-              <AppSidebar sections={await getNav(locale)} />
-              <SidebarInset>
-                <SidebarTrigger
-                  className="m-2 md:hidden"
-                  aria-label={t("openNavigation")}
-                />
-                <div className="mx-auto w-full max-w-4xl min-w-0 flex-1 px-4 py-8 md:px-8">
-                  {children}
-                </div>
-              </SidebarInset>
-            </SidebarProvider>
-          </ThemeProvider>
-        </NextIntlClientProvider>
+    <html lang={locale} suppressHydrationWarning>
+      <body className="flex min-h-screen flex-col">
+        <RootProvider i18n={provider(locale)}>
+          <DocsLayout
+            tree={source.getPageTree(locale)}
+            nav={{ title: "next-foundry" }}
+            i18n
+          >
+            {children}
+          </DocsLayout>
+        </RootProvider>
       </body>
     </html>
   )

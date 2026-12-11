@@ -19,7 +19,7 @@ const route = (file: string) =>
     .replaceAll("\\", "/")
     .replace(/\.html$/, "")
 
-/** Route (`/en/design`) to its HTML, for the localized pages only. */
+/** Built route (`/en/design`) to its HTML, for the localized pages only. */
 export const pages = new Map(
   existsSync(root)
     ? htmlFiles(root)
@@ -27,3 +27,7 @@ export const pages = new Map(
         .map((file) => [route(file), readFileSync(file, "utf8")] as const)
     : []
 )
+
+/** Built route of a served URL: English has no prefix, so `/design` is built as `/en/design`. */
+export const built = (url: string) =>
+  /^\/vi(\/|$)/.test(url) ? url : `/en${url === "/" ? "" : url}`

@@ -1,7 +1,6 @@
 ---
 title: Writing standard
 description: How to write docs, READMEs, reports and commit text.
-group: standards
 ---
 
 # Documentation writing standard

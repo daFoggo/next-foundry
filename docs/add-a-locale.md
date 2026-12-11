@@ -1,7 +1,6 @@
 ---
 title: Add a locale
 description: Add a language to the docs site, with UI messages and translated pages.
-group: guides
 ---
 
 # Add a locale

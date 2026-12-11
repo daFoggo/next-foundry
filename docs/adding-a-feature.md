@@ -1,7 +1,6 @@
 ---
 title: Add a feature
 description: Add a dashboard feature end to end, in file order.
-group: guides
 ---
 
 # Adding a feature

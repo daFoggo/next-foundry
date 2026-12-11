@@ -3,7 +3,7 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 
 import { redirects } from "../lib/redirects"
-import { pages } from "./pages"
+import { built, pages } from "./pages"
 
 const sections = ["get-started", "engineering", "design", "blocks"]
 
@@ -19,20 +19,16 @@ describe("site structure", () => {
 
   it("lists the four sections on the home page, in order", () => {
     const home = pages.get("/en") ?? ""
-    const hrefs = sections.map((section) =>
-      home.indexOf(`href="/en/${section}"`)
-    )
+    const hrefs = sections.map((section) => home.indexOf(`href="/${section}"`))
     expect(hrefs.every((index) => index >= 0)).toBe(true)
     expect(hrefs).toEqual(hrefs.toSorted((a, b) => a - b))
   })
 
   it("redirects every old URL to a page that exists", () => {
-    const missing = redirects.flatMap(({ destination }) =>
-      ["en", "vi"]
-        // `:slug` only appears where the destination keeps the old name.
-        .map((locale) => destination.replace(":locale", locale))
-        .filter((to) => !to.includes(":") && !pages.has(to))
-    )
+    const missing = redirects
+      // `:slug` only appears where the destination keeps the old name.
+      .map(({ destination }) => destination)
+      .filter((to) => !to.includes(":") && !pages.has(built(to)))
     expect(missing).toEqual([])
   })
 

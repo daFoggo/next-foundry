@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { pages, root } from "./pages"
+import { built, pages, root } from "./pages"
 import { existsSync } from "node:fs"
 
 describe("built pages", () => {
@@ -34,9 +34,9 @@ describe("built pages", () => {
         // Anchors, the API and static files are not routes; external links are not crawled.
         if (!href.startsWith("/") && !href.startsWith("#")) continue
         const [target = "", hash = ""] = href.split("#")
-        const to = (target.split("?")[0] || from).replace(/\/$/, "") || "/"
-        if (to.startsWith("/api/") || to.startsWith("/r/")) continue
-        const page = pages.get(to)
+        const served = (target.split("?")[0] ?? "").replace(/\/$/, "") || "/"
+        if (served.startsWith("/api/") || served.startsWith("/r/")) continue
+        const page = pages.get(target ? built(served) : from)
         if (page === undefined) {
           broken.push(`${from} -> ${href}`)
         } else if (hash && !page.includes(`id="${hash}"`)) {

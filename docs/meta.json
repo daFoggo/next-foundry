@@ -1,10 +1,15 @@
 {
+  "title": "Engineering",
+  "root": true,
   "pages": [
+    "index",
+    "---Guides---",
     "adding-a-feature",
     "add-an-auth-provider",
     "add-a-locale",
     "change-theme-tokens",
     "add-a-block",
+    "---Architecture---",
     "project-structure",
     "data-fetching",
     "routing-and-layouts",
@@ -14,7 +19,9 @@
     "client-state",
     "performance-optimization",
     "advanced-patterns",
+    "---Standards---",
     "writing-standard",
+    "---Reference---",
     "reference"
   ]
 }

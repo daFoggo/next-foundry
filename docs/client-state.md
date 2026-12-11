@@ -1,7 +1,6 @@
 ---
 title: Client state
 description: Where a value lives and when to use Zustand.
-group: architecture
 ---
 
 # Client state
