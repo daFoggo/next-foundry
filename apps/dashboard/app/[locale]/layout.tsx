@@ -7,7 +7,6 @@ import { notFound } from "next/navigation"
 import "@workspace/ui/globals.css"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { ThemeProvider } from "@/components/theme-provider"
 import { routing } from "@/i18n/routing"
 
 const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
@@ -36,9 +35,7 @@ export default async function LocaleLayout({
       className={cn(fontSans.variable, fontMono.variable, "font-sans")}
     >
       <body className="antialiased">
-        <ThemeProvider>
-          <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        </ThemeProvider>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
   )

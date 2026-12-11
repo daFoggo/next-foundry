@@ -58,7 +58,6 @@ export const organizationJsonLd = () => ({
   name: site.name,
   url: site.url,
   description: site.description,
-  sameAs: site.social.map((s) => s.href),
 })
 
 /** JSON for a `<script type="application/ld+json">`: `<` is escaped, so no string in it can close the tag. */

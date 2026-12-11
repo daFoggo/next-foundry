@@ -11,12 +11,10 @@ describe("site config", () => {
     expect(site.dashboardUrl).toBe(new URL(site.dashboardUrl).origin)
   })
 
-  it("has a label in every catalog for each nav and social key", async () => {
+  it("has a label in every catalog for each nav key", async () => {
     for (const locale of ["en", "vi"] as const) {
       const layout = await messageKeys(locale, "layout")
       for (const { key } of site.nav) expect(layout).toContain(`nav.${key}`)
-      for (const { key } of site.social)
-        expect(layout).toContain(`footer.${key}`)
     }
   })
 

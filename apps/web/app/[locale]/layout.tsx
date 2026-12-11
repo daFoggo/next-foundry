@@ -7,9 +7,7 @@ import { notFound } from "next/navigation"
 import "@workspace/ui/globals.css"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
-import { ThemeProvider } from "@/components/theme-provider"
+import { SiteNav } from "@/components/site-nav"
 import { site } from "@/config/site"
 import { routing } from "@/i18n/routing"
 import { jsonLd, organizationJsonLd } from "@/lib/seo"
@@ -42,14 +40,11 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={cn(fontSans.variable, fontMono.variable, "font-sans")}
     >
-      <body className="flex min-h-svh flex-col antialiased">
-        <ThemeProvider>
-          <NextIntlClientProvider messages={{ common }}>
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-          </NextIntlClientProvider>
-        </ThemeProvider>
+      <body className="antialiased">
+        <NextIntlClientProvider messages={{ common }}>
+          <SiteNav />
+          <main className="p-4">{children}</main>
+        </NextIntlClientProvider>
         <script
           type="application/ld+json"
           // The documented way to inline JSON-LD (guides/json-ld.md); jsonLd() escapes `<`.

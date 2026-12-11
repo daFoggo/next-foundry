@@ -4,11 +4,5 @@
     "home": "Trang chủ",
     "about": "Giới thiệu"
   },
-  "dashboard": "Mở bảng điều khiển",
-  "footer": {
-    "tagline": "Xây dựng trên một nền tảng vững chắc.",
-    "social": "Liên kết mạng xã hội",
-    "github": "GitHub",
-    "rights": "© {name}. Bảo lưu mọi quyền."
-  }
+  "dashboard": "Mở bảng điều khiển"
 }

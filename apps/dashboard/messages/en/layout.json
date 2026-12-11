@@ -4,16 +4,9 @@
     "home": "Home",
     "invoices": "Invoices"
   },
-  "userMenu": {
-    "label": "Account menu",
-    "signedInAs": "Signed in as"
-  },
   "home": {
     "title": "Welcome, {name}",
     "description": "Your workspace at a glance.",
-    "invoicesCard": "Invoices",
-    "invoicesHint": "Review and create invoices.",
-    "rolesCard": "Your roles",
     "noRoles": "No roles assigned"
   }
 }

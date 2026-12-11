@@ -8,7 +8,7 @@ const origin = (value: string | undefined, fallback: string) =>
   new URL(value || fallback).origin
 
 /**
- * The one place that names the site. Navigation, the footer, the sitemap and the JSON-LD all read it;
+ * The one place that names the site. Navigation, the sitemap and the JSON-LD all read it;
  * link labels live in `messages/<locale>/layout.json` under the same `key`.
  */
 export const site = {
@@ -24,8 +24,6 @@ export const site = {
     { key: "home", href: "/" },
     { key: "about", href: "/about" },
   ],
-  // Placeholder links: replace them with your own accounts.
-  social: [{ key: "github", href: "https://github.com/example/next-foundry" }],
 } as const
 
 export type NavKey = (typeof site.nav)[number]["key"]
