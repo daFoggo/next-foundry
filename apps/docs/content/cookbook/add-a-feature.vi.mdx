@@ -1,0 +1,29 @@
+---
+title: Thêm một tính năng
+description: Thêm một tính năng của dashboard từ đầu đến cuối.
+---
+
+Một tính năng là một thư mục trong `apps/dashboard/features/<name>/`, sở hữu schema, lời gọi backend, query, action và component của nó. Thư mục `app/` chỉ ghép các tính năng lại.
+
+Quy trình đầy đủ, kèm hình dạng tệp và danh sách kiểm tra, nằm trong [tiêu chuẩn thêm tính năng](/standards/adding-a-feature) (chỉ có tiếng Anh). Trang này nêu thứ tự và các lệnh kiểm tra.
+
+## Các bước
+
+1. Định nghĩa các schema Zod trong `schemas.ts`.
+2. Tách các lời gọi backend vào `server.ts` và parse mọi phản hồi bằng một schema.
+3. Đọc dữ liệu trong `queries.ts`. Kiểm tra quyền trước, rồi loại bỏ truy vấn trùng trong cùng một request.
+4. Thay đổi dữ liệu trong `actions.ts`. Kiểm tra quyền, xác thực đầu vào, ghi, làm hết hạn cache, rồi chuyển hướng.
+5. Dựng các component trong `components/`.
+6. Đăng ký đường dẫn trong `config/routes.ts`, liên kết trong `config/navigation.ts` và quy tắc truy cập trong `config/permissions.ts`.
+7. Ghép route trong `app/[locale]/` và stream nội dung chỉ có lúc request phía sau Suspense.
+8. Thêm test trong `features/<name>/__tests__/` và một spec end-to-end trong `e2e/`.
+
+## Kiểm tra
+
+```bash
+pnpm check
+```
+
+`pnpm check` chạy Oxlint, `oxfmt --check`, kiểm tra kiểu và các unit test. Oxlint báo lỗi khi một tính năng import phần nội bộ của tính năng khác. Mở route trong ứng dụng đang chạy trước khi coi tính năng là xong.
+
+Tiêu chuẩn liên quan: [cấu trúc dự án](/standards/project-structure), [lấy dữ liệu](/standards/data-fetching) và [routing và layout](/standards/routing-and-layouts).

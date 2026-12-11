@@ -143,12 +143,11 @@ export default defineConfig({
       },
     },
     {
-      // The docs site is English only, has no [locale] routing and its examples are literal UI: skip the
-      // locale-message rules and the next-intl navigation bans; keep the design-syntax and UI import bans.
-      files: ["apps/docs/**/*.{ts,tsx}"],
+      // Registry examples are the source that `shadcn add` copies into other projects: their sample
+      // text stays literal and language-neutral. Everything else in apps/docs keeps the app rules.
+      files: ["apps/docs/registry/examples/**/*.tsx"],
       rules: {
         "rs/no-restricted-syntax": restrictedSyntax(designSyntax),
-        "no-restricted-imports": restrictedImports(uiImportBans),
       },
     },
     {

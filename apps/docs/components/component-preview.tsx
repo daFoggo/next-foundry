@@ -2,16 +2,18 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 
 import { highlight } from "fumadocs-core/highlight"
+import { cacheLife } from "next/cache"
 
 import { CopyButton } from "@/components/copy-button"
 import { PreviewTabs } from "@/components/preview-tabs"
+import { siteUrl } from "@/lib/site"
 import { examples, type ExampleName } from "@/registry/examples"
 
-// Set REGISTRY_URL to the deployed docs origin so the copied command resolves.
-const registryUrl =
-  process.env.NEXT_PUBLIC_REGISTRY_URL ?? "http://localhost:3002"
-
 export async function ComponentPreview({ name }: { name: ExampleName }) {
+  "use cache"
+  // The source file only changes with a deploy.
+  cacheLife("max")
+
   const Example = examples[name]
   const source = await readFile(
     path.join(process.cwd(), "registry/examples", `${name}.tsx`),
@@ -21,7 +23,7 @@ export async function ComponentPreview({ name }: { name: ExampleName }) {
     lang: "tsx",
     themes: { light: "github-light", dark: "github-dark" },
   })
-  const command = `pnpm dlx shadcn@latest add ${registryUrl}/r/${name}.json`
+  const command = `pnpm dlx shadcn@latest add ${siteUrl}/r/${name}.json`
 
   return (
     <div className="not-prose my-6 flex flex-col gap-3">

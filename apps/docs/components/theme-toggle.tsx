@@ -1,6 +1,7 @@
 "use client"
 
 import { MoonIcon, SunIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 
 import { Button } from "@workspace/ui/components/button"
@@ -14,13 +15,14 @@ import {
 const themes = ["light", "dark", "system"] as const
 
 export function ThemeToggle() {
+  const t = useTranslations("nav")
   const { setTheme } = useTheme()
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" size="icon" aria-label="Toggle theme" />
+          <Button variant="ghost" size="icon" aria-label={t("toggleTheme")} />
         }
       >
         <SunIcon className="dark:hidden" />
@@ -28,12 +30,8 @@ export function ThemeToggle() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {themes.map((theme) => (
-          <DropdownMenuItem
-            key={theme}
-            className="capitalize"
-            onClick={() => setTheme(theme)}
-          >
-            {theme}
+          <DropdownMenuItem key={theme} onClick={() => setTheme(theme)}>
+            {t(`theme.${theme}`)}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

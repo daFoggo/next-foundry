@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "siteName": "Tài liệu next-foundry",
+    "description": "Component, công thức và tiêu chuẩn kỹ thuật của next-foundry."
+  },
+  "nav": {
+    "brand": "next-foundry",
+    "components": "Component",
+    "cookbook": "Công thức",
+    "standards": "Tiêu chuẩn",
+    "openNavigation": "Mở điều hướng",
+    "language": "Ngôn ngữ",
+    "toggleTheme": "Đổi giao diện",
+    "theme": { "light": "Sáng", "dark": "Tối", "system": "Theo hệ thống" }
+  },
+  "home": {
+    "title": "Tài liệu next-foundry",
+    "lead": "Component, công thức và tiêu chuẩn kỹ thuật của nền next-foundry.",
+    "componentsText": "Các component shadcn của packages/ui, có bản xem trước trực tiếp và lệnh cài một dòng.",
+    "cookbookText": "Công thức: thêm tính năng, thêm nhà cung cấp xác thực, thêm component, đổi giao diện, thêm ngôn ngữ.",
+    "standardsText": "Các tiêu chuẩn kỹ thuật trong docs/, đọc trực tiếp từ kho mã.",
+    "start": "Bắt đầu"
+  },
+  "search": {
+    "label": "Tìm trong tài liệu",
+    "empty": "Không có kết quả."
+  },
+  "toc": { "title": "Trong trang này" },
+  "preview": {
+    "preview": "Xem trước",
+    "code": "Mã",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép"
+  },
+  "standards": {
+    "title": "Tiêu chuẩn",
+    "lead": "Các tiêu chuẩn kỹ thuật trong thư mục docs/ của kho mã.",
+    "englishOnly": "Các tiêu chuẩn chỉ có tiếng Anh. Nội dung giữ nguyên ở mọi ngôn ngữ.",
+    "count": "{count, plural, other {# tài liệu}}"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Trang này không tồn tại.",
+    "home": "Về trang chủ"
+  }
+}

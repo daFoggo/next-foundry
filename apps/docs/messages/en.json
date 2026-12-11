@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "siteName": "next-foundry docs",
+    "description": "Components, recipes and engineering standards of next-foundry."
+  },
+  "nav": {
+    "brand": "next-foundry",
+    "components": "Components",
+    "cookbook": "Cookbook",
+    "standards": "Standards",
+    "openNavigation": "Open navigation",
+    "language": "Language",
+    "toggleTheme": "Toggle theme",
+    "theme": { "light": "Light", "dark": "Dark", "system": "System" }
+  },
+  "home": {
+    "title": "next-foundry documentation",
+    "lead": "Components, recipes and the engineering standards of the next-foundry base.",
+    "componentsText": "The shadcn components of packages/ui with live previews and a one-line install.",
+    "cookbookText": "Recipes: add a feature, add an auth provider, add a component, change the theme, add a language.",
+    "standardsText": "The engineering standards in docs/, read in place from the repository.",
+    "start": "Get started"
+  },
+  "search": {
+    "label": "Search the docs",
+    "empty": "No results."
+  },
+  "toc": { "title": "On this page" },
+  "preview": {
+    "preview": "Preview",
+    "code": "Code",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "standards": {
+    "title": "Standards",
+    "lead": "The engineering standards from the repository's docs/ folder.",
+    "englishOnly": "The standards are written in English only. They stay the same in every language.",
+    "count": "{count, plural, one {# document} other {# documents}}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist.",
+    "home": "Back to the home page"
+  }
+}

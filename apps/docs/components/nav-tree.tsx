@@ -1,10 +1,9 @@
 "use client"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
 import type { Node } from "fumadocs-core/page-tree"
 
 import { cn } from "@workspace/ui/lib/utils"
+import { Link, usePathname } from "@/i18n/navigation"
 
 function NavNode({ node, pathname }: { node: Node; pathname: string }) {
   if (node.type === "separator") {
