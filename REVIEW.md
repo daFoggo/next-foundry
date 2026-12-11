@@ -6,7 +6,6 @@ Read by the sdlc reviewer and by any PR review before every review. Keep it unde
 - Behavior breaks for a signed-in user in any locale or either theme.
 - Data or auth: a read or action that does not authorize next to the data, a token or email in a cache key or tag,
   a failed backend request turned into empty data, an action that skips Zod, a secret or internal address sent to the browser.
-- A rule card in `.claude/rules/` is broken.
 
 ## Should fix
 - New logic in `schemas.ts`, `server.ts`, `queries.ts` or `actions.ts` without a Vitest case that fails when it breaks.
