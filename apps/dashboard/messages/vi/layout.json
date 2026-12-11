@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "label": "Điều hướng chính",
+    "home": "Trang chủ",
+    "invoices": "Hóa đơn"
+  },
+  "userMenu": {
+    "label": "Menu tài khoản",
+    "signedInAs": "Đăng nhập với"
+  },
+  "home": {
+    "title": "Chào {name}",
+    "description": "Tổng quan không gian làm việc của bạn.",
+    "invoicesCard": "Hóa đơn",
+    "invoicesHint": "Xem và tạo hóa đơn.",
+    "rolesCard": "Vai trò của bạn",
+    "noRoles": "Chưa có vai trò nào"
+  }
+}
