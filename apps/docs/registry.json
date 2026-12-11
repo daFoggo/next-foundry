@@ -55,7 +55,8 @@
           "path": "../../packages/ui/src/components/button.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "registryDependencies": ["utils"]
     },
     {
       "name": "card",
