@@ -43,10 +43,11 @@ RUN mkdir -p apps/${APP}/public \
 # A local stand-in for the backend: the compose "mock" profile runs it (apps/dashboard/scripts/mock-api.mjs).
 FROM build AS mock-api
 ENV NODE_ENV=production PORT=4010
-USER node
+# uid 1000 is the image's `node` user; a numeric id lets Kubernetes verify runAsNonRoot.
+USER 1000:1000
 EXPOSE 4010
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
-    CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}/health" || exit 1
+    CMD ["sh", "-c", "wget -q -O /dev/null http://127.0.0.1:${PORT}/health"]
 CMD ["node", "apps/dashboard/scripts/mock-api.mjs"]
 
 FROM ${NODE_IMAGE} AS runtime
@@ -64,9 +65,10 @@ WORKDIR /srv
 COPY --from=build --chown=node:node /app/apps/${APP}/.next/standalone ./
 COPY --from=build --chown=node:node /app/apps/${APP}/.next/static ./apps/${APP}/.next/static
 COPY --from=build --chown=node:node /app/apps/${APP}/public ./apps/${APP}/public
-USER node
+# uid 1000 is the image's `node` user; a numeric id lets Kubernetes verify runAsNonRoot.
+USER 1000:1000
 EXPOSE ${PORT}
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \
-    CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}${HEALTH_PATH}" || exit 1
+    CMD ["sh", "-c", "wget -q -O /dev/null http://127.0.0.1:${PORT}${HEALTH_PATH}"]
 # Docker sets HOSTNAME to the container id at run time, so bind to all interfaces here.
 CMD ["sh", "-c", "HOSTNAME=0.0.0.0 exec node apps/${APP}/server.js"]
