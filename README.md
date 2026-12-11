@@ -6,9 +6,11 @@ A pnpm and Turborepo workspace for authenticated Next.js dashboards.
 | --------------------- | -------------------------------------------------------------- |
 | `apps/dashboard`      | Authenticated app with the invoice feature. Runs on port 3000. |
 | `apps/web`            | Public site. Runs on port 3001.                                |
-| `apps/keycloak-theme` | Keycloak login theme.                                          |
+| `apps/docs`           | Documentation site (Fumadocs). Runs on port 3002.              |
+| `apps/keycloak-theme` | Keycloak login theme. Runs on port 3003.                       |
 | `packages/ui`         | Shared shadcn components. Import `@workspace/ui/components/*`. |
 | `packages/auth`       | Auth contracts, session cookies, proxy refresh, and providers. |
+| `packages/brand`      | Logo mark and name (`@workspace/brand`).                       |
 
 The rules for each area live in [`docs/`](docs/project-structure.md). Read [`AGENTS.md`](AGENTS.md) first.
 
