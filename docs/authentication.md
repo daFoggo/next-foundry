@@ -1,7 +1,6 @@
 ---
 title: Authentication
 description: "The session model: flow, data access layer and permissions."
-group: architecture
 ---
 
 # Authentication

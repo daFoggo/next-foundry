@@ -1,7 +1,6 @@
 ---
 title: Performance
 description: Code splitting, lazy loading and Core Web Vitals.
-group: architecture
 ---
 
 # Frontend performance

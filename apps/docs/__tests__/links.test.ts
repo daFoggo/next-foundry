@@ -11,10 +11,10 @@ describe("built pages", () => {
   it("renders both locales", () => {
     expect([...pages.keys()]).toEqual(
       expect.arrayContaining([
-        "/en",
+        "/",
         "/vi",
         "/vi/blocks/login-form",
-        "/en/engineering/adding-a-feature",
+        "/engineering/adding-a-feature",
       ])
     )
   })
@@ -34,9 +34,9 @@ describe("built pages", () => {
         // Anchors, the API and static files are not routes; external links are not crawled.
         if (!href.startsWith("/") && !href.startsWith("#")) continue
         const [target = "", hash = ""] = href.split("#")
-        const to = (target.split("?")[0] || from).replace(/\/$/, "") || "/"
-        if (to.startsWith("/api/") || to.startsWith("/r/")) continue
-        const page = pages.get(to)
+        const served = (target.split("?")[0] ?? "").replace(/\/$/, "") || "/"
+        if (served.startsWith("/api/") || served.startsWith("/r/")) continue
+        const page = pages.get(target ? served : from)
         if (page === undefined) {
           broken.push(`${from} -> ${href}`)
         } else if (hash && !page.includes(`id="${hash}"`)) {

@@ -1,7 +1,6 @@
 ---
 title: Routing and layouts
 description: Route segments, layouts, parallel and intercepting routes.
-group: architecture
 ---
 
 # Routing, layouts, and route segments

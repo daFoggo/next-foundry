@@ -1,7 +1,6 @@
 ---
 title: Internationalization
 description: Locale routing, UI text and formatting.
-group: architecture
 ---
 
 # Internationalization

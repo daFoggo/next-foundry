@@ -1,20 +1,20 @@
 ---
 title: Add a locale
 description: Add a language to the docs site, with UI messages and translated pages.
-group: guides
 ---
 
 # Add a locale
 
-The docs site uses next-intl for UI text and Fumadocs for page content. Both read the locale from the `[locale]` URL segment. This guide adds the language `fr`. For the dashboard and the public site, see [internationalization](internationalization.md).
+The docs site uses Fumadocs i18n. English has no URL prefix. Every other language has its own route folder under `apps/docs/app/`, such as `app/vi`. This guide adds the language `fr`. For the dashboard and the public site, see [internationalization](internationalization.md).
 
 ## Steps
 
-1. Add `"fr"` to `locales` in `apps/docs/i18n/routing.ts`. The Fumadocs loader in `lib/source.ts` reads the same list.
-2. Copy `apps/docs/messages/en.json` to `messages/fr.json`. Translate the values and keep every key.
-3. Add the language name to `labels` in `components/language-switch.tsx`. Write it in its own language.
-4. Translate a page by adding a twin file with the locale before the extension: `content/get-started/index.fr.mdx` next to `index.mdx`. Add `meta.fr.json` to translate a folder title.
-5. Leave a page untranslated to show the English version under `/fr`. A page needs no `.fr.mdx` file to exist.
+1. Add `"fr"` to `languages` in `apps/docs/lib/i18n.ts`. The loader in `lib/source.ts`, the search route and the redirects read the same list.
+2. Add an `fr` entry to `lib/i18n-ui.ts` with `displayName` and the translated strings of the Fumadocs UI. A missing key shows in English.
+3. Copy `app/vi` to `app/fr`. Replace `"vi"` with `"fr"` in its `layout.tsx` and `[[...slug]]/page.tsx`.
+4. Add the labels of `components/component-preview.tsx` for `fr`.
+5. Translate a page by adding a twin file with the locale before the extension: `content/get-started/index.fr.mdx` next to `index.mdx`. Add `meta.fr.json` to translate a folder title.
+6. Leave a page untranslated to show the English version under `/fr`. A page needs no `.fr.mdx` file to exist.
 
 The files in `docs/` stay English-only. They show in every language.
 

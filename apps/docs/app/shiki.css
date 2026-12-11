@@ -1,9 +1,0 @@
-/* Shiki emits both themes as CSS variables; the dark class picks the dark one. */
-.dark .shiki,
-.dark .shiki span {
-  color: var(--shiki-dark);
-}
-
-.shiki {
-  background: transparent !important;
-}

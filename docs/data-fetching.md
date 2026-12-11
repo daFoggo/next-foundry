@@ -1,7 +1,6 @@
 ---
 title: Data fetching and caching
 description: How the dashboard reads, caches and writes data.
-group: architecture
 ---
 
 # Data fetching, caching and mutation

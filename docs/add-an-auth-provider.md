@@ -1,7 +1,6 @@
 ---
 title: Add an auth provider
 description: Register an existing provider or write a new one behind the provider seam.
-group: guides
 ---
 
 # Add an auth provider

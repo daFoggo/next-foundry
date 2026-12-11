@@ -12,27 +12,25 @@ describe("site structure", () => {
     "has an index page for every section in %s",
     (locale) => {
       for (const section of sections) {
-        expect(pages.has(`/${locale}/${section}`)).toBe(true)
+        expect(pages.has(`${locale === "en" ? "" : "/vi"}/${section}`)).toBe(
+          true
+        )
       }
     }
   )
 
   it("lists the four sections on the home page, in order", () => {
-    const home = pages.get("/en") ?? ""
-    const hrefs = sections.map((section) =>
-      home.indexOf(`href="/en/${section}"`)
-    )
+    const home = pages.get("/") ?? ""
+    const hrefs = sections.map((section) => home.indexOf(`href="/${section}"`))
     expect(hrefs.every((index) => index >= 0)).toBe(true)
     expect(hrefs).toEqual(hrefs.toSorted((a, b) => a - b))
   })
 
   it("redirects every old URL to a page that exists", () => {
-    const missing = redirects.flatMap(({ destination }) =>
-      ["en", "vi"]
-        // `:slug` only appears where the destination keeps the old name.
-        .map((locale) => destination.replace(":locale", locale))
-        .filter((to) => !to.includes(":") && !pages.has(to))
-    )
+    const missing = redirects
+      // `:slug` only appears where the destination keeps the old name.
+      .map(({ destination }) => destination)
+      .filter((to) => !to.includes(":") && !pages.has(to))
     expect(missing).toEqual([])
   })
 
@@ -41,7 +39,7 @@ describe("site structure", () => {
       .filter((file) => file.endsWith(".md") && file !== "debt.md")
       .map((file) => file.replace(/\.md$/, ""))
     for (const slug of kept) {
-      expect(pages.has(`/en/engineering/${slug}`)).toBe(true)
+      expect(pages.has(`/engineering/${slug}`)).toBe(true)
     }
   })
 })

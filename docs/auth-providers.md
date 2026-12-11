@@ -1,7 +1,6 @@
 ---
 title: Auth providers
 description: The registered providers, their rules and the Keycloak methods.
-group: architecture
 ---
 
 # Auth providers

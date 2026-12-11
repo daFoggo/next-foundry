@@ -1,7 +1,6 @@
 ---
 title: Add a block
 description: Add a composed UI block to the gallery and publish it through the shadcn registry.
-group: guides
 ---
 
 # Add a block

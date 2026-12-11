@@ -1,7 +1,6 @@
 ---
 title: Reference
 description: Ports, scripts and environment variables of the workspace.
-group: reference
 ---
 
 # Reference

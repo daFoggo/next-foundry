@@ -12,17 +12,13 @@
     "registry:build": "shadcn build registry.json --output public/r"
   },
   "dependencies": {
-    "@workspace/brand": "workspace:*",
     "@workspace/ui": "workspace:*",
-    "@wrksz/themes": "2.1.2",
     "fumadocs-core": "^16.20.4",
     "fumadocs-mdx": "^16.1.2",
-    "lucide-react": "^1.90.0",
+    "fumadocs-ui": "16.20.4",
     "next": "16.5.1",
-    "next-intl": "^4.17.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "zod": "^4.6.7"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

@@ -1,7 +1,6 @@
 ---
 title: Change theme tokens
 description: Change the look of every app from one stylesheet.
-group: guides
 ---
 
 # Change theme tokens
