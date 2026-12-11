@@ -5,12 +5,12 @@ import { cn } from "@workspace/ui/lib/utils"
 import { Link } from "@/i18n/navigation"
 import { repoUrl } from "@/lib/site"
 
-// Standards pages link to sibling files (`data-fetching.md#anchor`): route them to /standards.
+// Engineering pages link to sibling files (`data-fetching.md#anchor`): route them to /engineering.
 // Files outside docs/ (`../apps/x/README.md`) have no page here: open them in the repository.
 function resolveHref(href: string) {
   const sibling = /^(?:\.\/)?([\w-]+)\.md(#.*)?$/.exec(href)
   if (sibling) {
-    return `/standards/${sibling[1]}${sibling[2] ?? ""}`
+    return `/engineering/${sibling[1]}${sibling[2] ?? ""}`
   }
   const repoFile = /^\.\.\/(.+)$/.exec(href)
   return repoFile ? `${repoUrl}/blob/main/${repoFile[1]}` : href

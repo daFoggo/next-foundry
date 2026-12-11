@@ -1,6 +1,8 @@
 import { defineI18n } from "fumadocs-core/i18n"
 import { loader } from "fumadocs-core/source"
+import { pageSchema } from "fumadocs-core/source/schema"
 import { defineDocs } from "fumadocs-mdx/macro"
+import { z } from "zod"
 
 import { routing } from "@/i18n/routing"
 
@@ -17,27 +19,51 @@ const i18n = defineI18n({
 // `fumadocs-core/server` import, which files outside the app folder cannot resolve.
 const postprocess = { includeProcessedMarkdown: false }
 
+export const groups = [
+  "guides",
+  "architecture",
+  "standards",
+  "reference",
+] as const
+
 const content = defineDocs({ dir: "content", docs: { postprocess } })
 
-// The engineering standards are read in place from the repo's docs/ folder, in English only.
-// The glob stays one level deep, so docs/work/ is never published.
-const standards = defineDocs({
+// The engineering pages are read in place from the repo's docs/ folder, in English only.
+// docs/meta.json orders them and each file's `group` frontmatter places it in the sidebar.
+// The glob stays one level deep and skips debt.md, so docs/work/ and the debt list are not published.
+const engineering = defineDocs({
   dir: "../../docs",
-  docs: { files: ["*.md"], postprocess },
-  meta: { files: [] },
+  docs: {
+    files: ["*.md", "!debt.md"],
+    schema: pageSchema.extend({ group: z.enum(groups) }),
+    postprocess,
+  },
+  meta: { files: ["meta.json"] },
 })
 
+// Get started, Engineering's index, Design and Blocks: mdx files with en and vi twins.
 export const contentSource = loader({
-  baseUrl: "/docs",
+  baseUrl: "/",
   source: content.toFumadocsSource(),
   i18n,
 })
 
-export const standardsSource = loader({
-  baseUrl: "/standards",
-  source: standards.toFumadocsSource(),
+export const engineeringSource = loader({
+  baseUrl: "/engineering",
+  source: engineering.toFumadocsSource(),
   i18n,
 })
 
-export const sources = { docs: contentSource, standards: standardsSource }
-export type SectionKey = keyof typeof sources
+/** Every page of the site: `slug` is the URL path without the locale. */
+export function findPage(slug: string[], locale: string) {
+  return slug[0] === "engineering" && slug.length > 1
+    ? engineeringSource.getPage(slug.slice(1), locale)
+    : contentSource.getPage(slug, locale)
+}
+
+export function allPages(locale: string) {
+  return [
+    ...contentSource.getPages(locale),
+    ...engineeringSource.getPages(locale),
+  ]
+}

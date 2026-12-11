@@ -1,7 +1,7 @@
 import { createI18nSearchAPI } from "fumadocs-core/search/server"
 
 import { routing } from "@/i18n/routing"
-import { contentSource, standardsSource } from "@/lib/source"
+import { allPages } from "@/lib/source"
 
 // One index entry per page and language; the client passes `?locale=` to read the active one.
 export const { GET } = createI18nSearchAPI("advanced", {
@@ -13,10 +13,7 @@ export const { GET } = createI18nSearchAPI("advanced", {
     const perLocale = await Promise.all(
       routing.locales.map((locale) =>
         Promise.all(
-          [
-            ...contentSource.getPages(locale),
-            ...standardsSource.getPages(locale),
-          ].map(async (page) => ({
+          allPages(locale).map(async (page) => ({
             locale,
             id: `${locale}:${page.url}`,
             title: page.data.title ?? page.url,
