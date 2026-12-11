@@ -36,5 +36,4 @@ The docs in `docs/` are the single source of truth for `apps/dashboard`; `apps/w
 | Large uploads, SSE, telemetry, instant-navigation tests | `docs/advanced-patterns.md` |
 | Writing any doc, README, report or commit text | `docs/writing-standard.md` |
 
-For a fast decision (which pattern applies) use the skill `.agents/skills/next-foundry/SKILL.md`; it links back to the docs above.
 `.agents/skills/` is the single source of skills. `.claude/skills/` is generated from it by `pnpm skills:sync` (it runs on `pnpm install`); do not edit it.
