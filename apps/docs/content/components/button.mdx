@@ -1,0 +1,18 @@
+---
+title: Button
+description: An action, with variants and sizes.
+---
+
+<ComponentPreview name="button" />
+
+## Usage
+
+```tsx
+import { Button } from "@workspace/ui/components/button"
+```
+
+`variant` accepts `default`, `secondary`, `outline`, `ghost`, `destructive` and `link`. `size` accepts `default`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm` and `icon-lg`. To render a link, pass the element through `render`: `<Button render={<Link href="/" />}>Home</Button>`.
+
+## Install
+
+The registry builds this component from `packages/ui/src/components/button.tsx`. See [add a UI component](/docs/cookbook/add-a-ui-component) for how to publish and consume it.
