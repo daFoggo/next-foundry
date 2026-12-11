@@ -1,3 +1,9 @@
+---
+title: Add a feature
+description: Add a dashboard feature end to end, in file order.
+group: guides
+---
+
 # Adding a feature
 
 Add a dashboard feature in the order below. The examples use invoices. Read the [feature layout](project-structure.md#3-anatomy-of-a-feature-featuresname) and [data fetching guide](data-fetching.md) before you start.

@@ -1,3 +1,9 @@
+---
+title: Data fetching and caching
+description: How the dashboard reads, caches and writes data.
+group: architecture
+---
+
 # Data fetching, caching and mutation
 
 The dashboard reads through Server Components and writes through Server Actions. Its data access layer (DAL) checks access close to each read or write. See [authentication](authentication.md) for session handling.

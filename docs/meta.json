@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "adding-a-feature",
+    "add-an-auth-provider",
+    "add-a-locale",
+    "change-theme-tokens",
+    "add-a-block",
+    "project-structure",
+    "data-fetching",
+    "routing-and-layouts",
+    "authentication",
+    "auth-providers",
+    "internationalization",
+    "client-state",
+    "performance-optimization",
+    "advanced-patterns",
+    "writing-standard",
+    "reference"
+  ]
+}

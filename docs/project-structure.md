@@ -1,3 +1,9 @@
+---
+title: Project structure
+description: Folder layout, feature slices, lint boundaries and when to extract a package.
+group: architecture
+---
+
 # Project structure and monorepo architecture
 
 ## 1. Core architectural principles
