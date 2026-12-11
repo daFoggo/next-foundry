@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
 import { getLocale } from "next-intl/server"
 
+import { Skeleton } from "@workspace/ui/components/skeleton"
 import { DocPage } from "@/components/doc-page"
 import { alternates } from "@/lib/alternates"
 import { getCrumbs, getNav } from "@/lib/nav"
@@ -34,11 +36,18 @@ export async function generateMetadata({
   }
 }
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string[] }>
-}) {
+type Props = { params: Promise<{ slug: string[] }> }
+
+/** `params` is URL data: read it under Suspense so every link shares one prefetched app shell. */
+export default function Page({ params }: Props) {
+  return (
+    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <DocBody params={params} />
+    </Suspense>
+  )
+}
+
+async function DocBody({ params }: Props) {
   const { slug } = await params
   const locale = await getLocale()
   const page = findPage(slug, locale)
