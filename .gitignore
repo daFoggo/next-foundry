@@ -43,3 +43,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated from .agents/skills by `pnpm skills:sync`
+.claude/skills/
+
+# sdlc plugin: machine-only overrides
+.claude/sdlc.local.json
+
+# e2e saved sessions
+**/e2e/.auth/
