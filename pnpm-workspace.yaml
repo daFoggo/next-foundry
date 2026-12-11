@@ -8,6 +8,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+  "@parcel/watcher": false
+  "@swc/core": false
 
 minimumReleaseAgeExclude:
   - lucide-react@1.90.0
