@@ -42,10 +42,9 @@ async function Methods({
 }: {
   searchParams: PageProps<"/[locale]/sign-in">["searchParams"]
 }) {
-  const [{ error }, provider] = await Promise.all([
-    searchParams,
-    getAuthProvider(),
-  ])
+  // Request data first: while prerendering it suspends, so the provider (absent at build) is never built.
+  const { error } = await searchParams
+  const provider = await getAuthProvider()
   return (
     <SignInForm
       methods={{

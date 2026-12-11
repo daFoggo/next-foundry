@@ -53,3 +53,7 @@ next-env.d.ts
 
 # e2e saved sessions
 **/e2e/.auth/
+
+# playwright
+test-results
+playwright-report
