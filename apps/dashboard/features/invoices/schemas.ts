@@ -17,12 +17,14 @@ export const InvoicesSchema = z.array(InvoiceSchema)
 export type Invoice = z.infer<typeof InvoiceSchema>
 export type InvoiceStatus = Invoice["status"]
 
+export const CURRENCIES = ["USD", "EUR", "VND"] as const
+
 /** What the caller may set. The backend assigns `id`, `status` and `issuedAt`. */
 export const CreateInvoiceSchema = z.object({
   number: z.string().trim().min(1).max(40),
   customer: z.string().trim().min(1).max(120),
   amountCents: z.number().int().positive(),
-  currency: z.enum(["USD", "EUR", "VND"]),
+  currency: z.enum(CURRENCIES),
 })
 
 export type CreateInvoiceInput = z.infer<typeof CreateInvoiceSchema>

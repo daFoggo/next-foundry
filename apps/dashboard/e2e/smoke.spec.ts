@@ -60,3 +60,30 @@ test("a viewer reads but cannot write", async ({ page }) => {
     page.getByRole("heading", { name: "You do not have access" })
   ).toBeVisible()
 })
+
+test("/auth/expired clears the session, but not for a cross-site request", async ({
+  page,
+}) => {
+  await signIn(page, "member")
+
+  // Logout CSRF: a cross-site request is bounced to sign-in and the session stays.
+  const crossSite = await page.request.get("/auth/expired", {
+    headers: { "sec-fetch-site": "cross-site" },
+    maxRedirects: 0,
+  })
+  expect(crossSite.status()).toBe(307)
+  await page.goto("/")
+  await expect(page).toHaveURL("/")
+
+  await page.goto("/auth/expired")
+  await expect(page).toHaveURL(/\/sign-in$/)
+  await page.goto("/invoices")
+  await expect(page).toHaveURL(/\/sign-in$/)
+})
+
+test("the OAuth callback without a code lands on sign-in with an error", async ({
+  page,
+}) => {
+  await page.goto("/auth/callback")
+  await expect(page).toHaveURL(/\/sign-in\?error=oauth$/)
+})

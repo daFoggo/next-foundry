@@ -1,7 +1,7 @@
 import "server-only"
 
 import { cache } from "react"
-import { cacheLife, cacheTag } from "next/cache"
+import { cacheLife } from "next/cache"
 import { getLocale } from "next-intl/server"
 // oxlint-disable-next-line no-restricted-imports -- redirects to /auth/expired, a route handler outside [locale] (docs/internationalization.md)
 import { forbidden, redirect } from "next/navigation"
@@ -16,8 +16,6 @@ import { jsonError } from "./respond"
 
 export type { Session }
 
-export const SESSION_TAG = "session"
-
 /**
  * Data Access Layer entry point. `"use cache: private"` (not React `cache`, which each cache scope
  * isolates) so every query's private scope joins one session read per request.
@@ -26,7 +24,6 @@ export const SESSION_TAG = "session"
 export async function getSession(): Promise<Session | null> {
   "use cache: private"
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 })
-  cacheTag(SESSION_TAG)
   const provider = await getAuthProvider()
   return provider.getSession()
 }

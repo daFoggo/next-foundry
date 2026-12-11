@@ -26,6 +26,8 @@ function Page({ kcContext, i18n }: { kcContext: KcContext; i18n: I18n }) {
       if (
         !kcContext.recaptchaRequired &&
         !kcContext.termsAcceptanceRequired &&
+        // The custom form has no username field: it needs the realm to use the email as the username.
+        kcContext.realm.registrationEmailAsUsername &&
         Object.keys(kcContext.profile.attributesByName).every((name) =>
           REGISTER_FIELDS.includes(name)
         )

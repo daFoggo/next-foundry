@@ -15,8 +15,8 @@ The rules for each area live in [`docs/`](docs/project-structure.md). Read [`AGE
 ## Run the dashboard
 
 1. Run `pnpm install`.
-2. Copy `apps/dashboard/.env.example` to `apps/dashboard/.env.local`. The defaults sign in against the mock API.
-3. Run `pnpm --filter dashboard mock-api` in one terminal. It serves `http://localhost:4010`, with sign-in users `admin`, `member` and `viewer` (the password equals the username). Set `API_BASE_URL` and `AUTH_JWT_LOGIN_URL` in `.env.local` to that address.
+2. Copy `apps/dashboard/.env.example` to `apps/dashboard/.env.local`. The defaults sign in against the mock API; replace the three `localhost:4010` values and the secret to use a real backend.
+3. Run `pnpm --filter dashboard mock-api` in one terminal. It serves `http://localhost:4010`, with sign-in users `admin`, `member` and `viewer` (the password equals the username).
 4. Run `pnpm --filter dashboard dev` in another terminal and open `http://localhost:3000`.
 
 ## Check

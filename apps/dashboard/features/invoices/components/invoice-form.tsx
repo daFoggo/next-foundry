@@ -9,6 +9,8 @@ import { Label } from "@workspace/ui/components/label"
 
 import type { ActionFailure } from "@/lib/action-result"
 
+import { CURRENCIES } from "../schemas"
+
 type Props = {
   action: (
     previous: ActionFailure | undefined,
@@ -49,13 +51,18 @@ export function InvoiceForm({ action }: Props) {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="currency">{t("currency")}</Label>
-          <Input
+          <select
             id="currency"
             name="currency"
             defaultValue="USD"
-            required
-            maxLength={3}
-          />
+            className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            {CURRENCIES.map((code) => (
+              <option key={code} value={code}>
+                {code}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
       {state && (
