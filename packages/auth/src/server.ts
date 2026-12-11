@@ -80,39 +80,19 @@ export function createProvider(
     storeTokens(await cookies(), tokens)
   }
 
-  async function refreshSession() {
-    const store = await cookies()
-    const refreshToken = store.get(names.refresh)?.value
-    if (!refreshToken) return
-    try {
-      storeTokens(store, await engine.refresh(refreshToken))
-    } catch (error) {
-      console.error("[auth] refreshSession failed:", error)
-    }
-  }
-
   return {
     id: engine.id,
     capabilities: engine.capabilities,
     getSession,
     signInWithTokens,
-    refreshSession,
 
     async verifySessionFresh() {
       await io()
       const session = await getSession()
       if (!session) return null
-      if (engine.isActive)
-        return (await engine.isActive(session.accessToken)) ? session : null
-      // No way to ask: a successful refresh proves the provider still knows the session.
-      const refreshToken = (await cookies()).get(names.refresh)?.value
-      if (!refreshToken) return null
-      try {
-        storeTokens(await cookies(), await engine.refresh(refreshToken))
-      } catch {
-        return null
-      }
-      return getSession()
+      // Without introspection the verified token is all there is: refreshing is the proxy's job.
+      if (!engine.isActive) return session
+      return (await engine.isActive(session.accessToken)) ? session : null
     },
 
     async signOut(redirectTo) {

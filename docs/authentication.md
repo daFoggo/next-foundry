@@ -31,13 +31,13 @@ The invoice permissions are `invoices:read` and `invoices:write`. The app's role
 
 ## 3. Session checks
 
-| DAL helper             | Use                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| `getSession`           | Read the current session. It uses `"use cache: private"` for session-aware UI. |
-| `verifySession`        | Require a valid session in a page query or Server Action.                      |
-| `requirePermission`    | Require the named permission in a page query or Server Action.                 |
-| `requireApiPermission` | Require the named permission in an API Route Handler.                          |
-| `verifySessionFresh`   | Check whether a session is still valid before a sensitive operation.           |
+| DAL helper             | Use                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `getSession`           | Read the current session. It uses `"use cache: private"` for session-aware UI.                  |
+| `verifySession`        | Require a valid session in a page query or Server Action.                                       |
+| `requirePermission`    | Require the named permission in a page query or Server Action.                                  |
+| `requireApiPermission` | Require the named permission in an API Route Handler.                                           |
+| `verifySessionFresh`   | Ask the provider whether the session is still valid, when it can, before a sensitive operation. |
 
 Treat every Server Action as a public endpoint. Authorize it and validate its input. For signed-in page reads, see [per-user data](data-fetching.md#52-per-user-data).
 

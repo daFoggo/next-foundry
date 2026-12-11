@@ -8,13 +8,13 @@
 
 ## 2. Directory layout
 
-| Location                                               | Owner                                                                                                |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `apps/dashboard`                                       | Authenticated app, invoice feature, and API Route Handlers. Local origin is `http://localhost:3000`. |
-| `apps/web`                                             | Public site. Local origin is `http://localhost:3001`.                                                |
-| `packages/ui`                                          | Shared shadcn components. Keep direct Base UI imports inside this package.                           |
-| `packages/auth`                                        | Auth contracts, cookies, proxy refresh, permissions helpers, and provider modules.                   |
-| `packages/eslint-config`, `packages/typescript-config` | Shared tool configuration.                                                                           |
+| Location                                             | Owner                                                                                                |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `apps/dashboard`                                     | Authenticated app, invoice feature, and API Route Handlers. Local origin is `http://localhost:3000`. |
+| `apps/web`                                           | Public site. Local origin is `http://localhost:3001`.                                                |
+| `packages/ui`                                        | Shared shadcn components. Keep direct Base UI imports inside this package.                           |
+| `packages/auth`                                      | Auth contracts, cookies, proxy refresh, permissions helpers, and provider modules.                   |
+| `packages/typescript-config`, `lint/` (Oxlint rules) | Shared tool configuration.                                                                           |
 
 Each Next.js app keeps its App Router files in `app/`. The dashboard keeps `config/`, `features/`, `lib/`, and `messages/` beside it.
 
@@ -62,9 +62,9 @@ Use named components or explicit variants when combinations of boolean props obs
 
 In React 19, a component can accept `ref` as a prop. A Client Component can read a context or a server-created promise with `use`. Mount shared client state near the components that need it.
 
-<a name="4-dependency-direction--eslint-boundary-enforcement"></a>
+<a name="4-dependency-direction--lint-boundary-enforcement"></a>
 
-## 4. Dependency direction and ESLint boundaries
+## 4. Dependency direction and lint boundaries
 
 | Caller             | Dependencies                                                                                                          |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -73,7 +73,7 @@ In React 19, a component can accept `ref` as a prop. A Client Component can read
 | App and feature UI | Use props and shared UI. Feature components stay clear of `queries.ts`, `server.ts`, `lib/dal.ts`, and `lib/http.ts`. |
 | `lib/`             | Holds infrastructure shared by features. Server-only files protect secrets and backend access.                        |
 
-Keep these boundaries in ESLint. Features do not import `app/` or other features. Use relative imports within a feature and `@/` for app-level imports. Import files directly. Use shadcn components from `@workspace/ui/components/*` and icons from `lucide-react`.
+Keep these boundaries in the Oxlint config (`oxlint.config.ts`). Features do not import `app/` or other features. Use relative imports within a feature and `@/` for app-level imports. Import files directly. Use shadcn components from `@workspace/ui/components/*` and icons from `lucide-react`.
 
 <a name="5-data-flow--state-management"></a>
 

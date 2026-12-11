@@ -1,0 +1,29 @@
+{
+  "name": "keycloak-theme",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3001",
+    "build": "tsc --noEmit && vite build",
+    "build:jar": "pnpm build && keycloakify build && node scripts/install-jar.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@workspace/ui": "workspace:*",
+    "keycloakify": "11.16.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@workspace/typescript-config": "workspace:*",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^8.3.4"
+  }
+}

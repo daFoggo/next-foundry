@@ -16,7 +16,7 @@ Read by the sdlc reviewer and by any PR review before every review. Keep it unde
 
 ## Do not report
 
-- What ESLint, tsc or commitlint enforce: feature boundaries, `server-only` / `use server` / `cacheLife`, barrels,
+- What Oxlint, tsc or commitlint enforce: feature boundaries, `server-only` / `use server` / `cacheLife`, barrels,
   `next/link` / `next/navigation`, hardcoded JSX text and locales, missing English keys, undeclared env vars.
 - Oxfmt formatting (CI runs `oxfmt --check`).
 - Generated: `.next/`, `next-env.d.ts`, `apps/keycloak-theme/src/kc.gen.tsx`, `pnpm-lock.yaml`, `.claude/skills/`,

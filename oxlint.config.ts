@@ -100,6 +100,16 @@ export default defineConfig({
       },
     },
     {
+      // Keycloak message strings carry HTML; its login pages focus the first field; the scripts print.
+      files: ["apps/keycloak-theme/**"],
+      rules: {
+        "react/no-danger": "off",
+        "jsx-a11y/no-autofocus": "off",
+        "eslint/no-console": "off",
+        "typescript/switch-exhaustiveness-check": "off",
+      },
+    },
+    {
       files: ["**/*.test.{ts,tsx}", "**/__tests__/**", "**/e2e/**"],
       plugins: ["vitest"],
       rules: {

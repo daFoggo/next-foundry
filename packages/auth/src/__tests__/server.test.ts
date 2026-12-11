@@ -181,7 +181,7 @@ describe("sign out", () => {
 })
 
 describe("fresh verification", () => {
-  it("asks the provider when it can, else proves the session with a refresh", async () => {
+  it("asks the provider when it can, else returns the verified session without refreshing", async () => {
     jar.map.set("app.access", "acc")
     jar.map.set("app.refresh", "ref")
     const asks = createProvider(
@@ -193,6 +193,6 @@ describe("fresh verification", () => {
     const refresh = vi.fn(async () => tokens)
     const proves = createProvider(engine({ refresh }), OPTIONS)
     expect((await proves.verifySessionFresh())?.userId).toBe("u1")
-    expect(refresh).toHaveBeenCalledWith("ref")
+    expect(refresh).not.toHaveBeenCalled()
   })
 })

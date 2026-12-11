@@ -68,15 +68,13 @@ export interface AuthProvider {
   readonly capabilities: AuthCapabilities
   /** Verified session, or null. Never refreshes tokens (the proxy does). */
   getSession(): Promise<Session | null>
-  /** Like `getSession`, but asks the provider whether the session is still valid (not revoked). Use before sensitive actions. */
+  /** Like `getSession`, but asks the provider whether the session is still valid (not revoked) when it can. Use before sensitive actions. Never refreshes tokens. */
   verifySessionFresh(): Promise<Session | null>
   /**
    * Clears the session cookies. With `redirectTo` it returns the provider's end-session URL (RP-initiated logout):
    * redirect the browser there and it comes back to `redirectTo`. Without it the session is ended by a direct call.
    */
   signOut(redirectTo?: string): Promise<string | void>
-  /** Reissues the token so claims copied from user data are current. Call it from the Server Action that changed that data. */
-  refreshSession(): Promise<void>
   /** Signs in with tokens obtained elsewhere: verifies the access token like `getSession`, throws if invalid, then stores the cookies. */
   signInWithTokens(tokens: TokenSet): Promise<void>
   /** Username and password. Throws an expected `AuthError` for wrong credentials. Needs `capabilities.password`. */
