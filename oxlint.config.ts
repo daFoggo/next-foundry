@@ -136,6 +136,37 @@ export default defineConfig({
       },
     },
     {
+      // Vendored shadcn output (`shadcn add`): kept close to upstream so updates diff cleanly, so the
+      // style rules aimed at hand-written code are off here. Correctness rules stay on.
+      files: [
+        "packages/ui/src/components/**/*.tsx",
+        "packages/ui/src/hooks/**/*.ts",
+        "packages/ui/src/lib/highlighter.tsx",
+      ],
+      rules: {
+        "no-shadow": "off",
+        eqeqeq: "off",
+        "no-underscore-dangle": "off",
+        "react/no-array-index-key": "off",
+        "react/no-unstable-nested-components": "off",
+        "react/jsx-no-constructed-context-values": "off",
+        "react/no-object-type-as-default-prop": "off",
+        "react/hook-use-state": "off",
+        "react/no-danger": "off",
+        "react/button-has-type": "off",
+        "react/set-state-in-effect": "off",
+        "typescript/restrict-template-expressions": "off",
+        "typescript/no-unnecessary-type-assertion": "off",
+        "typescript/consistent-return": "off",
+        "promise/always-return": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        // Click-to-focus on the input-group wrapper and a focusable scroll region in code-block.
+        "jsx-a11y/no-noninteractive-element-interactions": "off",
+        "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/no-noninteractive-tabindex": "off",
+      },
+    },
+    {
       files: ["apps/**/*.{ts,tsx}"],
       rules: {
         "rs/no-restricted-syntax": restrictedSyntax(appSyntax),
