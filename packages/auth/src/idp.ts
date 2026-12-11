@@ -89,3 +89,30 @@ export function parseTokens(data: unknown): TokenSet {
     refresh_expires_in: number(record.refresh_expires_in),
   }
 }
+
+// Refresh tokens are single use, but one page load fires several requests that carry the same cookie.
+// The first refresh wins; the rest share its answer for a few seconds, per process.
+const REFRESH_SHARE_MS = 10_000
+const inFlight = new Map<string, Promise<TokenSet>>()
+
+export function shareRefresh(
+  refreshToken: string,
+  run: () => Promise<TokenSet>
+): Promise<TokenSet> {
+  let shared = inFlight.get(refreshToken)
+  if (!shared) {
+    shared = run()
+    inFlight.set(refreshToken, shared)
+    // A failure must not be replayed. The share window starts when the answer arrives, so a slow provider
+    // never lets a second refresh start.
+    shared.then(
+      () =>
+        setTimeout(
+          () => inFlight.delete(refreshToken),
+          REFRESH_SHARE_MS
+        ).unref?.(),
+      () => inFlight.delete(refreshToken)
+    )
+  }
+  return shared
+}

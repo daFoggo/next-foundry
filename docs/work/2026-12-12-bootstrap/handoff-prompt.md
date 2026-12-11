@@ -5,6 +5,7 @@ Bạn đang làm việc trong `D:\Dev_Projects\next-foundry`: một base Next.js
 ## Mục tiêu
 
 Tách từ repo `wattprint-nextjs` (battle-tested, KHÔNG sửa repo đó) thành base mới:
+
 1. Giữ tiêu chuẩn codebase (docs `adding-a-feature`, `data-fetching`, `project-structure`, DAL + `"use cache"`, `apiFetch` throw, `ActionResult`, lint ranh giới feature, i18n, proxy).
 2. Auth: JWT/OIDC generic (như FastAPI hay dùng) + mọi phương thức Keycloak hỗ trợ; registry provider chọn theo `AUTH_PROVIDER`; UI auth trung tính, không dính WattPrint.
 3. UI lib kiểu shadcn: registry copy-paste riêng, thẩm mỹ shadcn mặc định sạch và trung tính, component từ nhiều nguồn (Hairline, animate-ui, React Bits) chỉ được nhận sau khi viết lại theo chuẩn shadcn trên primitive và logic chung.

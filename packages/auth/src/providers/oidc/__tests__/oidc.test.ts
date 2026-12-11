@@ -1,23 +1,22 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { isExpectedAuthError, isRejectedGrant, TokenError } from "../errors"
-import { tokenRequest } from "../idp"
 import {
-  createOidcEngine,
-  createPkce,
-  keycloakEndpoints,
-  shareRefresh,
-} from "../providers/oidc"
-import { parseAuthConfig } from "../config"
+  isExpectedAuthError,
+  isRejectedGrant,
+  TokenError,
+} from "../../../errors"
+import { createOidcEngine, keycloakEndpoints } from "../engine"
+import { createPkce } from "../../../pkce"
+import { shareRefresh, tokenRequest } from "../../../idp"
+import { oidcSchema } from "../config"
 
 const config = (extra: Record<string, string> = {}) =>
-  parseAuthConfig({
-    AUTH_PROVIDER: "keycloak",
+  oidcSchema.parse({
     AUTH_ISSUER: "http://idp.test/realms/foundry",
     AUTH_CLIENT_ID: "web",
     AUTH_CLIENT_SECRET: "s",
     ...extra,
-  }) as Parameters<typeof createOidcEngine>[0]
+  })
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status })
@@ -80,7 +79,7 @@ describe("authorization URL", () => {
       )
     )
     const engine = createOidcEngine(
-      config({ AUTH_PROVIDER: "oidc", AUTH_ISSUER: "http://oidc.test" }),
+      config({ AUTH_ISSUER: "http://oidc.test" }),
       "oidc"
     )
     const url = new URL(

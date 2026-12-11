@@ -1,51 +1,19 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
-  "globalPassThroughEnv": [
-    "NODE_ENV",
-    "NEXT_PHASE",
-    "SKIP_ENV_VALIDATION"
-  ],
+  "globalPassThroughEnv": ["NODE_ENV", "NEXT_PHASE", "SKIP_ENV_VALIDATION"],
   "tasks": {
     "build": {
-      "dependsOn": [
-        "^build"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".env*"
-      ],
-      "env": [
-        "AUTH_*",
-        "API_BASE_URL",
-        "NEXT_PUBLIC_*"
-      ],
-      "outputs": [
-        ".next/**",
-        "!.next/cache/**",
-        "!.next/dev/**"
-      ]
-    },
-    "lint": {
-      "dependsOn": [
-        "^lint"
-      ]
-    },
-    "format": {
-      "dependsOn": [
-        "^format"
-      ]
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["AUTH_*", "API_BASE_URL", "NEXT_PUBLIC_*"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "typecheck": {
-      "dependsOn": [
-        "^typecheck"
-      ]
+      "dependsOn": ["^typecheck"]
     },
     "test": {
-      "env": [
-        "AUTH_*",
-        "API_BASE_URL"
-      ]
+      "env": ["AUTH_*", "API_BASE_URL"]
     },
     "test:e2e": {
       "cache": false

@@ -1,13 +1,17 @@
 import { createRemoteJWKSet, decodeJwt } from "jose"
 
-import { getPath, toRoles, verifyAccessToken, type VerifyKey } from "../claims"
-import type { AuthConfig } from "../config"
-import type { Engine } from "../engine"
-import { AuthError } from "../errors"
-import { idpFetch, tokenRequest } from "../idp"
-import type { TokenSet } from "../types"
+import {
+  getPath,
+  toRoles,
+  verifyAccessToken,
+  type VerifyKey,
+} from "../../claims"
+import type { Engine } from "../../engine"
+import { AuthError } from "../../errors"
+import { idpFetch, tokenRequest } from "../../idp"
+import type { TokenSet } from "../../types"
 
-type JwtConfig = Extract<AuthConfig, { AUTH_PROVIDER: "jwt" }>
+import type { JwtConfig } from "./config"
 
 /** A backend that issues its own JWTs (FastAPI style): the app posts the credentials, the backend answers with tokens. */
 export function createJwtEngine(config: JwtConfig): Engine {
@@ -16,9 +20,11 @@ export function createJwtEngine(config: JwtConfig): Engine {
   const secret = config.AUTH_JWT_SECRET
     ? new TextEncoder().encode(config.AUTH_JWT_SECRET)
     : undefined
+  if (!secret && !config.AUTH_JWKS_URL)
+    throw new AuthError("Set AUTH_JWT_SECRET or AUTH_JWKS_URL")
   const key: VerifyKey =
     secret ??
-    createRemoteJWKSet(new URL(config.AUTH_JWKS_URL!), {
+    createRemoteJWKSet(new URL(config.AUTH_JWKS_URL ?? ""), {
       timeoutDuration: timeout,
     })
 

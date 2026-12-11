@@ -4,24 +4,9 @@
   "verifyTimeout": 540,
   "check": [
     {
-      "glob": "apps/dashboard/**/*.{ts,tsx}",
-      "cwd": "apps/dashboard",
-      "run": "pnpm exec eslint --max-warnings 0 --no-warn-ignored {file}"
-    },
-    {
-      "glob": "apps/web/**/*.{ts,tsx}",
-      "cwd": "apps/web",
-      "run": "pnpm exec eslint --max-warnings 0 --no-warn-ignored {file}"
-    },
-    {
-      "glob": "packages/ui/src/**/*.{ts,tsx}",
-      "cwd": "packages/ui",
-      "run": "pnpm exec eslint --max-warnings 0 --no-warn-ignored {file}"
-    },
-    {
-      "glob": "packages/auth/**/*.ts",
-      "cwd": "packages/auth",
-      "run": "pnpm exec eslint --max-warnings 0 --no-warn-ignored {file}"
+      "glob": "**/*.{ts,tsx,mjs}",
+      "cwd": ".",
+      "run": "pnpm exec oxlint --type-aware --max-warnings 0 {file}"
     }
   ],
   "protect": [

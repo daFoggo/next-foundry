@@ -88,7 +88,7 @@ describe("session cookies", () => {
     expect(isExpectedAuthError(error)).toBe(true)
     expect(jar.map.size).toBe(0)
     await provider.signInWithPassword("ann", "right")
-    expect([...jar.map.keys()].sort()).toEqual([
+    expect([...jar.map.keys()].toSorted()).toEqual([
       "app.access",
       "app.id",
       "app.refresh",

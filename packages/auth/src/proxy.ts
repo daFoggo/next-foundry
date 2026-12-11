@@ -9,7 +9,7 @@ import {
 } from "./cookies"
 import type { Engine } from "./engine"
 import { isRejectedGrant } from "./errors"
-import { getEngine } from "./registry"
+import type { ResolvedAuth } from "./provider"
 import type { AuthOptions, ProxyAuthResult } from "./types"
 
 const CACHE_HEADERS = ["cache-control", "expires", "pragma"]
@@ -32,12 +32,23 @@ export function redirectWithSession(url: URL, session: NextResponse) {
 
 /**
  * Entry used by each app's `proxy.ts`: refreshes the session so Server Components see fresh tokens.
- * Not `server-only`: the proxy runs outside the RSC graph. `engine` is for tests; the app passes none.
+ * Not `server-only`: the proxy runs outside the RSC graph.
  */
-export async function updateSession(
+export function updateSession(
   request: NextRequest,
   options: AuthOptions,
-  engine: Engine = getEngine()
+  auth: ResolvedAuth
+): Promise<ProxyAuthResult> {
+  if ("custom" in auth.backend)
+    return auth.backend.custom.updateSession(request, options)
+  return refreshWithEngine(request, options, auth.backend.engine)
+}
+
+/** The token-based step: verify the access token, refresh it when it is about to expire. Exported for tests. */
+export async function refreshWithEngine(
+  request: NextRequest,
+  options: AuthOptions,
+  engine: Engine
 ): Promise<ProxyAuthResult> {
   let response = NextResponse.next({ request })
   const names = getCookieNames(options.cookieName)

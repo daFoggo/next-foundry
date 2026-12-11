@@ -14,8 +14,8 @@ import {
 } from "./cookies"
 import type { Engine } from "./engine"
 import { AuthError } from "./errors"
-import { createPkce } from "./providers/oidc"
-import { getEngine } from "./registry"
+import { createPkce } from "./pkce"
+import type { ResolvedAuth } from "./provider"
 import type { AuthOptions, AuthProvider, Session, TokenSet } from "./types"
 
 type CookieStore = Awaited<ReturnType<typeof cookies>>
@@ -23,11 +23,13 @@ type CookieStore = Awaited<ReturnType<typeof cookies>>
 const unsupported = (engine: Engine, what: string) =>
   new AuthError(`The ${engine.id} provider does not support ${what}`)
 
-/** The provider of this deployment (`AUTH_PROVIDER`) bound to one app's cookie. */
+/** The provider of this deployment (`AUTH_PROVIDER`, resolved in config/auth.ts) bound to one app's cookie. */
 export async function getAuthProvider(
+  auth: ResolvedAuth,
   options: AuthOptions
 ): Promise<AuthProvider> {
-  return createProvider(getEngine(), options)
+  if ("custom" in auth.backend) return auth.backend.custom.getProvider(options)
+  return createProvider(auth.backend.engine, options)
 }
 
 export function createProvider(
@@ -133,6 +135,7 @@ export function createProvider(
         for (const { name } of store.getAll())
           if (name.startsWith(`${names.pkce}.`)) store.delete(name)
       }
+      return undefined
     },
 
     async signInWithPassword(username, password) {

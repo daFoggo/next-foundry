@@ -1,14 +1,12 @@
-import { createHash, randomBytes } from "node:crypto"
 import { createRemoteJWKSet } from "jose"
 
-import { getPath, toRoles, verifyAccessToken } from "../claims"
-import type { AuthConfig } from "../config"
-import type { Engine } from "../engine"
-import { AuthError } from "../errors"
-import { idpFetch, parseTokens, tokenRequest } from "../idp"
-import type { DeviceCodeStart, TokenSet } from "../types"
+import { getPath, toRoles, verifyAccessToken } from "../../claims"
+import type { Engine } from "../../engine"
+import { AuthError } from "../../errors"
+import { idpFetch, parseTokens, shareRefresh, tokenRequest } from "../../idp"
+import type { DeviceCodeStart } from "../../types"
 
-type OidcConfig = Extract<AuthConfig, { AUTH_PROVIDER: "oidc" | "keycloak" }>
+import type { OidcConfig } from "./config"
 
 export type Endpoints = {
   authorization: string
@@ -18,17 +16,6 @@ export type Endpoints = {
   endSession?: string
   revocation?: string
   deviceAuthorization?: string
-}
-
-export function createPkce() {
-  const codeVerifier = randomBytes(32).toString("base64url")
-  return {
-    codeVerifier,
-    codeChallenge: createHash("sha256")
-      .update(codeVerifier)
-      .digest("base64url"),
-    state: randomBytes(24).toString("base64url"),
-  }
 }
 
 /** Keycloak's endpoints follow from the realm URL; no discovery call at startup. */
@@ -70,8 +57,10 @@ export async function discover(
     string,
     unknown
   > | null
-  const text = (key: string) =>
-    typeof doc?.[key] === "string" ? (doc[key] as string) : undefined
+  const text = (key: string) => {
+    const value = doc?.[key]
+    return typeof value === "string" ? value : undefined
+  }
 
   const authorization = text("authorization_endpoint")
   const token = text("token_endpoint")
@@ -107,33 +96,6 @@ function remoteJwks(url: string, timeoutMs: number) {
   return jwks
 }
 
-// Refresh tokens are single use, but one page load fires several requests that carry the same cookie.
-// The first refresh wins; the rest share its answer for a few seconds, per process.
-const REFRESH_SHARE_MS = 10_000
-const inFlight = new Map<string, Promise<TokenSet>>()
-
-export function shareRefresh(
-  refreshToken: string,
-  run: () => Promise<TokenSet>
-): Promise<TokenSet> {
-  let shared = inFlight.get(refreshToken)
-  if (!shared) {
-    shared = run()
-    inFlight.set(refreshToken, shared)
-    // A failure must not be replayed. The share window starts when the answer arrives, so a slow provider
-    // never lets a second refresh start.
-    shared.then(
-      () =>
-        setTimeout(
-          () => inFlight.delete(refreshToken),
-          REFRESH_SHARE_MS
-        ).unref?.(),
-      () => inFlight.delete(refreshToken)
-    )
-  }
-  return shared
-}
-
 /** `oidc` and `keycloak`: the same protocol client; Keycloak adds its hints, its roles and its `azp` rule. */
 export function createOidcEngine(
   config: OidcConfig,
@@ -147,8 +109,7 @@ export function createOidcEngine(
       : discover(config.AUTH_ISSUER, timeout)
   const need = <K extends keyof Endpoints>(found: Endpoints, key: K) => {
     const value = found[key]
-    if (!value)
-      throw new AuthError(`The provider has no ${String(key)} endpoint`)
+    if (!value) throw new AuthError(`The provider has no ${key} endpoint`)
     return value
   }
 
@@ -392,7 +353,7 @@ export function createOidcEngine(
       if (code === "authorization_pending") return "pending"
       if (code === "slow_down") return "slow_down"
       throw new AuthError(
-        `Device sign-in failed (${String(code ?? res.status)})`,
+        `Device sign-in failed (${typeof code === "string" ? code : res.status})`,
         {
           expected: true,
           status: res.status,

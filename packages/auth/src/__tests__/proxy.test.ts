@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import type { Engine } from "../engine"
 import { TokenError } from "../errors"
-import { updateSession } from "../proxy"
+import { refreshWithEngine as updateSession } from "../proxy"
 import type { TokenSet, VerifiedClaims } from "../types"
 
 const now = () => Math.floor(Date.now() / 1000)
@@ -82,7 +82,7 @@ describe("updateSession", () => {
       })
     )
     expect(result.isAuthenticated).toBe(true)
-    expect(names(result).sort()).toEqual(["app.access", "app.refresh"])
+    expect(names(result).toSorted()).toEqual(["app.access", "app.refresh"])
     expect(result.response.headers.get("cache-control")).toBe(
       "private, no-store"
     )
@@ -137,7 +137,7 @@ describe("updateSession", () => {
       })
     )
     expect(revoked.isAuthenticated).toBe(false)
-    expect(names(revoked).sort()).toEqual([
+    expect(names(revoked).toSorted()).toEqual([
       "app.access",
       "app.id",
       "app.refresh",

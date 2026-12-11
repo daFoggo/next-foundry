@@ -3,6 +3,7 @@
 Approval: delegated (see intent.md).
 
 ## Requirements
+
 1. **Auth is pluggable.** `@workspace/auth` (core) holds the contract, cookie/session logic, proxy refresh, permissions and the `defineAuthProvider` seam. Providers are separate packages: `@workspace/auth-oidc` (exports `oidc`, `keycloak`) and `@workspace/auth-jwt`. An app registers the providers it wants in `config/auth.ts`; `AUTH_PROVIDER` picks one at startup. A provider that owns its own session (Better Auth, Auth.js, Clerk) implements `AuthBackend.custom`. No provider is imported by the core.
 2. **Keycloak methods:** code + PKCE (login page, social, MFA, WebAuthn through the login page), password grant, device grant, client credentials, refresh, RP-initiated logout; the extra grants are opt-in (`AUTH_GRANTS`).
 3. **Audit fixes:** `/api` 401 answers JSON, never a redirect; the internal API address never reaches the browser; every IdP call has a timeout; sign-out deletes the per-state PKCE cookies; `AuthError.expected` replaces message matching; no dead `ruleOf`/`getErrorMessage`.
@@ -13,6 +14,7 @@ Approval: delegated (see intent.md).
 8. **Docs site** (Fumadocs headless, `ComponentPreview`) and cookbook: last.
 
 ## Areas of concern
+
 - Session cookies can exceed 4 KB with a large token; documented, not chunked (debt).
 - `oidc` verifies JWT access tokens only (opaque tokens are not supported); documented.
 - `custom` provider contract is exercised by one test only until a real adapter exists.

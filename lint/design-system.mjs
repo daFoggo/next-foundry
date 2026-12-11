@@ -3,7 +3,7 @@
  * no arbitrary Tailwind values and no `dark:` color pairs (docs/project-structure.md, UI section),
  * no client data library (docs/data-fetching.md §3), locale-aware navigation and no hardcoded UI text
  * (docs/internationalization.md).
- * A deliberate exception gets `// eslint-disable-next-line <rule> -- <reason with its doc>`.
+ * A deliberate exception gets `// oxlint-disable-next-line <rule> -- <reason with its doc>`.
  */
 
 // Strings that hold Tailwind classes: className-like props and the class helpers.
@@ -23,22 +23,20 @@ const CLASS_BANS = [
   ],
 ]
 
-export const designSyntaxRule = [
-  "error",
-  ...CLASS_BANS.flatMap(([re, message]) => [
-    { selector: `${CLASS_SCOPE} Literal[value=${re}]`, message },
-    { selector: `${CLASS_SCOPE} TemplateElement[value.raw=${re}]`, message },
-  ]),
-]
+/** UI code: apps and packages/ui. */
+export const designSyntax = CLASS_BANS.flatMap(([re, message]) => [
+  { selector: `${CLASS_SCOPE} Literal[value=${re}]`, message },
+  { selector: `${CLASS_SCOPE} TemplateElement[value.raw=${re}]`, message },
+])
 
 const TEXT_MESSAGE =
   "No hardcoded UI text: add it to messages/<locale>/<namespace>.json and use useTranslations/getTranslations (docs/internationalization.md)."
 const LOCALE_MESSAGE =
   "Format with the current locale (useLocale()/getLocale()), never a hardcoded one (docs/internationalization.md)."
 
-/** For the apps: UI text comes from messages and numbers and dates format with the current locale. */
-export const appSyntaxRule = [
-  ...designSyntaxRule,
+/** Apps only: UI text comes from messages, numbers and dates format with the current locale. */
+export const appSyntax = [
+  ...designSyntax,
   { selector: "JSXText[value=/\\p{L}{3,}/u]", message: TEXT_MESSAGE },
   {
     selector:
@@ -57,17 +55,22 @@ export const appSyntaxRule = [
   },
 ]
 
-/** For every package with UI code. */
+const ICONS = {
+  name: "@tabler/icons-react",
+  message: "One icon library: lucide-react.",
+}
+const DATA = (name) => ({
+  name,
+  message:
+    "Server-first: read in Server Components, write in Server Actions (docs/data-fetching.md §3).",
+})
+
+/** Everywhere with UI code. */
 export const uiImportBans = [
-  ...["@tabler/icons-react", "react-icons"].map((name) => ({
-    name,
-    message: "One icon library: lucide-react.",
-  })),
-  ...["@tanstack/react-query", "swr"].map((name) => ({
-    name,
-    message:
-      "Server-first: read in Server Components, write in Server Actions (docs/data-fetching.md §3).",
-  })),
+  ICONS,
+  { ...ICONS, name: "react-icons" },
+  DATA("@tanstack/react-query"),
+  DATA("swr"),
   {
     name: "@base-ui/react",
     message:
@@ -75,7 +78,7 @@ export const uiImportBans = [
   },
 ]
 
-/** For the apps, which route through next-intl. */
+/** Apps, which route through next-intl. */
 export const appImportBans = [
   ...uiImportBans,
   {

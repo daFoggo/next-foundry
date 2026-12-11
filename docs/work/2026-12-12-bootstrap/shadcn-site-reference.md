@@ -6,19 +6,19 @@ Read from `shadcn-ui/ui` `apps/v4` on 2026-12-12. Not rendered side by side yet.
 
 The components are the same. The site wraps them in a page shell and a token layer that a plain `shadcn init` does not give you.
 
-| Layer | shadcn site | This scaffold (`init --preset b2`) |
-|---|---|---|
-| Font | Geist (sans + heading), Geist Mono weight 400, Noto Sans Arabic/Hebrew for rtl | Inter sans, Geist Mono (chosen by the preset) |
-| Body | `antialiased overscroll-none`, `font-synthesis-weight: none`, `text-rendering: optimizeLegibility`, html `overscroll-y-none` | only `bg-background text-foreground` |
-| Extra tokens | `--surface`, `--surface-foreground`, `--code`, `--code-foreground`, `--code-highlight`, `--code-number`, `--selection`, `--selection-foreground` (light and dark) | none |
-| Selection | `::selection` uses `bg-selection text-selection-foreground` (black on white, inverted in dark) | browser default |
-| Press feedback | `a:active, button:active` opacity 60 on touch only | none |
-| Layout vars | `--header-height` (14 / 16 spacing), `--footer-height`, `scroll-padding-top: var(--header-height)` | none |
-| Utilities | `container` (max 1400, px-4/lg:px-8), `container-wrapper`, `border-grid`, `no-scrollbar`, `border-ghost`, `section-soft`, breakpoints `3xl` 1600 and `4xl` 2000 | stock Tailwind |
-| Radius | `--radius: .625rem`, scale 0.6/0.8/1/1.4/1.8/2.2/2.6 | same |
-| Typography | `typeset.css` (506 lines) for docs prose | none |
-| Head | theme-color meta synced to the theme, sidebar scroll-restore script | none |
-| Providers | next-themes `ThemeProvider`, active-theme provider, nuqs adapter, tooltip delay 0, toaster top-center | `ThemeProvider` only |
+| Layer          | shadcn site                                                                                                                                                       | This scaffold (`init --preset b2`)            |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Font           | Geist (sans + heading), Geist Mono weight 400, Noto Sans Arabic/Hebrew for rtl                                                                                    | Inter sans, Geist Mono (chosen by the preset) |
+| Body           | `antialiased overscroll-none`, `font-synthesis-weight: none`, `text-rendering: optimizeLegibility`, html `overscroll-y-none`                                      | only `bg-background text-foreground`          |
+| Extra tokens   | `--surface`, `--surface-foreground`, `--code`, `--code-foreground`, `--code-highlight`, `--code-number`, `--selection`, `--selection-foreground` (light and dark) | none                                          |
+| Selection      | `::selection` uses `bg-selection text-selection-foreground` (black on white, inverted in dark)                                                                    | browser default                               |
+| Press feedback | `a:active, button:active` opacity 60 on touch only                                                                                                                | none                                          |
+| Layout vars    | `--header-height` (14 / 16 spacing), `--footer-height`, `scroll-padding-top: var(--header-height)`                                                                | none                                          |
+| Utilities      | `container` (max 1400, px-4/lg:px-8), `container-wrapper`, `border-grid`, `no-scrollbar`, `border-ghost`, `section-soft`, breakpoints `3xl` 1600 and `4xl` 2000   | stock Tailwind                                |
+| Radius         | `--radius: .625rem`, scale 0.6/0.8/1/1.4/1.8/2.2/2.6                                                                                                              | same                                          |
+| Typography     | `typeset.css` (506 lines) for docs prose                                                                                                                          | none                                          |
+| Head           | theme-color meta synced to the theme, sidebar scroll-restore script                                                                                               | none                                          |
+| Providers      | next-themes `ThemeProvider`, active-theme provider, nuqs adapter, tooltip delay 0, toaster top-center                                                             | `ThemeProvider` only                          |
 
 ## Docs stack
 
