@@ -32,7 +32,7 @@ They favor caution over speed; for trivial edits (typos, renames) use judgment.
 
 ## Process (sdlc plugin)
 - Every change goes through the `sdlc` skill (lane S/M/L). Lane L artifacts: `docs/work/<date>-<slug>/`; debt: `docs/debt.md`.
-- `.claude/sdlc.json` lints each edit, bans npm/yarn, and runs verify on Stop. `.claude/rules/` cards load per path; reviews read `REVIEW.md`.
+- `.claude/sdlc.json` lints each edit, bans npm, npx and yarn, and runs verify on Stop. `.claude/rules/` cards load per path; reviews read `REVIEW.md`.
 
 ## Git
 - Conventional Commits (commitlint enforces it). Do not add co-author or "generated with" lines to commits or PRs.

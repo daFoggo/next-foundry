@@ -13,7 +13,7 @@
     { "glob": "pnpm-lock.yaml", "reason": "written by pnpm: change dependencies with `pnpm add <pkg> --filter <package>`" }
   ],
   "denyBash": [
-    { "pattern": "(^|[;&|\\s])(npm|yarn)\\s+(i|install|add|ci)\\b", "reason": "this repo uses pnpm only: `pnpm add <pkg> --filter <package>`" },
+    { "pattern": "(^|[;&|\\s])(npm|yarn|npx)\\b", "reason": "pnpm only: `pnpm add <pkg> --filter <package>`, `pnpm dlx <cmd>` instead of npx" },
     { "pattern": "EXPOSE_TESTING_API=1.*\\b(vercel|deploy)\\b", "reason": "never set EXPOSE_TESTING_API on a deploy build: it ships the testing API" }
   ],
   "tests": ["**/__tests__/**", "**/*.test.{ts,tsx,mjs}", "apps/dashboard/e2e/**"],
