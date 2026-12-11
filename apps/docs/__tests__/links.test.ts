@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { built, pages, root } from "./pages"
+import { pages, root } from "./pages"
 import { existsSync } from "node:fs"
 
 describe("built pages", () => {
@@ -11,10 +11,10 @@ describe("built pages", () => {
   it("renders both locales", () => {
     expect([...pages.keys()]).toEqual(
       expect.arrayContaining([
-        "/en",
+        "/",
         "/vi",
         "/vi/blocks/login-form",
-        "/en/engineering/adding-a-feature",
+        "/engineering/adding-a-feature",
       ])
     )
   })
@@ -36,7 +36,7 @@ describe("built pages", () => {
         const [target = "", hash = ""] = href.split("#")
         const served = (target.split("?")[0] ?? "").replace(/\/$/, "") || "/"
         if (served.startsWith("/api/") || served.startsWith("/r/")) continue
-        const page = pages.get(target ? built(served) : from)
+        const page = pages.get(target ? served : from)
         if (page === undefined) {
           broken.push(`${from} -> ${href}`)
         } else if (hash && !page.includes(`id="${hash}"`)) {

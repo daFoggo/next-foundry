@@ -17,17 +17,13 @@ const route = (file: string) =>
   path
     .relative(root, file)
     .replaceAll("\\", "/")
-    .replace(/\.html$/, "")
+    .replace(/(^|\/)index\.html$|\.html$/, "")
 
-/** Built route (`/en/design`) to its HTML, for the localized pages only. */
+/** Served URL (`/design`, `/vi/design`, `/`) to its HTML, for the doc pages only. */
 export const pages = new Map(
   existsSync(root)
     ? htmlFiles(root)
-        .filter((file) => /^\/(en|vi)(\/|$)/.test(route(file)))
+        .filter((file) => !/[_([]/.test(route(file)))
         .map((file) => [route(file), readFileSync(file, "utf8")] as const)
     : []
 )
-
-/** Built route of a served URL: English has no prefix, so `/design` is built as `/en/design`. */
-export const built = (url: string) =>
-  /^\/vi(\/|$)/.test(url) ? url : `/en${url === "/" ? "" : url}`

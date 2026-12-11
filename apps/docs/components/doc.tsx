@@ -6,45 +6,52 @@ import {
 } from "fumadocs-ui/layouts/docs/page"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { locale as rootLocale } from "next/root-params"
 import { Suspense } from "react"
 
 import { alternates } from "@/lib/alternates"
 import { source } from "@/lib/source"
 import { getMdxComponents } from "@/mdx-components"
 
-type Props = { params: Promise<{ slug?: string[] }> }
+export type DocParams = Promise<{ slug?: string[] }>
 
-export function generateStaticParams() {
-  return source.generateParams("slug", "locale")
+export function docParams(locale: string) {
+  return source
+    .generateParams("slug", "locale")
+    .filter((params) => params.locale === locale)
+    .map(({ slug }) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const page = source.getPage(slug, await rootLocale())
-  if (!page) {
-    return {}
-  }
-  return {
-    title: page.data.title,
-    description: page.data.description,
-    ...alternates(page.url),
-  }
+export async function docMetadata(
+  params: DocParams,
+  locale: string
+): Promise<Metadata> {
+  const page = source.getPage((await params).slug, locale)
+  return page
+    ? {
+        title: page.data.title,
+        description: page.data.description,
+        ...alternates(page.url),
+      }
+    : {}
 }
 
 /** `params` is URL data: read it under Suspense so every link shares one prefetched app shell. */
-export default function Page({ params }: Props) {
+export function Doc({ params, locale }: { params: DocParams; locale: string }) {
   return (
     <Suspense>
-      <Doc params={params} />
+      <DocContent params={params} locale={locale} />
     </Suspense>
   )
 }
 
-async function Doc({ params }: Props) {
-  const { slug } = await params
-  const locale = await rootLocale()
-  const page = source.getPage(slug, locale)
+async function DocContent({
+  params,
+  locale,
+}: {
+  params: DocParams
+  locale: string
+}) {
+  const page = source.getPage((await params).slug, locale)
   if (!page) {
     notFound()
   }

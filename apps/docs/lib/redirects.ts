@@ -23,7 +23,7 @@ const rules = [
   { from: "/standards/:slug", to: "/engineering/:slug" },
 ]
 
-export const redirects = i18n.languages.flatMap((code) => {
+const localized = i18n.languages.flatMap((code) => {
   const prefix = code === i18n.defaultLanguage ? "" : `/${code}`
   return rules.map(({ from, to }) => ({
     source: `/${code}${from}`,
@@ -31,3 +31,9 @@ export const redirects = i18n.languages.flatMap((code) => {
     permanent: true,
   }))
 })
+
+// Last: any other `/en/...` URL of the old prefixed site loses its prefix.
+export const redirects = [
+  ...localized,
+  { source: "/en/:path*", destination: "/:path*", permanent: true },
+]
