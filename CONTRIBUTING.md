@@ -4,7 +4,7 @@
 
 - Node: see `.nvmrc`. Package manager: pnpm, pinned via `packageManager` in `package.json`.
 - `pnpm install`, copy `apps/dashboard/.env.example` to `apps/dashboard/.env.local`, then `pnpm dev`.
-- Local identity provider: `docker compose up -d keycloak` (realm `foundry`, see `docker/keycloak/README.md`).
+- Local identity provider: `docker compose --profile keycloak up -d --wait` (realm `foundry`). Images, profiles, and the realm are in [`docs/deployment.md`](docs/deployment.md).
 
 ## Conventions
 
@@ -22,5 +22,5 @@
 
 - Unit tests use Vitest (`pnpm test`). E2E specs (Playwright, `apps/dashboard/e2e`) run with `pnpm test:e2e`; the Playwright config starts the mock API and the dev server.
 - Commit messages follow Conventional Commits, enforced by commitlint through a husky `commit-msg` hook.
-- CI runs `oxlint`, typecheck, test, `oxfmt --check`, build and the e2e smoke on a full-history checkout.
+- CI (`.github/workflows/ci.yml`) runs `pnpm check`, `pnpm build`, the dashboard and web e2e smoke tests, and builds the three Docker images. It pins every action to a commit SHA; Dependabot proposes updates.
 - Only pnpm is allowed (`only-allow` in `preinstall`).

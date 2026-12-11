@@ -11,6 +11,7 @@ import {
   SIGN_IN_PATH,
 } from "@/config/routes"
 import { routing } from "@/i18n/routing"
+import { contentSecurityPolicy } from "@/lib/csp"
 import { publicEnv } from "@/lib/env.public"
 
 const handleI18nRouting = createIntlMiddleware(routing)
@@ -30,7 +31,7 @@ function withSession(intl: NextResponse, session: NextResponse) {
  * 2) Optimistic redirect for protected paths. Real authorization is in the DAL.
  * 3) next-intl: unprefixed paths are English, `/vi/...` is Vietnamese; redirects keep the language.
  */
-export async function proxy(request: NextRequest) {
+async function handle(request: NextRequest) {
   const start = performance.now()
   const { response, isAuthenticated } = await updateSession(
     request,
@@ -63,6 +64,13 @@ export async function proxy(request: NextRequest) {
   if (isAuthenticated && (AUTH_PAGES as readonly string[]).includes(pathname))
     return redirectWithSession(localized(HOME_PATH), response)
   return withSession(handleI18nRouting(request), response)
+}
+
+/** Adds the CSP to every response, redirects included. It reads `AUTH_ISSUER` per request, not at build. */
+export async function proxy(request: NextRequest) {
+  const response = await handle(request)
+  response.headers.set("Content-Security-Policy", contentSecurityPolicy())
+  return response
 }
 
 export const config = {

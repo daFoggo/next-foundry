@@ -19,6 +19,10 @@ The rules for each area live in [`docs/`](docs/project-structure.md). Read [`AGE
 3. Run `pnpm --filter dashboard mock-api` in one terminal. It serves `http://localhost:4010`, with sign-in users `admin`, `member` and `viewer` (the password equals the username).
 4. Run `pnpm --filter dashboard dev` in another terminal and open `http://localhost:3000`.
 
+## Run in containers
+
+Copy `.env.example` to `.env`, then run `docker compose --profile mock up -d --build --wait` and open `http://localhost:3000`. The `keycloak` and `sites` profiles, the images, and the realm are in [`docs/deployment.md`](docs/deployment.md).
+
 ## Check
 
 - `pnpm check` runs Oxlint, Oxfmt, the type check, and the unit tests.
