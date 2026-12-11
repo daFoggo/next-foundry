@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { Button } from "@workspace/ui/components/button"
@@ -11,6 +12,7 @@ export function PreviewTabs({
   preview: React.ReactNode
   code: React.ReactNode
 }) {
+  const t = useTranslations("preview")
   const [tab, setTab] = useState<"preview" | "code">("preview")
 
   return (
@@ -23,7 +25,7 @@ export function PreviewTabs({
           size="sm"
           onClick={() => setTab("preview")}
         >
-          Preview
+          {t("preview")}
         </Button>
         <Button
           role="tab"
@@ -32,7 +34,7 @@ export function PreviewTabs({
           size="sm"
           onClick={() => setTab("code")}
         >
-          Code
+          {t("code")}
         </Button>
       </div>
       {tab === "preview" ? (

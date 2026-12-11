@@ -1,4 +1,5 @@
-import Link from "next/link"
+import type { Metadata } from "next"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -7,40 +8,41 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
+import { LanguageSwitch } from "@/components/language-switch"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { Link } from "@/i18n/navigation"
+import { alternates } from "@/lib/alternates"
 
-const entries = [
-  {
-    title: "Components",
-    url: "/docs/components",
-    text: "The shadcn components of packages/ui with live previews and a one-line install.",
-  },
-  {
-    title: "Cookbook",
-    url: "/docs/cookbook",
-    text: "Recipes: add a feature, add an auth provider, add a component, change the theme.",
-  },
-  {
-    title: "Standards",
-    url: "/standards",
-    text: "The engineering standards in docs/, read in place from the repository.",
-  },
-]
+export async function generateMetadata(): Promise<Metadata> {
+  return alternates(await getLocale())
+}
 
-export default function Home() {
+export default async function Home() {
+  const t = await getTranslations("home")
+  const nav = await getTranslations("nav")
+  const entries = [
+    {
+      title: nav("components"),
+      url: "/docs/components",
+      text: t("componentsText"),
+    },
+    { title: nav("cookbook"), url: "/docs/cookbook", text: t("cookbookText") },
+    { title: nav("standards"), url: "/standards", text: t("standardsText") },
+  ]
+
   return (
     <main className="mx-auto flex min-h-svh max-w-3xl flex-col gap-8 px-4 py-16">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-3">
           <h1 className="text-4xl font-semibold tracking-tight">
-            next-foundry documentation
+            {t("title")}
           </h1>
-          <p className="text-lg text-muted-foreground">
-            Components, recipes and the engineering standards of the
-            next-foundry base.
-          </p>
+          <p className="text-lg text-muted-foreground">{t("lead")}</p>
         </div>
-        <ThemeToggle />
+        <div className="flex gap-1">
+          <LanguageSwitch />
+          <ThemeToggle />
+        </div>
       </div>
       <div className="flex flex-col gap-4">
         {entries.map((entry) => (
@@ -53,7 +55,7 @@ export default function Home() {
         ))}
       </div>
       <div>
-        <Button render={<Link href="/docs/cookbook" />}>Get started</Button>
+        <Button render={<Link href="/docs/cookbook" />}>{t("start")}</Button>
       </div>
     </main>
   )

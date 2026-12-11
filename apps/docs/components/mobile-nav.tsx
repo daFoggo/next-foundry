@@ -1,7 +1,7 @@
 "use client"
 
 import { MenuIcon } from "lucide-react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
 
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu"
+import { Link } from "@/i18n/navigation"
 
 export interface NavLink {
   name: string
@@ -17,6 +18,8 @@ export interface NavLink {
 }
 
 export function MobileNav({ links }: { links: NavLink[] }) {
+  const t = useTranslations("nav")
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -25,7 +28,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
             variant="ghost"
             size="icon"
             className="md:hidden"
-            aria-label="Open navigation"
+            aria-label={t("openNavigation")}
           />
         }
       >

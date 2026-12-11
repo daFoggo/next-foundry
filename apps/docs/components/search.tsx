@@ -2,12 +2,16 @@
 
 import { useFetchSearch } from "fumadocs-core/search/client"
 import { SearchIcon } from "lucide-react"
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
 
 import { Input } from "@workspace/ui/components/input"
+import { Link } from "@/i18n/navigation"
 
 export function Search() {
-  const { search, onSearchChange, data } = useFetchSearch()
+  const t = useTranslations("search")
+  const locale = useLocale()
+  // The server indexes every language; the locale option limits results to the active one.
+  const { search, onSearchChange, data } = useFetchSearch({ locale })
   const items = data?.items.filter((item) => item.type !== "table") ?? []
 
   return (
@@ -16,14 +20,14 @@ export function Search() {
       <Input
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
-        placeholder="Search the docs"
-        aria-label="Search the docs"
+        placeholder={t("label")}
+        aria-label={t("label")}
         className="pl-8"
       />
       {search ? (
         <div className="absolute top-10 z-50 max-h-96 w-full min-w-72 overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-md">
           {items.length === 0 ? (
-            <p className="p-2 text-sm text-muted-foreground">No results.</p>
+            <p className="p-2 text-sm text-muted-foreground">{t("empty")}</p>
           ) : (
             items.map((item) => (
               <Link

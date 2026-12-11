@@ -1,0 +1,16 @@
+{
+  "title": "Component",
+  "pages": [
+    "index",
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "dropdown-menu",
+    "input",
+    "label",
+    "separator",
+    "skeleton",
+    "table"
+  ]
+}

@@ -21,3 +21,13 @@ Put localized pages under `app/[locale]/`. Validate the locale and provide both 
 4. Pass the messages needed by a client subtree to `NextIntlClientProvider`. Keep server-only strings on the server. See [next-intl request configuration](https://next-intl.dev/docs/usage/configuration).
 
 Format `issuedAt` with the active locale and a consistent time zone. Format invoice amounts from `amountCents` and the invoice's `currency`. Use the same locale and time zone for server render and hydration. Check both URL forms and both catalogs after a change.
+
+## Docs site
+
+`apps/docs` uses next-intl for UI text, with one `messages/<locale>.json` file per locale, and the Fumadocs loader for page content. It differs from the other apps in three ways.
+
+- Every URL carries its locale (`/en`, `/vi`), and `/` redirects to `/en`.
+- A page without a `.vi.mdx` twin shows the English page. The files in `docs/` are English only.
+- The locale comes from the `next/root-params` getter, so pages stay static.
+
+See [add a language](../apps/docs/content/cookbook/add-a-language.mdx).

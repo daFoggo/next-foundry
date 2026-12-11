@@ -1,0 +1,25 @@
+---
+title: Thêm một ngôn ngữ
+description: Thêm một locale cho trang tài liệu, gồm thông điệp giao diện và các trang đã dịch.
+---
+
+Trang tài liệu dùng `next-intl` cho văn bản giao diện và Fumadocs cho nội dung trang. Cả hai đọc locale từ đoạn URL `[locale]`. Công thức này thêm ngôn ngữ `fr`.
+
+## Các bước
+
+1. Thêm `"fr"` vào `locales` trong `apps/docs/i18n/routing.ts`. Loader Fumadocs trong `lib/source.ts` đọc cùng danh sách này.
+2. Sao chép `apps/docs/messages/en.json` thành `messages/fr.json` và dịch các giá trị. Giữ nguyên mọi khóa.
+3. Thêm tên ngôn ngữ vào `labels` trong `components/language-switch.tsx`. Viết bằng chính ngôn ngữ đó.
+4. Dịch trang bằng cách thêm tệp song song, đặt locale trước phần mở rộng: `content/cookbook/index.fr.mdx` cạnh `index.mdx`. Thêm `meta.fr.json` để dịch tiêu đề mục và giữ thứ tự trang.
+5. Để một trang chưa dịch thì `/fr` hiển thị bản tiếng Anh. Trang không cần tệp `.fr.mdx` để tồn tại.
+
+Các tệp trong thư mục `docs/` của kho mã chỉ có tiếng Anh. Chúng hiển thị ở mọi ngôn ngữ.
+
+## Kiểm tra
+
+```bash
+pnpm check
+pnpm --filter docs build
+```
+
+Mở `/fr`, `/fr/docs/cookbook` và một trang bạn chưa dịch. Đổi ngôn ngữ từ thanh đầu trang, rồi tìm một từ của ngôn ngữ mới.

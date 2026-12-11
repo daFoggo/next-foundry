@@ -1,17 +1,22 @@
 import type { MDXComponents } from "mdx/types"
-import Link from "next/link"
 
 import { ComponentPreview } from "@/components/component-preview"
 import { cn } from "@workspace/ui/lib/utils"
+import { Link } from "@/i18n/navigation"
+import { repoUrl } from "@/lib/site"
 
-// Standards pages link to sibling files (`data-fetching.md#anchor`); route them to /standards.
-function resolveHref(href: string | undefined) {
-  if (!href) {
-    return href
+// Standards pages link to sibling files (`data-fetching.md#anchor`): route them to /standards.
+// Files outside docs/ (`../apps/x/README.md`) have no page here: open them in the repository.
+function resolveHref(href: string) {
+  const sibling = /^(?:\.\/)?([\w-]+)\.md(#.*)?$/.exec(href)
+  if (sibling) {
+    return `/standards/${sibling[1]}${sibling[2] ?? ""}`
   }
-  const match = /^(?:\.\/)?([\w-]+)\.md(#.*)?$/.exec(href)
-  return match ? `/standards/${match[1]}${match[2] ?? ""}` : href
+  const repoFile = /^\.\.\/(.+)$/.exec(href)
+  return repoFile ? `${repoUrl}/blob/main/${repoFile[1]}` : href
 }
+
+const isExternal = (href: string) => /^[a-z][a-z\d+.-]*:/i.test(href)
 
 export function getMdxComponents(): MDXComponents {
   return {
@@ -54,19 +59,19 @@ export function getMdxComponents(): MDXComponents {
     p: ({ className, ...props }) => (
       <p className={cn("mt-4 leading-7", className)} {...props} />
     ),
-    a: ({ href, className, children, ...props }) =>
-      // Links that leave docs/ (repo READMEs) have no page on this site; show them as code.
-      href?.startsWith("../") ? (
-        <code className="font-mono text-sm">{children}</code>
+    a: ({ href = "#", className, children, ...props }) => {
+      const target = resolveHref(href)
+      const classes = cn("font-medium underline underline-offset-4", className)
+      return isExternal(target) ? (
+        <a href={target} className={classes} {...props}>
+          {children}
+        </a>
       ) : (
-        <Link
-          href={resolveHref(href) ?? "#"}
-          className={cn("font-medium underline underline-offset-4", className)}
-          {...props}
-        >
+        <Link href={target} className={classes} {...props}>
           {children}
         </Link>
-      ),
+      )
+    },
     ul: ({ className, ...props }) => (
       <ul className={cn("mt-4 ml-6 list-disc", className)} {...props} />
     ),

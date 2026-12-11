@@ -8,6 +8,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+  "@parcel/watcher": false # next-intl extras; the docs site does not use them
+  "@swc/core": false
 
 minimumReleaseAgeExclude:
   - lucide-react@1.90.0

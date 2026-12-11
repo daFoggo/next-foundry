@@ -1,17 +1,19 @@
-import Link from "next/link"
 import type { Node, Root } from "fumadocs-core/page-tree"
+import { getTranslations } from "next-intl/server"
 
 import { MobileNav, type NavLink } from "@/components/mobile-nav"
 import { NavTree } from "@/components/nav-tree"
 import { Search } from "@/components/search"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { cn } from "@workspace/ui/lib/utils"
+import { LanguageSwitch } from "@/components/language-switch"
+import { Link } from "@/i18n/navigation"
 
 const sections = [
-  { name: "Components", url: "/docs/components" },
-  { name: "Cookbook", url: "/docs/cookbook" },
-  { name: "Standards", url: "/standards" },
-]
+  { key: "components", url: "/docs/components" },
+  { key: "cookbook", url: "/docs/cookbook" },
+  { key: "standards", url: "/standards" },
+] as const
 
 function flatten(nodes: Node[]): NavLink[] {
   return nodes.flatMap((node): NavLink[] => {
@@ -30,7 +32,7 @@ function flatten(nodes: Node[]): NavLink[] {
   })
 }
 
-export function DocShell({
+export async function DocShell({
   tree,
   children,
   className,
@@ -39,16 +41,22 @@ export function DocShell({
   children: React.ReactNode
   className?: string
 }) {
+  const t = await getTranslations("nav")
+  const links = sections.map((section) => ({
+    name: t(section.key),
+    url: section.url,
+  }))
+
   return (
     <div className="min-h-svh">
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-screen-2xl items-center gap-4 px-4">
-          <MobileNav links={[...sections, ...flatten(tree.children)]} />
+          <MobileNav links={[...links, ...flatten(tree.children)]} />
           <Link href="/" className="font-semibold">
-            next-foundry
+            {t("brand")}
           </Link>
           <nav className="hidden items-center gap-4 text-sm md:flex">
-            {sections.map((section) => (
+            {links.map((section) => (
               <Link
                 key={section.url}
                 href={section.url}
@@ -60,6 +68,7 @@ export function DocShell({
           </nav>
           <div className="ml-auto flex flex-1 items-center justify-end gap-2">
             <Search />
+            <LanguageSwitch />
             <ThemeToggle />
           </div>
         </div>
