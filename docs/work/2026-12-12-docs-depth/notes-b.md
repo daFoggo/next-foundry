@@ -40,4 +40,4 @@ Lane S (docs only). Sources: the old docs in `project-wattprint` (read only) and
 
 ## Checks
 
-`pnpm exec oxfmt --check docs`, `pnpm --filter docs test`, and `pnpm --filter docs typecheck` passed before each commit. One full `pnpm check` ran at the end. Its result is in the final report.
+`pnpm exec oxfmt --check docs`, `pnpm --filter docs test`, and `pnpm --filter docs typecheck` passed before each commit. One full `pnpm check` ran at the end. It passed: 12 of 12 turbo tasks, plus lint and format check.
