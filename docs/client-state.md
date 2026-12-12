@@ -249,13 +249,14 @@ If a store must start fresh, pick the first option that fits:
 
 1. Reset it in an event handler, such as `onSubmit`.
 2. Derive a `key` from your data, such as a draft ID.
-3. Key the subtree by `bfcacheId`. Use this one last. It exists mainly for migrations.
+3. Key the subtree by `bfcacheId`. Use this one last. It exists mainly for migrations. The `useRouter` from `@/i18n/navigation` exposes it, and lint bans `useRouter` from `next/navigation`.
 
 ```tsx
 "use client"
 
 import { Fragment } from "react"
-import { useRouter } from "next/navigation"
+
+import { useRouter } from "@/i18n/navigation"
 
 export function ResetOnPush({ children }: { children: React.ReactNode }) {
   const { bfcacheId } = useRouter()
