@@ -3,6 +3,7 @@ import { RootProvider } from "fumadocs-ui/provider/next"
 
 import "@/app/global.css"
 import { provider } from "@/lib/i18n-ui"
+import { repoUrl } from "@/lib/site"
 import { source } from "@/lib/source"
 
 /** The root layout of one language: the stock provider and docs layout around every page. */
@@ -20,6 +21,7 @@ export function RootShell({
           <DocsLayout
             tree={source.getPageTree(locale)}
             nav={{ title: "next-foundry" }}
+            githubUrl={repoUrl}
             i18n
           >
             {children}

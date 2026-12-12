@@ -5,4 +5,4 @@ export const siteUrl =
 
 // Root docs link to files outside the site (`../apps/...`); they open in the repository.
 export const repoUrl =
-  process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/daFoggo/next-foundary"
+  process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/daFoggo/next-foundry"
