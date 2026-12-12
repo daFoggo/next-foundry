@@ -232,7 +232,7 @@ Rules for a shared cache scope:
 - The cache key is the build id, the function id, the serialized arguments, and captured closure variables. Keys and `cacheTag` values are stored in plain text. Never pass tokens, email addresses, or other secrets as arguments or tags. Use stable ids.
 - Arguments and return values must be serializable. No class instances, functions, or `URL` objects. JSX can be returned, and `children` and Server Actions can pass through unread.
 - The scope cannot read `cookies()`, `headers()`, or `searchParams`, directly or through a helper. On a dynamic route this can pass `next build` and fail at runtime. Read outside the scope and pass the value in.
-- Passing a promise of runtime data into a cache scope hangs the build until the 50-second timeout. Await outside and pass the value.
+- Passing a promise of runtime data into a cache scope hangs the build until the build timeout (about 54 seconds). Await outside and pass the value.
 - `"use cache"` at the top of a file caches every export. All of them must be async.
 
 The built-in `cacheLife` profiles:

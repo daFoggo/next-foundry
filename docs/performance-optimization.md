@@ -306,8 +306,8 @@ Measure LCP before you preload. Preloading an image that is not the LCP element 
 // apps/dashboard/app/[locale]/layout.tsx
 import { Geist, Geist_Mono } from "next/font/google"
 
-const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
-const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const fontSans = Geist({ subsets: ["latin", "vietnamese"], variable: "--font-sans" })
+const fontMono = Geist_Mono({ subsets: ["latin", "vietnamese"], variable: "--font-mono" })
 
 // ...
 <html
@@ -317,7 +317,7 @@ const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 >
 ```
 
-Load only the families and subsets the app uses. Both layouts request `subsets: ["latin"]`, and the Geist families also offer a `"vietnamese"` subset. Vietnamese text can fall back to a system font for letters the Latin subset lacks. Add `"vietnamese"` to both `Geist` calls and compare the `/vi` pages before you ship. Each subset adds a file to the preload list. See [add a locale](add-a-locale.md).
+Load only the families the app uses. `subsets` only chooses which files get a preload tag: `next/font` self-hosts every subset in the font CSS, so a missing subset does not make text fall back to a system font. Both layouts preload `"vietnamese"` because the site serves `/vi`; drop it if you remove that locale. Each subset adds a file to the preload list of every page. See [add a locale](add-a-locale.md).
 
 ### 6.3 Script loading strategies (`next/script`)
 

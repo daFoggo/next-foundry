@@ -38,3 +38,11 @@ Findings: 1 Must, 2 Should, 3 Minor.
 - Minor 6, tracked `apps/web/test-results/.last-run.json`: untracked.
 
 Not checked by the reviewer, and not by me: standalone trace of `ComponentPreview`'s `readFile`; request header size with large chunked Keycloak tokens. R2 not run; no Must or Should is open.
+
+## R2 (full, base 2dbdee1, snapshot c2d4ad7): 0 Must, 1 Should, 2 Minor
+
+- Should: `performance-optimization.md` font sample and reason were stale (`subsets` only controls preload). Fixed: sample shows `["latin", "vietnamese"]`, text explains the preload-only effect.
+- Minor: `data-fetching.md` timeout now "about 54 seconds" (Next `use-cache.md`). Fixed.
+- Minor: `design/system/index.vi.mdx` gained the Pages list. Fixed.
+- Ruling: new Design pages without vi twins — they fall back to English by design — cost if wrong: Vietnamese readers see English on four pages.
+- Not run: `sdlc:verifier` (lane M; UI verified in browser earlier).
