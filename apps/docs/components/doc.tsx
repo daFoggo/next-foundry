@@ -62,7 +62,8 @@ async function DocContent({
     page.path !== "engineering/index.mdx"
 
   return (
-    <DocsPage toc={toc}>
+    // The page's own h1 is the title, so it stays out of "On this page".
+    <DocsPage toc={ownTitle ? toc.filter((item) => item.depth > 1) : toc}>
       {ownTitle ? null : <DocsTitle>{page.data.title}</DocsTitle>}
       {ownTitle ? null : (
         <DocsDescription>{page.data.description}</DocsDescription>

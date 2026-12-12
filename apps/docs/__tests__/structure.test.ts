@@ -34,6 +34,12 @@ describe("site structure", () => {
     expect(missing).toEqual([])
   })
 
+  it("sends the bare /en to / before the catch-all, whose empty path would loop", () => {
+    const sources = redirects.map(({ source }) => source)
+    expect(sources.indexOf("/en")).toBeGreaterThanOrEqual(0)
+    expect(sources.indexOf("/en")).toBeLessThan(sources.indexOf("/en/:path*"))
+  })
+
   it("publishes every file of docs/ except the debt list", () => {
     const kept = readdirSync(path.join(process.cwd(), "../../docs"))
       .filter((file) => file.endsWith(".md") && file !== "debt.md")

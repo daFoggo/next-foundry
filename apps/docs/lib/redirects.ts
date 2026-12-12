@@ -32,8 +32,12 @@ const localized = i18n.languages.flatMap((code) => {
   }))
 })
 
+// `/:path*` expands to an empty Location for the bare `/en`, which the browser reloads forever.
+const bareEnglish = { source: "/en", destination: "/", permanent: true }
+
 // Last: any other `/en/...` URL of the old prefixed site loses its prefix.
 export const redirects = [
   ...localized,
+  bareEnglish,
   { source: "/en/:path*", destination: "/:path*", permanent: true },
 ]
