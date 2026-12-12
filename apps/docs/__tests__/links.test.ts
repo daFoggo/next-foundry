@@ -14,7 +14,7 @@ describe("built pages", () => {
         "/",
         "/vi",
         "/vi/blocks/login-form",
-        "/engineering/adding-a-feature",
+        "/development/adding-a-feature",
       ])
     )
   })

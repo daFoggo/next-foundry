@@ -9,22 +9,22 @@ const postprocess = { includeProcessedMarkdown: false }
 
 const content = defineDocs({ dir: "content", docs: { postprocess } })
 
-// The engineering pages are read in place from the repo's docs/ folder, in English only.
+// The development pages are read in place from the repo's docs/ folder, in English only.
 // The glob stays one level deep and skips debt.md, so docs/work/ and the debt list are not published.
 // docs/meta.json orders them and marks the folder as a sidebar tab.
-const engineering = defineDocs({
+const development = defineDocs({
   dir: "../../docs",
   docs: { files: ["*.md", "!debt.md"], postprocess },
   meta: { files: ["meta.json"] },
 })
 
-// One tree: the content folders (Get started, Design, Blocks) plus docs/ placed under `engineering/`.
+// One tree: the content folders (Get started, Design, Blocks) plus docs/ placed under `development/`.
 const files: ReturnType<typeof content.toFumadocsSource>["files"] = [
   ...content.toFumadocsSource().files,
-  ...engineering
+  ...development
     .toFumadocsSource()
     .files.map((file) =>
-      Object.assign({}, file, { path: `engineering/${file.path}` })
+      Object.assign({}, file, { path: `development/${file.path}` })
     ),
 ]
 

@@ -107,9 +107,9 @@ jobs:
           for _ in $(seq 1 30); do
             status=$(docker inspect -f '{{.State.Health.Status}}' app)
             if [ "$status" = healthy ]; then
-              # The docs image reads its Engineering pages from the repo's docs/ folder: prove they shipped.
+              # The docs image reads its Development pages from the repo's docs/ folder: prove they shipped.
               if [ "${{ matrix.app }}" = docs ]; then
-                curl -fsS "http://localhost:${{ matrix.port }}/engineering/adding-a-feature" | grep -q "Add a feature" || { docker logs app; exit 1; }
+                curl -fsS "http://localhost:${{ matrix.port }}/development/adding-a-feature" | grep -q "Add a feature" || { docker logs app; exit 1; }
               fi
               exit 0
             fi

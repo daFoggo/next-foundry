@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest"
 import { redirects } from "../lib/redirects"
 import { pages } from "./pages"
 
-const sections = ["get-started", "engineering", "design", "blocks"]
+const sections = ["get-started", "development", "design", "blocks"]
 
 describe("site structure", () => {
   it.each(["en", "vi"])(
@@ -45,7 +45,7 @@ describe("site structure", () => {
       .filter((file) => file.endsWith(".md") && file !== "debt.md")
       .map((file) => file.replace(/\.md$/, ""))
     for (const slug of kept) {
-      expect(pages.has(`/engineering/${slug}`)).toBe(true)
+      expect(pages.has(`/development/${slug}`)).toBe(true)
     }
   })
 })

@@ -3,7 +3,7 @@ title: Introduction
 description: What next-foundry is, how to run it and where things live.
 ---
 
-next-foundry is a pnpm and Turborepo workspace for authenticated Next.js dashboards. This site holds what you need to extend it: the [engineering](/engineering) guides and rules, the [design](/design) principles, and a gallery of [blocks](/blocks).
+next-foundry is a pnpm and Turborepo workspace for authenticated Next.js dashboards. This site holds what you need to extend it: the [development](/development) guides and rules, the [design](/design) principles, and a gallery of [blocks](/blocks).
 
 ## Run the dashboard
 
@@ -12,7 +12,7 @@ next-foundry is a pnpm and Turborepo workspace for authenticated Next.js dashboa
 3. Run `pnpm --filter dashboard mock-api` in one terminal. It serves `http://localhost:4010` with the users `admin`, `member` and `viewer`. The password equals the username.
 4. Run `pnpm --filter dashboard dev` in another terminal and open `http://localhost:3000`.
 
-Run `pnpm check` before you call a change done. The [reference](/engineering/reference) lists every script and port.
+Run `pnpm check` before you call a change done. The [reference](/development/reference) lists every script and port.
 
 ## Repo map
 
@@ -27,6 +27,6 @@ Run `pnpm check` before you call a change done. The [reference](/engineering/ref
 
 ## Where next
 
-- Add something: [add a feature](/engineering/adding-a-feature).
-- Understand why the code is shaped this way: [project structure](/engineering/project-structure).
+- Add something: [add a feature](/development/adding-a-feature).
+- Understand why the code is shaped this way: [project structure](/development/project-structure).
 - Design a screen: [Laws of UX](/design/principles).

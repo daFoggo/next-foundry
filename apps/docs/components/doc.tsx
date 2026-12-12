@@ -56,10 +56,10 @@ async function DocContent({
     notFound()
   }
   const { body: Body, toc } = await page.data.load()
-  // Engineering files open with their own h1, so they skip the frontmatter title.
+  // Development files open with their own h1, so they skip the frontmatter title.
   const ownTitle =
-    page.path.startsWith("engineering/") &&
-    page.path !== "engineering/index.mdx"
+    page.path.startsWith("development/") &&
+    page.path !== "development/index.mdx"
 
   return (
     // The page's own h1 is the title, so it stays out of "On this page".
