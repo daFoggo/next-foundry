@@ -1,0 +1,33 @@
+---
+title: Accessibility
+description: The checks that let people with a keyboard, a screen reader or low vision use a screen.
+---
+
+Each item is a yes or no check. A screen that fails one has a defect, not a missing nicety.
+
+## Keyboard and focus
+
+- Every control can be reached and used with the keyboard alone, in the order the eye reads.
+- Focus is always visible. Never remove the focus outline without a replacement that is at least as clear.
+- Focus does not get stuck. A dialog traps it while open and returns it to the control that opened it when closed.
+- A link or heading anchor lands below any sticky header, not under it.
+
+## Text and color
+
+- Text contrast is at least 4.5:1 against its background, and large text at least 3:1. Decorative text is the only exception.
+- Color is never the only signal. An error, a status and a selected state also use text, an icon or a shape.
+- Text can be enlarged to 200% without losing content or function.
+- The page works in light and in dark with the same contrast.
+
+## Structure and names
+
+- One page has one main heading, and the other headings do not skip a level.
+- Every control has a name a screen reader can read. An icon button has a text label, even if it is hidden from the eye.
+- An image that carries meaning has alternative text. A decorative image has an empty one.
+- A form field has a label tied to it, and an error is tied to its field.
+
+## Motion and time
+
+- Motion respects the system setting for reduced motion. See [Motion](/design/system/motion).
+- Nothing flashes more than three times a second.
+- A message that disappears stays long enough to read, and a person can reach it again.

@@ -1,0 +1,25 @@
+---
+title: Responsive layout
+description: One layout change, three adjustments, and content that reflows instead of shrinking.
+---
+
+A page is designed from the narrowest screen up. The narrow layout is the base. Wider screens add to it.
+
+## Breakpoints
+
+| Width         | Kind       | What changes                                                            |
+| :------------ | :--------- | :---------------------------------------------------------------------- |
+| about 1280 px | Tuning     | The widest layout and its column ratio                                  |
+| about 1024 px | **Layout** | Below it, a side column stacks above the content and stops being sticky |
+| about 768 px  | Extras     | Below it, secondary columns hide and tab lists wrap                     |
+| about 640 px  | Margins    | Below it, the page margin and the outer spacing tiers shrink            |
+
+Only one width may restructure a page. The other three adjust margins, hide extras or tune ratios. Two layout changes in one page double the number of states to design and test.
+
+## Rules
+
+- **Reflow, do not shrink.** Text size barely changes. A row that does not fit splits into two lines instead of truncating, and the title takes the first line.
+- **Hide from least to most important.** Keyboard hints and secondary columns go first. A title and a primary action never hide.
+- **Hover is an extra.** A hover effect must not carry information. On a touch screen the tapped row takes its role.
+- **Keep the touch target size.** A control is at least 40 px high at every width. See [UX rules](/design/ux-rules).
+- **Test the narrowest and the widest.** A screen at 360 px and at 1440 px shows most layout faults.

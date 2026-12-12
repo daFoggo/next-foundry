@@ -1,0 +1,28 @@
+---
+title: Motion
+description: Short, purposeful movement that shows a change and never delays an action.
+---
+
+Motion explains a change: where something came from, where it went, that an action worked. It is not decoration. It follows the [Doherty threshold](/design/principles/doherty-threshold): the answer to an action starts at once.
+
+## Timing
+
+| Kind of change                                 | Duration                                     | Easing          |
+| :--------------------------------------------- | :------------------------------------------- | :-------------- |
+| Color or opacity of a control                  | 100 to 150 ms                                | ease out        |
+| A small movement: an arrow, a nudge, a caret   | 150 to 200 ms                                | ease out        |
+| An element entering: a menu, a dialog, a toast | 200 to 300 ms                                | ease out        |
+| An element leaving                             | shorter than entering                        | ease in         |
+| A large surface: a panel, a sidebar collapsing | 250 to 350 ms                                | ease in and out |
+| A page revealing its content once              | 400 to 700 ms, children in 60 to 80 ms steps | ease out        |
+
+Do not go above 700 ms for an interface response. A person who repeats an action sees the delay every time.
+
+## Rules
+
+- **Move only for a reason.** Show a change of state, a link between two views, or where attention should go. Remove the motion if no one would miss it.
+- **Answer first.** Start the press or hover response in the same frame as the input. Do not wait for a transition to end before the next action works.
+- **Enter slower than leave.** An element that has been dismissed is done. Do not keep it on screen.
+- **Play a reveal once.** A page that reveals on entry does not replay when the person comes back to it.
+- **Respect the system setting for reduced motion.** With it on, replace movement with an instant change or a short fade. Never remove the change itself.
+- **Animate cheap properties.** Move and fade. Avoid animating size or position in a way that moves the content around it.

@@ -1,0 +1,25 @@
+---
+title: Ngưỡng Doherty
+description: Hệ thống và người dùng hoạt động tốt nhất khi mỗi bên đáp lại bên kia trong khoảng 400 ms.
+---
+
+## Định luật
+
+Khi hệ thống đáp lại trong khoảng 400 ms, tương tác giống một cuộc trò chuyện và người dùng giữ nhịp. Vượt ngưỡng đó, sự chú ý trôi đi và mỗi lần chờ càng dài hơn lần trước.
+
+## Vì sao đúng
+
+Người dùng hành động rồi giữ một kỳ vọng nhỏ về điều xảy ra tiếp theo. Phản hồi nhanh và rõ xác nhận hành động và giải phóng sự chú ý. Phản hồi chậm hoặc không có để kỳ vọng ngỏ, và người dùng bắt đầu nghi ngờ hành động có hiệu lực.
+
+## Cần làm
+
+- Đáp lại mọi hành động ngay, kể cả khi việc cần lâu hơn: trạng thái nhấn, vòng quay hoặc đổi nhãn.
+- Giữ nguyên bố cục khi tải dữ liệu. Hiện hình dạng của nội dung để trang không nhảy khi dữ liệu về.
+- Hiện tiến độ cho việc dài hơn khoảng một giây, và ước lượng thời gian hoặc tên giai đoạn cho việc dài hơn vài giây.
+- Hiện kết quả có khả năng nhất trước khi lỗi hiếm khi xảy ra, và sửa lại nếu hành động thất bại.
+- Đừng chặn màn hình vì việc người dùng không cần chờ.
+
+## Áp dụng ở đâu
+
+- Quy tắc: [Quy tắc UX](/design/ux-rules). Mỗi hành động cho thấy kết quả.
+- Hệ thống: [Chuyển động](/design/system/motion). Chuyển động là cách hiện phản hồi mà không chậm trễ.
