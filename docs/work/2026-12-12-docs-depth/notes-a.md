@@ -8,9 +8,9 @@ Next.js claims were checked against the docs of the installed package (16.5.1), 
 
 - Samples marked "(pattern; not in the repo)" are sketches with placeholder names. They use real APIs (`requirePermission`, `requireApiPermission`, `refresh`, `cacheLife`, `connection`, `after`, `instant`), which I checked against the Next docs or the repo. They are not compiled.
 - Samples with a file path comment and no marker are excerpts from the repo, trimmed. I copied them from the files.
-- No old domain words remain. The old multi-zone, Wappi, case, device, and billing material was dropped or replaced with invoices.
+- Old-domain material (multi-zone, chat, case, and device examples) was dropped or replaced with invoices.
 
-## data-fetching (165 to 525 lines, 0 to 21 fences)
+## data-fetching (165 to 525 lines, 0 to 15 fences)
 
 Restored:
 
@@ -27,7 +27,7 @@ Dropped:
 
 - The TanStack Query comparison measurement and the `vercel-react-best-practices` rule name. Neither can be checked against this repo.
 - The `<Form>` from `next/form` filter. The repo filters with `Link`.
-- The Wappi `/api/copilot` exception, the `getOverview` and `VN_TIMEZONE` text, and the instant-spec runbook pointer. None exists here.
+- The old chat-endpoint exception, the `getOverview` and time zone text, and the instant-spec runbook pointer. None exists here.
 
 Unverified:
 
@@ -35,7 +35,7 @@ Unverified:
 - The 50-second hang for a runtime promise in a cache scope and the 50 MB LRU default come from the old doc. I did not re-check them in the 16.5.1 docs.
 - The tag limits (128 tags, 256 characters) also come from the old doc.
 
-## routing-and-layouts (126 to about 540 lines, 0 to 22 fences)
+## routing-and-layouts (126 to 490 lines, 0 to 20 fences)
 
 Restored:
 
@@ -64,7 +64,7 @@ Unverified:
 - The slot, modal, `template.tsx`, and `opengraph-image.tsx` samples are patterns. The dashboard has none of them. The modal sample uses placeholder `InvoiceDialog` and `InvoiceDetail`.
 - I did not run `next build` to check that the proxy matcher skips every metadata file. I describe the matcher text only.
 
-## advanced-patterns (91 to about 355 lines, 0 to 11 fences)
+## advanced-patterns (91 to 352 lines, 0 to 8 fences)
 
 Restored:
 
@@ -85,7 +85,7 @@ Unverified:
 - The runbook relies on Playwright's `webServer.env` being merged over `process.env`, so the exported flag reaches `next build` and `next start`. I did not run it. If the flag does not reach them, set it in the `webServer.env` blocks.
 - The advice that a pass-through env variable does not enter the Turborepo hash comes from the Turborepo docs shipped in `node_modules/turbo/docs`.
 
-## authentication (55 to about 235 lines, 2 to 12 fences)
+## authentication (55 to 263 lines, 2 to 8 fences)
 
 Restored and adapted:
 
