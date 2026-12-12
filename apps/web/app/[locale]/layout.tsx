@@ -12,8 +12,14 @@ import { site } from "@/config/site"
 import { routing } from "@/i18n/routing"
 import { jsonLd, organizationJsonLd } from "@/lib/seo"
 
-const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
-const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const fontSans = Geist({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+})
+const fontMono = Geist_Mono({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-mono",
+})
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))

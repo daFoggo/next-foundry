@@ -9,8 +9,14 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { routing } from "@/i18n/routing"
 
-const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
-const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const fontSans = Geist({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+})
+const fontMono = Geist_Mono({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-mono",
+})
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
