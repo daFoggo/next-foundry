@@ -11,6 +11,13 @@ Use one folder per feature. The invoice feature owns its data, validation, actio
 | `components/`                | UI that receives data and actions through props.                           |
 | `__tests__/`                 | Tests for the feature.                                                     |
 
-The `auth` feature holds the sign-in form and the sign-in and sign-out Server Actions. Use relative imports within the feature and `@/` across app layers. Keep other features and `app/` out of feature imports. Import exact modules. Keep backend access and queries out of feature components.
+Create only the files a feature needs. The `auth` feature has `schemas.ts`, `actions.ts`, and a sign-in form, with no `server.ts` or `queries.ts`, because the auth provider does the I/O.
 
-See [adding a feature](../../../docs/adding-a-feature.md) and [project structure](../../../docs/project-structure.md).
+Lint enforces these rules (`oxlint.config.ts`):
+
+- `server.ts` and `queries.ts` start with `import "server-only"`. `actions.ts` starts with `"use server"`.
+- A feature does not import `app/`, another feature, or `@/lib/env`. Use relative imports inside a feature and `@/` across app layers.
+- A feature component does not import `server.ts`, `queries.ts`, `@/lib/dal`, `@/lib/http`, or `@/lib/auth`. A page reads through `queries.ts` and never imports `server.ts`.
+- There are no barrel `index.ts` files. Import the exact module.
+
+See [adding a feature](../../../docs/adding-a-feature.md) for the file order and [project structure](../../../docs/project-structure.md#4-dependency-direction-and-lint-boundaries) for the layer rules.
