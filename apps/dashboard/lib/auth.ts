@@ -7,7 +7,7 @@ import { auth, AUTH_OPTIONS } from "@/config/auth"
 
 export type { Session } from "@workspace/auth/types"
 
-/** The provider of this deployment (`AUTH_PROVIDER`, docs/auth-providers.md) bound to the dashboard cookie. */
+/** The provider of this deployment (`AUTH_PROVIDER`, docs/08-auth-providers.md) bound to the dashboard cookie. */
 export function getAuthProvider(): Promise<AuthProvider> {
   return getProvider(auth, AUTH_OPTIONS)
 }

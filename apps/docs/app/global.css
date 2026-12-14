@@ -1,8 +1,0 @@
-@import "@workspace/ui/globals.css";
-@import "fumadocs-ui/css/neutral.css";
-@import "fumadocs-ui/css/preset.css";
-
-/* Fumadocs centers the layout at 97rem by default, which leaves an empty strip left of the sidebar on wide screens. */
-:root {
-  --fd-layout-width: 100vw;
-}

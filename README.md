@@ -1,36 +1,38 @@
 # next-foundry
 
-A pnpm and Turborepo workspace for authenticated Next.js dashboards.
+This workspace contains a public Next.js site, a dashboard with a protected invoice application programming interface (API) and a Keycloak theme preview. The dashboard displays a text placeholder. It has no interactive sign-in form.
 
-| Path                  | What it is                                                     |
-| --------------------- | -------------------------------------------------------------- |
-| `apps/dashboard`      | Authenticated app with the invoice feature. Runs on port 3000. |
-| `apps/web`            | Public site. Runs on port 3001.                                |
-| `apps/docs`           | Documentation site (Fumadocs). Runs on port 3002.              |
-| `apps/keycloak-theme` | Keycloak login theme. Runs on port 3003.                       |
-| `packages/ui`         | Shared shadcn components. Import `@workspace/ui/components/*`. |
-| `packages/auth`       | Auth contracts, session cookies, proxy refresh, and providers. |
-| `packages/brand`      | Logo mark and name (`@workspace/brand`).                       |
+Start with the [reading guide](docs/00-start-here.md) to find the instructions for your task. See [Contributing](CONTRIBUTING.md) for development and review checks.
 
-The rules for each area live in [`docs/`](docs/project-structure.md). Read [`AGENTS.md`](AGENTS.md) first.
+## Run locally
 
-## Run the dashboard
+Use the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version in [`package.json`](package.json). Install dependencies at the repository root.
 
-1. Run `pnpm install`.
-2. Copy `apps/dashboard/.env.example` to `apps/dashboard/.env.local`. The defaults sign in against the mock API; replace the three `localhost:4010` values and the secret to use a real backend.
-3. Run `pnpm --filter dashboard mock-api` in one terminal. It serves `http://localhost:4010`, with sign-in users `admin`, `member` and `viewer` (the password equals the username).
-4. Run `pnpm --filter dashboard dev` in another terminal and open `http://localhost:3000`.
+```sh
+pnpm install
+```
 
-## Run in containers
+Copy [the dashboard environment example](apps/dashboard/.env.example) to `apps/dashboard/.env.local` if the file does not exist. Keep local credentials out of Git.
 
-Copy `.env.example` to `.env`, then run `docker compose --profile mock up -d --build --wait` and open `http://localhost:3000`. The `keycloak` and `sites` profiles, the images, and the realm are in [`docs/deployment.md`](docs/deployment.md).
+```sh
+pnpm dev
+```
 
-## Check
+Open the public site first. The following URLs use the default development ports.
 
-- `pnpm check` runs Oxlint, Oxfmt, the type check, and the unit tests.
-- `pnpm --filter dashboard test:e2e` starts the mock API and the dashboard, then runs the Playwright smoke test. Set `E2E_PORT` when port 3000 is taken.
-- `SKIP_ENV_VALIDATION=1 pnpm build` builds without the `AUTH_*` variables.
+| App                                       | Expected result                                                                                  |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [Web](http://localhost:3000)              | Switch between English and Vietnamese. Follow the links to the other apps.                       |
+| [Dashboard](http://localhost:3001)        | Anonymous visits land on a localized placeholder at `/sign-in`.                                  |
+| [Keycloak preview](http://localhost:3002) | Inspect the default login theme with mock data. The preview does not create a dashboard session. |
 
-## Add components
+For local backend requests, start the mock API separately. See the [command reference](docs/14-reference.md). For Docker Compose and a local identity provider, follow [deployment](docs/13-deployment.md).
 
-Run `pnpm dlx shadcn@latest add <name> -c apps/web`. The component lands in `packages/ui/src/components`.
+## Check your setup
+
+```sh
+pnpm check
+pnpm build
+```
+
+The first command checks lint, formatting, types and unit tests. The second builds the apps. See [browser tests](CONTRIBUTING.md#run-the-checks) for Playwright setup.

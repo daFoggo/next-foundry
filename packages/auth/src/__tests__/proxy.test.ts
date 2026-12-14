@@ -70,8 +70,9 @@ describe("updateSession", () => {
   })
 
   it("refreshes an expiring token and sets the rotated cookies", async () => {
+    const req = request({ "app.access": "old", "app.refresh": "r" })
     const result = await updateSession(
-      request({ "app.access": "old", "app.refresh": "r" }),
+      req,
       OPTIONS,
       engine({
         verify: (t) => (t === "new" ? claims(now() + 300) : claims(now() + 10)),
@@ -83,7 +84,10 @@ describe("updateSession", () => {
       })
     )
     expect(result.isAuthenticated).toBe(true)
-    expect(names(result).toSorted()).toEqual(["app.access", "app.refresh"])
+    for (const cookies of [req.cookies, result.response.cookies]) {
+      expect(cookies.get("app.access")?.value).toBe("new")
+      expect(cookies.get("app.refresh")?.value).toBe("r2")
+    }
     expect(result.response.headers.get("cache-control")).toBe(
       "private, no-store"
     )
@@ -192,7 +196,7 @@ describe("updateSession", () => {
       })
     )
     expect(result.isAuthenticated).toBe(false)
-    expect(names(result)).toContain("app.refresh")
+    expect(result.response.cookies.get("app.refresh")?.value).toBe("r2")
   })
 })
 

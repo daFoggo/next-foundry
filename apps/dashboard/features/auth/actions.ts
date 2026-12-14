@@ -2,7 +2,7 @@
 
 import { getLocale } from "next-intl/server"
 import { cookies } from "next/headers"
-// oxlint-disable-next-line no-restricted-imports -- redirects to the identity provider, an external URL (docs/internationalization.md)
+// oxlint-disable-next-line no-restricted-imports -- redirects to the identity provider, an external URL (docs/06-internationalization.md)
 import { redirect as redirectExternal } from "next/navigation"
 
 import { isExpectedAuthError } from "@workspace/auth/errors"

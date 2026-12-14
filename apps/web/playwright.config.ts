@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test"
 
-// Override E2E_PORT when something else holds 3001.
-const PORT = process.env.E2E_PORT ?? "3001"
+// Override E2E_PORT when something else holds 3000.
+const PORT = process.env.E2E_PORT ?? "3000"
 const SITE_URL = `http://localhost:${PORT}`
 
 export default defineConfig({

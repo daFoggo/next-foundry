@@ -4,24 +4,13 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./config": "./src/config.ts",
-    "./components/*": "./src/components/*.tsx",
-    "./assets/*": "./assets/*"
+    "./config": "./src/config.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
-  },
-  "dependencies": {
-    "@workspace/ui": "workspace:*",
-    "react": "19.3.1"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "@workspace/typescript-config": "workspace:*",
-    "react-dom": "19.3.1",
-    "typescript": "^5",
-    "vitest": "^5.0.4"
+    "typescript": "^5"
   }
 }

@@ -1,6 +1,6 @@
 import type { MessageKey_defaultSet } from "keycloakify/login"
 
-// Vietnamese for Keycloak's default login messages (Keycloak ships no "vi"). Generic on purpose: product-specific wording goes in i18n.ts (withCustomTranslations).
+// Vietnamese for Keycloak's default login messages (Keycloak ships no "vi").
 const messages: Record<MessageKey_defaultSet, string> = {
   doLogIn: "Đăng nhập",
   doRegister: "Đăng ký",

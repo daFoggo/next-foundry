@@ -7,7 +7,7 @@ import {
 } from "../../../errors"
 import { createOidcEngine, keycloakEndpoints } from "../engine"
 import { createPkce } from "../../../pkce"
-import { shareRefresh, tokenRequest } from "../../../idp"
+import { tokenRequest } from "../../../idp"
 import { oidcSchema } from "../config"
 
 const config = (extra: Record<string, string> = {}) =>
@@ -177,12 +177,17 @@ describe("token requests", () => {
   })
 
   it("shares one refresh between concurrent callers", async () => {
-    const run = vi.fn(async () => ({ access_token: "a", expires_in: 1 }))
+    const fetchMock = vi.fn(async () =>
+      json({ access_token: "a", expires_in: 60 })
+    )
+    vi.stubGlobal("fetch", fetchMock)
+    const engine = createOidcEngine(config(), "keycloak")
     const [a, b] = await Promise.all([
-      shareRefresh("same", run),
-      shareRefresh("same", run),
+      engine.refresh("same"),
+      engine.refresh("same"),
     ])
+    expect(a.access_token).toBe("a")
     expect(a).toBe(b)
-    expect(run).toHaveBeenCalledTimes(1)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

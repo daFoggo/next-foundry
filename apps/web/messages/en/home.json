@@ -1,10 +1,6 @@
 {
-  "meta": {
-    "title": "Build on a solid base",
-    "description": "@next-foundry is a starter for production Next.js apps: typed, localized and ready to ship."
-  },
-  "hero": {
-    "title": "Build on a solid base",
-    "description": "A neutral foundation for Next.js apps: routing, localization and search metadata are already in place."
-  }
+  "description": "A Next.js starter with a public site, dashboard and Keycloak theme.",
+  "apps": "Applications",
+  "dashboard": "Dashboard",
+  "theme": "Keycloak preview"
 }

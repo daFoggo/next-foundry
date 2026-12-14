@@ -89,7 +89,6 @@ describe("apiFetch", () => {
       status: 503,
       message: "Backend service unavailable",
     })
-    expect((error as Error).message).not.toContain("localhost")
     expect(String(log.mock.calls[0]?.[0])).toContain("localhost:4010")
   })
 

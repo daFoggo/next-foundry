@@ -1,25 +1,13 @@
 import type { Metadata } from "next"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages } from "next-intl/server"
-import { Geist, Geist_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 
 import "@workspace/ui/globals.css"
-import { cn } from "@workspace/ui/lib/utils"
 
-import { SiteNav } from "@/components/site-nav"
 import { site } from "@/config/site"
 import { routing } from "@/i18n/routing"
 import { jsonLd, organizationJsonLd } from "@/lib/seo"
-
-const fontSans = Geist({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-sans",
-})
-const fontMono = Geist_Mono({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-mono",
-})
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -41,15 +29,12 @@ export default async function LocaleLayout({
   const { common } = await getMessages()
 
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={cn(fontSans.variable, fontMono.variable, "font-sans")}
-    >
+    <html lang={locale}>
       <body className="antialiased">
         <NextIntlClientProvider messages={{ common }}>
-          <SiteNav />
-          <main className="p-4">{children}</main>
+          <main className="mx-auto flex max-w-lg flex-col gap-4 px-6 py-16">
+            {children}
+          </main>
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

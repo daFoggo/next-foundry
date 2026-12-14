@@ -1,34 +1,40 @@
 import { expect, test } from "@playwright/test"
 
-test("English is the default and has no prefix", async ({ page }) => {
+import { BRAND_NAME } from "@workspace/brand/config"
+
+test("the English homepage switches to Vietnamese and keeps the dashboard language", async ({
+  page,
+}) => {
   await page.goto("/")
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
   await expect(
-    page.getByRole("heading", { level: 1, name: "Build on a solid base" })
+    page.getByRole("heading", { level: 1, name: BRAND_NAME })
   ).toBeVisible()
+  await page.getByRole("link", { name: "Tiếng Việt" }).click()
+  await expect(page).toHaveURL(/\/vi$/)
+  await expect(
+    page.getByRole("link", { name: "Bảng điều khiển" })
+  ).toHaveAttribute("href", /\/vi$/)
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi")
 })
 
-test("/en redirects to /", async ({ page }) => {
-  await page.goto("/en")
-  await expect(page).toHaveURL(/\/$/)
+test("the English prefix redirects to the root", async ({
+  request,
+  baseURL,
+}) => {
+  const english = await request.get("/en", { maxRedirects: 0 })
+  expect([307, 308]).toContain(english.status())
+  expect(new URL(english.headers().location!, baseURL).href).toBe(baseURL + "/")
 })
 
-test("/vi renders Vietnamese", async ({ page }) => {
-  await page.goto("/vi")
+test("direct Vietnamese visits render the homepage", async ({ page }) => {
+  const response = await page.goto("/vi")
+  expect(response?.status()).toBe(200)
+  expect(response?.request().redirectedFrom()).toBeNull()
   await expect(page.locator("html")).toHaveAttribute("lang", "vi")
   await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "Xây dựng trên nền tảng vững chắc",
-    })
+    page.getByRole("heading", { level: 1, name: BRAND_NAME })
   ).toBeVisible()
-})
-
-test("the language switch keeps the page", async ({ page }) => {
-  await page.goto("/about")
-  await page.getByRole("link", { name: "Tiếng Việt" }).click()
-  await expect(page).toHaveURL(/\/vi\/about$/)
-  await expect(page.locator("html")).toHaveAttribute("lang", "vi")
 })
 
 test("an unknown path shows the localized not-found page", async ({ page }) => {
@@ -37,10 +43,17 @@ test("an unknown path shows the localized not-found page", async ({ page }) => {
   await expect(page.getByText("Không tìm thấy trang")).toBeVisible()
 })
 
-test("the sitemap lists both languages", async ({ request }) => {
+test("the sitemap lists both languages", async ({ request, baseURL }) => {
   const body = await (await request.get("/sitemap.xml")).text()
-  for (const path of ["/about", "/vi/about", "/vi</loc>"])
-    expect(body).toContain(path)
+  const locations = Array.from(
+    body.matchAll(/<loc>([^<]+)<\/loc>/g),
+    (match) => match[1]
+  )
+  expect(locations).toHaveLength(2)
+  expect(locations).toEqual(
+    expect.arrayContaining([baseURL + "/", baseURL + "/vi"])
+  )
+  expect(body).toContain('hreflang="x-default"')
   expect(body).toContain('hreflang="vi"')
   expect(body).toContain('hreflang="en"')
 })

@@ -12,19 +12,19 @@ const restrictedSyntax = (selectors: unknown[]) =>
 const restrictedImports = (paths: unknown[], patterns: unknown[] = []) =>
   ["error", { paths, patterns }] as never
 
-// docs/data-fetching.md §5.1: every "use cache" scope calls cacheLife.
+// docs/05-data-fetching.md §5.1: every "use cache" scope calls cacheLife.
 const cacheLifeSyntax = {
   selector:
     ":function:has(ExpressionStatement[directive=/^use cache/]):not(:has(CallExpression[callee.name='cacheLife']))",
   message:
-    'Always call cacheLife() with "use cache" (docs/data-fetching.md §5.1).',
+    'Always call cacheLife() with "use cache" (docs/05-data-fetching.md §5.1).',
 }
 const dashboardSyntax = [...appSyntax, cacheLifeSyntax]
 // A rule that flags the whole file (a missing directive, a forbidden file name).
 const fileRule = (selector: string, message: string) =>
   restrictedSyntax([...dashboardSyntax, { selector, message }])
 
-// docs/project-structure.md §4: dependency direction. An override replaces the options of the rule, so each
+// docs/01-project-structure.md §4: dependency direction. An override replaces the options of the rule, so each
 // block below repeats appImportBans and the patterns it inherits.
 const featureLayers = [
   {
@@ -37,7 +37,7 @@ const featureLayers = [
       "Features must not import other features. Compose them in app/, and use relative imports inside a feature.",
   },
   {
-    // Only the DAL and lib/env read secrets (docs/data-fetching.md §2); a feature asks the DAL.
+    // Only the DAL and lib/env read secrets (docs/05-data-fetching.md §2); a feature asks the DAL.
     group: ["@/lib/env", "@/lib/env/**"],
     message: "Features never read secrets: get them from @/lib/dal.",
   },
@@ -174,14 +174,6 @@ export default defineConfig({
       },
     },
     {
-      // Registry blocks are the source that `shadcn add` copies into other projects: their sample
-      // text stays literal and language-neutral. Everything else in apps/docs keeps the app rules.
-      files: ["apps/docs/registry/blocks/**/*.tsx"],
-      rules: {
-        "rs/no-restricted-syntax": restrictedSyntax(designSyntax),
-      },
-    },
-    {
       files: ["apps/dashboard/**/*.{ts,tsx}"],
       rules: { "rs/no-restricted-syntax": restrictedSyntax(dashboardSyntax) },
     },
@@ -198,7 +190,7 @@ export default defineConfig({
       rules: {
         "rs/no-restricted-syntax": fileRule(
           "Program:not(:has(ImportDeclaration[source.value='server-only']))",
-          'server.ts and queries.ts start with import "server-only" (docs/adding-a-feature.md).'
+          'server.ts and queries.ts start with import "server-only" (docs/03-adding-a-feature.md).'
         ),
       },
     },
@@ -207,7 +199,7 @@ export default defineConfig({
       rules: {
         "rs/no-restricted-syntax": fileRule(
           "Program:not(:has(> ExpressionStatement[directive='use server']))",
-          'actions.ts starts with "use server" (docs/adding-a-feature.md).'
+          'actions.ts starts with "use server" (docs/03-adding-a-feature.md).'
         ),
       },
     },
@@ -253,7 +245,7 @@ export default defineConfig({
           {
             group: ["@/features/*/server", "@/features/*/server.*"],
             message:
-              "Pages never import server.ts: read through the feature's queries.ts (docs/adding-a-feature.md §7).",
+              "Pages never import server.ts: read through the feature's queries.ts (docs/03-adding-a-feature.md §7).",
           },
         ]),
       },

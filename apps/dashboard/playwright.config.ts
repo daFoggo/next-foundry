@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test"
 
-// Override E2E_PORT when something else holds 3000.
-const PORT = process.env.E2E_PORT ?? "3000"
+// Override E2E_PORT when something else holds 3001.
+const PORT = process.env.E2E_PORT ?? "3001"
 const APP_URL = `http://localhost:${PORT}`
 const MOCK_API = "http://localhost:4010"
 // Test-only secret shared by the mock API (signs) and the dashboard (verifies).

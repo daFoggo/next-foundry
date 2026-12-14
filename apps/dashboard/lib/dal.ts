@@ -3,7 +3,7 @@ import "server-only"
 import { cache } from "react"
 import { cacheLife } from "next/cache"
 import { getLocale } from "next-intl/server"
-// oxlint-disable-next-line no-restricted-imports -- redirects to /auth/expired, a route handler outside [locale] (docs/internationalization.md)
+// oxlint-disable-next-line no-restricted-imports -- redirects to /auth/expired, a route handler outside [locale] (docs/06-internationalization.md)
 import { forbidden, redirect } from "next/navigation"
 
 import type { Permission } from "@/config/permissions"

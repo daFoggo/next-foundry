@@ -81,6 +81,7 @@ export function createProvider(
       accessToken,
       name: claims.name,
       email: claims.email,
+      picture: claims.picture,
       roles: claims.roles,
     }
   }

@@ -1,7 +1,7 @@
 import { defineRouting } from "next-intl/routing"
 
 /**
- * English is the default and has no prefix (`/about`); Vietnamese lives under `/vi`.
+ * English is the default and has no prefix (`/`); Vietnamese lives under `/vi`.
  * The URL alone picks the language (no Accept-Language guess).
  */
 export const routing = defineRouting({

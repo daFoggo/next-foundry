@@ -20,7 +20,7 @@ vi.mock("../auth", () => ({
   }),
 }))
 
-import { requireApiPermission, requirePermission, verifySession } from "../dal"
+import { requirePermission, verifySession } from "../dal"
 
 beforeEach(() => {
   session.current = null
@@ -52,26 +52,5 @@ describe("verifySession", () => {
   it("returns the session", async () => {
     session.current = { roles: [] }
     await expect(verifySession()).resolves.toBe(session.current)
-  })
-})
-
-describe("requireApiPermission", () => {
-  it("answers 401 JSON without a session, never a redirect", async () => {
-    const res = await requireApiPermission("invoices:read")
-    expect(res).toBeInstanceOf(Response)
-    expect((res as Response).status).toBe(401)
-  })
-
-  it("answers 403 JSON for a missing permission", async () => {
-    session.current = { roles: ["viewer"] }
-    const res = await requireApiPermission("invoices:write")
-    expect((res as Response).status).toBe(403)
-  })
-
-  it("returns the session when allowed", async () => {
-    session.current = { roles: ["member"] }
-    await expect(requireApiPermission("invoices:write")).resolves.toBe(
-      session.current
-    )
   })
 })

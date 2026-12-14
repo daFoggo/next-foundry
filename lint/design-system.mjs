@@ -1,8 +1,8 @@
 /**
  * The docs' rules that a machine can check, so an agent or a person cannot miss them:
- * no arbitrary Tailwind values and no `dark:` color pairs (docs/project-structure.md, UI section),
- * no client data library (docs/data-fetching.md §3), locale-aware navigation and no hardcoded UI text
- * (docs/internationalization.md).
+ * no arbitrary Tailwind values and no `dark:` color pairs (docs/01-project-structure.md, UI section),
+ * no client data library (docs/05-data-fetching.md §3), locale-aware navigation and no hardcoded UI text
+ * (docs/06-internationalization.md).
  * A deliberate exception gets `// oxlint-disable-next-line <rule> -- <reason with its doc>`.
  */
 
@@ -30,9 +30,9 @@ export const designSyntax = CLASS_BANS.flatMap(([re, message]) => [
 ])
 
 const TEXT_MESSAGE =
-  "No hardcoded UI text: add it to messages/<locale>/<namespace>.json and use useTranslations/getTranslations (docs/internationalization.md)."
+  "No hardcoded UI text: add it to messages/<locale>/<namespace>.json and use useTranslations/getTranslations (docs/06-internationalization.md)."
 const LOCALE_MESSAGE =
-  "Format with the current locale (useLocale()/getLocale()), never a hardcoded one (docs/internationalization.md)."
+  "Format with the current locale (useLocale()/getLocale()), never a hardcoded one (docs/06-internationalization.md)."
 
 /** Apps only: UI text comes from messages, numbers and dates format with the current locale. */
 export const appSyntax = [
@@ -62,7 +62,7 @@ const ICONS = {
 const DATA = (name) => ({
   name,
   message:
-    "Server-first: read in Server Components, write in Server Actions (docs/data-fetching.md §3).",
+    "Server-first: read in Server Components, write in Server Actions (docs/05-data-fetching.md §3).",
 })
 
 /** Everywhere with UI code. */
@@ -84,12 +84,12 @@ export const appImportBans = [
   {
     name: "next/link",
     message:
-      "Use Link from @/i18n/navigation; next/link drops the locale prefix (docs/internationalization.md).",
+      "Use Link from @/i18n/navigation; next/link drops the locale prefix (docs/06-internationalization.md).",
   },
   {
     name: "next/navigation",
     importNames: ["redirect", "permanentRedirect", "usePathname", "useRouter"],
     message:
-      "Use @/i18n/navigation; next/navigation drops the locale prefix. External URLs and route handlers outside [locale] are the exception (docs/internationalization.md).",
+      "Use @/i18n/navigation; next/navigation drops the locale prefix. External URLs and route handlers outside [locale] are the exception (docs/06-internationalization.md).",
   },
 ]

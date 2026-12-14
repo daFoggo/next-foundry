@@ -1,29 +1,25 @@
 # Public site
 
-Neutral marketing site for @next-foundry: home, about, English and Vietnamese. Runs at `http://localhost:3001`.
+Start the site from the workspace root after you install the dependencies.
 
-```bash
-pnpm --filter web dev        # dev server
-pnpm --filter web test       # vitest
-pnpm --filter web test:e2e   # Playwright smoke (starts its own dev server)
+```sh
+pnpm turbo run dev --filter=web
 ```
 
-## Where things live
+Open the [English homepage](http://localhost:3000/) or the [Vietnamese homepage](http://localhost:3000/vi). The language switch changes the page language. The dashboard link keeps that language.
 
-| Need                                         | File                                 |
-| -------------------------------------------- | ------------------------------------ |
-| Site name, origin, nav links, social links   | `config/site.ts`                     |
-| Page metadata, hreflang, Open Graph, JSON-LD | `lib/seo.ts`                         |
-| Sitemap and robots                           | `app/sitemap.ts`, `app/robots.ts`    |
-| UI text                                      | `messages/<locale>/<namespace>.json` |
+The command starts only the site. Start the dashboard and the Keycloak theme preview separately to test those links.
 
-To add a page, create `app/[locale]/<name>/page.tsx`, add its catalog to `i18n/namespaces.ts`, and add a nav entry to `config/site.ts`. The sitemap picks it up from there.
+## Set the public URLs
 
-## Environment
+Set the variables that [site.ts](config/site.ts) reads before you build the site.
 
-| Variable                    | Default                 | Use                                            |
-| --------------------------- | ----------------------- | ---------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`      | `http://localhost:3001` | Origin in canonical URLs, sitemap, and JSON-LD |
-| `NEXT_PUBLIC_DASHBOARD_URL` | `http://localhost:3000` | Origin for the sign-in link                    |
+| Variable                    | Development default     | Purpose                                                                    |
+| --------------------------- | ----------------------- | -------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`      | `http://localhost:3000` | The site uses this origin for canonical links and the sitemap.             |
+| `NEXT_PUBLIC_DASHBOARD_URL` | `http://localhost:3001` | The dashboard link uses this origin.                                       |
+| `NEXT_PUBLIC_THEME_URL`     | `http://localhost:3002` | The preview link opens this address with the current language in `?lang=`. |
 
-Set both to the production origins before you deploy. Replace the placeholder social link in `config/site.ts`.
+Set both origins for deployment. Leave `NEXT_PUBLIC_THEME_URL` unset to hide the preview link in production.
+
+See [internationalization](../../docs/06-internationalization.md) to change the homepage text or add a language.

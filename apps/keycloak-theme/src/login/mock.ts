@@ -1,4 +1,5 @@
 import { createGetKcContextMock } from "keycloakify/login/KcContext"
+import { kcContextMocks } from "keycloakify/login/KcContext/kcContextMocks"
 
 import { kcEnvDefaults, themeNames } from "../kc.gen"
 import type { KcContext } from "./KcContext"
@@ -13,10 +14,13 @@ const { getKcContextMock } = createGetKcContextMock({
   overridesPerPage: {},
 })
 
-/** Dev-only preview data (`pnpm dev`): ?page=<pageId>&lang=en|vi&error=1. */
+/** Dev-only preview data (`pnpm dev`): ?page=<pageId>&lang=en|vi. */
 export function mockKcContext(params: URLSearchParams): KcContext {
-  const pageId = (params.get("page") ?? "login.ftl") as KcContext["pageId"]
-  const lang = params.get("lang") ?? "en"
+  const requested = params.get("page")
+  const pageId =
+    kcContextMocks.find((mock) => mock.pageId === requested)?.pageId ??
+    "login.ftl"
+  const lang = params.get("lang") === "vi" ? "vi" : "en"
   return getKcContextMock({
     pageId,
     overrides: {
@@ -27,38 +31,6 @@ export function mockKcContext(params: URLSearchParams): KcContext {
           { languageTag: "vi", label: "Tiếng Việt", url: "?lang=vi" },
         ],
       },
-      realm: {
-        registrationAllowed: true,
-        registrationEmailAsUsername: true,
-        rememberMe: false,
-        resetPasswordAllowed: true,
-      },
-      social: {
-        providers: [
-          {
-            alias: "github",
-            displayName: "GitHub",
-            loginUrl: "#",
-            providerId: "github",
-            iconClasses: "",
-          },
-          {
-            alias: "google",
-            displayName: "Google",
-            loginUrl: "#",
-            providerId: "google",
-            iconClasses: "",
-          },
-        ],
-      },
-      ...(params.get("error")
-        ? {
-            messagesPerField: {
-              existsError: () => true,
-              getFirstError: () => "Invalid username or password.",
-            },
-          }
-        : {}),
     },
   })
 }

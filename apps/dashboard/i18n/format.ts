@@ -1,6 +1,6 @@
 /**
  * Number and date formatting with the active locale (`useLocale()` / `getLocale()`), never a literal one.
- * Dates use UTC so the server render and hydration agree (docs/internationalization.md).
+ * Dates use UTC so the server render and hydration agree (docs/06-internationalization.md).
  */
 export function formatMoney(
   locale: string,

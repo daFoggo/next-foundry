@@ -25,6 +25,6 @@ describe("parsePublicEnv", () => {
     expect(
       parsePublicEnv({ NEXT_PUBLIC_APP_URL: "x", SKIP_ENV_VALIDATION: "1" })
         .NEXT_PUBLIC_APP_URL
-    ).toBe("http://localhost:3000")
+    ).toBe("http://localhost:3001")
   })
 })

@@ -9,7 +9,7 @@ export const AUTH_OPTIONS = {
 } as const satisfies AuthOptions
 
 /**
- * The providers this app bundles; `AUTH_PROVIDER` picks one (docs/auth-providers.md).
+ * The providers this app bundles; `AUTH_PROVIDER` picks one (docs/08-auth-providers.md).
  * Drop a provider from the list to keep its code out of the bundle.
  */
 export const auth = resolveAuth([keycloak, oidc, jwt])

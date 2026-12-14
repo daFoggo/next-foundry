@@ -46,7 +46,7 @@
   ],
   "secrets": true,
   "artifacts": "docs/work",
-  "debt": "docs/debt.md",
+  "debt": "docs/work/debt.md",
   "providers": {},
   "skills": [
     {

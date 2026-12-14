@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# One image per app (the runtime stage, last, is the default target): docker build --build-arg APP=dashboard|web|docs --build-arg PORT=3000 .
+# One image per app (the runtime stage, last, is the default target): docker build --build-arg APP=dashboard|web --build-arg PORT=3001 .
 # Runtime settings (AUTH_*, API_BASE_URL) come from the container environment, never from the image.
 # NEXT_PUBLIC_* values are inlined by `next build`: pass them as --build-arg.
 
@@ -27,8 +27,7 @@ ARG APP
 ARG NEXT_PUBLIC_APP_URL
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_DASHBOARD_URL
-ARG NEXT_PUBLIC_REGISTRY_URL
-ARG NEXT_PUBLIC_REPO_URL
+ARG NEXT_PUBLIC_THEME_URL
 # Manifests and lockfile first: this layer stays cached until a dependency changes.
 # --ignore-scripts skips husky and the skills sync (repo tooling, absent from the pruned tree).
 COPY --from=prune /app/out/json/ .
@@ -36,8 +35,6 @@ COPY --from=prune /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
 RUN --mount=type=cache,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts
 COPY --from=prune /app/out/full/ .
-# The docs site reads its Development pages from the repo's docs/ folder, which turbo prune leaves out.
-COPY --from=prune /app/docs ./docs
 # The build does not need the auth variables; the server validates them at start.
 RUN mkdir -p apps/${APP}/public \
     && SKIP_ENV_VALIDATION=1 pnpm turbo run build --filter="$APP"
@@ -54,7 +51,7 @@ CMD ["node", "apps/dashboard/scripts/mock-api.mjs"]
 
 FROM ${NODE_IMAGE} AS runtime
 ARG APP
-ARG PORT=3000
+ARG PORT=3001
 # A path that answers 200 without a redirect (the dashboard redirects "/").
 ARG HEALTH_PATH=/
 ENV NODE_ENV=production \

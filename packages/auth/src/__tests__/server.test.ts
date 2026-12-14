@@ -25,6 +25,7 @@ const good: VerifiedClaims = {
   userId: "u1",
   name: "Ann",
   email: "a@b.c",
+  picture: "https://example.org/ann.jpg",
   roles: ["admin"],
   exp: 9e9,
 }
@@ -77,6 +78,7 @@ describe("session cookies", () => {
       accessToken: "acc",
       name: "Ann",
       email: "a@b.c",
+      picture: good.picture,
       roles: ["admin"],
     })
   })
@@ -159,7 +161,17 @@ describe("redirect flow", () => {
 
   it("rejects a missing or malformed state as an expected error", async () => {
     const provider = createProvider(engine(), OPTIONS)
-    for (const state of [null, "", "../x", "a b"]) {
+    // A missing cookie would hide a broken state format check.
+    const malformed = "bad.state"
+    jar.map.set(
+      `app.pkce.${malformed}`,
+      JSON.stringify({
+        state: malformed,
+        codeVerifier: "verifier",
+        redirectUri: "http://app/auth/callback",
+      })
+    )
+    for (const state of [null, "", malformed]) {
       const error = await provider.oauth
         .exchangeCode("c", state)
         .catch((e) => e)

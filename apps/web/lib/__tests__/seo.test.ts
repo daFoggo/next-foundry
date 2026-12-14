@@ -1,51 +1,34 @@
 import { describe, expect, it } from "vitest"
 
+import { BRAND_NAME } from "@workspace/brand/config"
+
 import { NAMESPACES } from "@/i18n/namespaces"
 
-import {
-  hreflangPaths,
-  jsonLd,
-  localized,
-  organizationJsonLd,
-  pageMetadata,
-} from "../seo"
+import { jsonLd, organizationJsonLd, pageMetadata } from "../seo"
 import { messageKeys } from "./catalogs"
-
-describe("localized paths", () => {
-  it("leaves English unprefixed and prefixes Vietnamese", () => {
-    expect(localized("/", "en")).toBe("/")
-    expect(localized("/about", "en")).toBe("/about")
-    expect(localized("/", "vi")).toBe("/vi")
-    expect(localized("/about", "vi")).toBe("/vi/about")
-  })
-})
 
 describe("pageMetadata", () => {
   it("sets canonical, hreflang and Open Graph for the page's language", () => {
     const meta = pageMetadata({
       locale: "vi",
-      path: "/about",
+      path: "/example",
       title: "T",
       description: "D",
     })
     expect(meta.alternates).toEqual({
-      canonical: "/vi/about",
+      canonical: "/vi/example",
       languages: {
-        en: "/about",
-        vi: "/vi/about",
-        "x-default": "/about",
+        en: "/example",
+        vi: "/vi/example",
+        "x-default": "/example",
       },
     })
     expect(meta.openGraph).toMatchObject({
-      url: "/vi/about",
+      url: "/vi/example",
       locale: "vi_VN",
       alternateLocale: ["en_US"],
-      siteName: "@next-foundry",
+      siteName: BRAND_NAME,
     })
-  })
-
-  it("lists every language once in hreflang", () => {
-    expect(Object.keys(hreflangPaths("/"))).toEqual(["en", "vi", "x-default"])
   })
 })
 
@@ -53,7 +36,7 @@ describe("JSON-LD", () => {
   it("describes the organisation", () => {
     expect(organizationJsonLd()).toMatchObject({
       "@type": "Organization",
-      name: "@next-foundry",
+      name: BRAND_NAME,
     })
   })
 

@@ -1,48 +1,29 @@
 import { describe, expect, it } from "vitest"
 
-import { InvoiceSchema, parseCreateForm, parseStatusFilter } from "../schemas"
+import {
+  InvoiceSchema,
+  CreateInvoiceSchema,
+  parseStatusFilter,
+} from "../schemas"
 
-const form = (fields: Record<string, string>) => {
-  const data = new FormData()
-  for (const [key, value] of Object.entries(fields)) data.set(key, value)
-  return data
-}
-
-describe("parseCreateForm", () => {
-  it("turns a decimal amount into whole cents", () => {
-    const result = parseCreateForm(
-      form({
-        number: " INV-1 ",
-        customer: "Acme",
-        amount: "19.99",
-        currency: "USD",
-      })
-    )
-    expect(result.success && result.data).toEqual({
-      number: "INV-1",
-      customer: "Acme",
-      amountCents: 1999,
-      currency: "USD",
-    })
-  })
-
-  it.each([
-    { amount: "0" },
-    { amount: "abc" },
-    { amount: "" },
+it("rejects invalid invoice amounts and currencies", () => {
+  const data = {
+    number: "INV-1",
+    customer: "Acme",
+    currency: "USD",
+    amountCents: 100,
+  }
+  expect(CreateInvoiceSchema.safeParse(data).success).toBe(true)
+  for (const fields of [
+    { amountCents: 0 },
+    { amountCents: 1.5 },
     { currency: "XXX" },
-    { number: "  " },
-  ])("rejects %o", (override) => {
-    const base = {
-      number: "INV-1",
-      customer: "Acme",
-      amount: "5",
-      currency: "USD",
-    }
-    expect(parseCreateForm(form({ ...base, ...override })).success).toBe(false)
-  })
+    { number: " " },
+  ])
+    expect(CreateInvoiceSchema.safeParse({ ...data, ...fields }).success).toBe(
+      false
+    )
 })
-
 describe("parseStatusFilter", () => {
   it("accepts a known status and drops everything else", () => {
     expect(parseStatusFilter("paid")).toBe("paid")

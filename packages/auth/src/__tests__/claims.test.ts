@@ -27,6 +27,23 @@ describe("verifyAccessToken", () => {
     })
   })
 
+  it("keeps only HTTPS photos without embedded credentials", async () => {
+    const photo = "https://lh3.googleusercontent.com/a/photo"
+    expect(
+      (await verifyAccessToken(await sign({ picture: photo }), base))?.picture
+    ).toBe(photo)
+    for (const picture of [
+      42,
+      "https://",
+      "http://example.org/a",
+      "https://user@example.org/a",
+      "data:image/png,abc",
+    ]) {
+      const claims = await verifyAccessToken(await sign({ picture }), base)
+      expect(claims).toMatchObject({ userId: "u1", picture: undefined })
+    }
+  })
+
   it("verifies an RS256 token against a JWKS", async () => {
     const { publicKey, privateKey } = await generateKeyPair("RS256")
     const jwk = { ...(await exportJWK(publicKey)), kid: "k1", alg: "RS256" }
@@ -41,6 +58,22 @@ describe("verifyAccessToken", () => {
       key: createLocalJWKSet({ keys: [jwk] }),
     })
     expect(claims?.userId).toBe("u2")
+  })
+
+  it("requires a subject and checks the configured audience", async () => {
+    const token = await sign({ aud: "dashboard" })
+    await expect(
+      verifyAccessToken(token, { ...base, audience: "dashboard" })
+    ).resolves.not.toBeNull()
+    await expect(
+      verifyAccessToken(token, { ...base, audience: "other" })
+    ).resolves.toBeNull()
+    const noSubject = await new SignJWT({})
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuer(issuer)
+      .setExpirationTime("5m")
+      .sign(secret)
+    await expect(verifyAccessToken(noSubject, base)).resolves.toBeNull()
   })
 
   it("rejects a wrong issuer, an expired token, a bad signature and no expiry", async () => {

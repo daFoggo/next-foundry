@@ -9,6 +9,7 @@ export type Session = {
   accessToken: string
   name: string | null
   email: string | null
+  picture?: string
   roles: string[]
 }
 
@@ -25,6 +26,7 @@ export type VerifiedClaims = {
   userId: string
   name: string | null
   email: string | null
+  picture?: string
   roles: string[]
   /** Seconds since the epoch. */
   exp: number

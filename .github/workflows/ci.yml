@@ -79,9 +79,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: dashboard, port: "3000", health: /sign-in }
-          - { app: web, port: "3001", health: / }
-          - { app: docs, port: "3002", health: / }
+          - { app: dashboard, port: "3001", health: /sign-in }
+          - { app: web, port: "3000", health: / }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -107,10 +106,6 @@ jobs:
           for _ in $(seq 1 30); do
             status=$(docker inspect -f '{{.State.Health.Status}}' app)
             if [ "$status" = healthy ]; then
-              # The docs image reads its Development pages from the repo's docs/ folder: prove they shipped.
-              if [ "${{ matrix.app }}" = docs ]; then
-                curl -fsS "http://localhost:${{ matrix.port }}/development/adding-a-feature" | grep -q "Add a feature" || { docker logs app; exit 1; }
-              fi
               exit 0
             fi
             sleep 2

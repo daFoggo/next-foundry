@@ -20,7 +20,7 @@ export const onRequestError: Instrumentation.onRequestError = async (
   )
     return
 
-  // Route, method and digest only: no credentials, no business data (docs/advanced-patterns.md §4.2).
+  // Error messages and paths may contain sensitive values (docs/12-advanced-patterns.md §4.2).
   console.error(
     "[SERVER_ERROR]",
     JSON.stringify({

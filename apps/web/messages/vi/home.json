@@ -1,10 +1,6 @@
 {
-  "meta": {
-    "title": "Xây dựng trên nền tảng vững chắc",
-    "description": "@next-foundry là bộ khởi đầu cho ứng dụng Next.js thực tế: có kiểu dữ liệu, đa ngôn ngữ và sẵn sàng triển khai."
-  },
-  "hero": {
-    "title": "Xây dựng trên nền tảng vững chắc",
-    "description": "Nền tảng trung lập cho ứng dụng Next.js: định tuyến, đa ngôn ngữ và dữ liệu SEO đã sẵn sàng."
-  }
+  "description": "Bộ khởi đầu Next.js gồm trang web, bảng điều khiển và giao diện Keycloak.",
+  "apps": "Ứng dụng",
+  "dashboard": "Bảng điều khiển",
+  "theme": "Xem trước Keycloak"
 }

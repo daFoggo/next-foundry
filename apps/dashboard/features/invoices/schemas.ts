@@ -34,16 +34,3 @@ export function parseStatusFilter(value: unknown): InvoiceStatus | undefined {
   const parsed = InvoiceSchema.shape.status.safeParse(value)
   return parsed.success ? parsed.data : undefined
 }
-
-/** The form posts a decimal amount; money is whole cents everywhere else. */
-export function parseCreateForm(formData: FormData) {
-  const amount = Number(formData.get("amount"))
-  return CreateInvoiceSchema.safeParse({
-    number: formData.get("number"),
-    customer: formData.get("customer"),
-    amountCents: Number.isFinite(amount)
-      ? Math.round(amount * 100)
-      : Number.NaN,
-    currency: formData.get("currency"),
-  })
-}

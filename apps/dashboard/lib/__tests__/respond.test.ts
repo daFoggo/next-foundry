@@ -11,7 +11,12 @@ describe("respondError", () => {
       code: "unauthorized",
       detail: "Session expired",
     })
-    expect(respondError(new ApiError(403, "x")).status).toBe(403)
+    const forbidden = respondError(new ApiError(403, "private detail"))
+    expect(forbidden.status).toBe(403)
+    await expect(forbidden.json()).resolves.toEqual({
+      code: "forbidden",
+      detail: "Forbidden",
+    })
   })
 
   it("passes a backend 4xx message on", async () => {

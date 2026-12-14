@@ -24,7 +24,7 @@ export default defineConfig({
       AUTH_JWT_SECRET: "test-secret-test-secret-test-secret",
       AUTH_JWT_LOGIN_URL: "http://localhost:4010/auth/login",
       API_BASE_URL: "http://localhost:4010",
-      NEXT_PUBLIC_APP_URL: "http://localhost:3000",
+      NEXT_PUBLIC_APP_URL: "http://localhost:3001",
     },
   },
 })

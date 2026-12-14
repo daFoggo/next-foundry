@@ -1,32 +1,21 @@
-import { getTranslations } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import { Suspense } from "react"
-
-import { Skeleton } from "@workspace/ui/components/skeleton"
 
 import { verifySession } from "@/lib/dal"
 
 export default function HomePage() {
+  const t = useTranslations("common")
   return (
-    <Suspense fallback={<Skeleton className="h-16 w-full" />}>
-      <Home />
-    </Suspense>
+    <main>
+      <h1>{t("dashboard")}</h1>
+      <Suspense fallback={null}>
+        <SessionCheck />
+      </Suspense>
+    </main>
   )
 }
 
-async function Home() {
-  const [session, t] = await Promise.all([
-    verifySession(),
-    getTranslations("layout.home"),
-  ])
-  return (
-    <div>
-      <h1 className="text-xl font-medium">
-        {t("title", { name: session.name ?? session.email ?? session.userId })}
-      </h1>
-      <p>{t("description")}</p>
-      <p>
-        {session.roles.length > 0 ? session.roles.join(", ") : t("noRoles")}
-      </p>
-    </div>
-  )
+async function SessionCheck() {
+  await verifySession()
+  return null
 }

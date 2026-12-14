@@ -54,6 +54,8 @@ export async function verifyAccessToken(
       return null
 
     const record = payload as Record<string, unknown>
+    const picture =
+      typeof payload.picture === "string" ? URL.parse(payload.picture) : null
     const name =
       (typeof payload.name === "string" && payload.name) ||
       (typeof payload.preferred_username === "string" &&
@@ -63,6 +65,10 @@ export async function verifyAccessToken(
       userId: payload.sub,
       name,
       email: typeof payload.email === "string" ? payload.email : null,
+      picture:
+        picture?.protocol === "https:" && !picture.username && !picture.password
+          ? picture.href
+          : undefined,
       roles: options.roles(record),
       // requiredClaims above guarantees it
       exp: payload.exp as number,

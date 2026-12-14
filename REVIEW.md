@@ -1,27 +1,23 @@
 # Review instructions
 
-Read by the sdlc reviewer and by any PR review before every review. Keep it under a page.
+Read the change request, [testing strategy](docs/02-testing-strategy.md) and affected [project guides](docs/00-start-here.md). Report a concrete failure, its impact and the smallest correction that addresses it.
 
-## What blocks a merge (Must fix)
+## Must fix
 
-- Behavior breaks for a signed-in user in any locale or either theme.
-- Data or auth: a read or action that does not authorize next to the data, a token or email in a cache key or tag,
-  a failed backend request turned into empty data, an action that skips Zod, a secret or internal address sent to the browser.
+- A supported user loses required behavior in a supported locale or configuration.
+- A protected read or write skips authorization near the data. A write accepts unvalidated input.
+- A cache key, tag or response exposes a token, email, secret or internal address.
+- A backend failure appears as valid empty data, or a change risks data loss.
 
 ## Should fix
 
-- New logic in `schemas.ts`, `server.ts`, `queries.ts` or `actions.ts` without a Vitest case that fails when it breaks.
-- A new route without its Playwright smoke in `apps/dashboard/e2e/`.
-- A runtime read outside `<Suspense>`, or a content fallback that is not a sized skeleton (`next build` catches only some).
+- New logic or a bug fix lacks a check that would catch the failure. An existing or extended check counts.
+- A route adds an uncovered integration risk. Request a browser test when the failure requires browser behavior. Use a request test for an HTTP contract.
+- A test duplicates an existing check without covering a distinct risk. Explain what the remaining check protects before recommending removal.
+- A runtime read blocks the page or replaces the entire shell. Scope Suspense to the delayed content. Reserve space when that content has a visible footprint.
 
-## Do not report
+## Avoid duplicate reports
 
-- What Oxlint, tsc or commitlint enforce: feature boundaries, `server-only` / `use server` / `cacheLife`, barrels,
-  `next/link` / `next/navigation`, hardcoded JSX text and locales, missing English keys, undeclared env vars.
-- Oxfmt formatting (CI runs `oxfmt --check`).
-- Generated: `.next/`, `next-env.d.ts`, `apps/keycloak-theme/src/kc.gen.tsx`, `pnpm-lock.yaml`, `.claude/skills/`,
-  the managed blocks in `AGENTS.md`.
+Leave formatting, import boundaries, type errors and commit syntax to the automated checks. Skip generated files, lockfile implementation details, generated skills and managed framework instructions. Review the inputs that produce them.
 
-## Cap
-
-- At most five Minor findings; summarize the rest as a count.
+Report up to five minor findings. Summarize any additional minor issues as a count.

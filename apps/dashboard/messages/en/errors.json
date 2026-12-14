@@ -1,15 +1,5 @@
 {
+  "notFound": "Page not found",
   "title": "Something went wrong",
-  "description": "The page could not load. Try again in a moment.",
-  "notFound": {
-    "title": "Page not found",
-    "description": "The page you asked for does not exist.",
-    "home": "Back to home"
-  },
-  "forbidden": {
-    "title": "You do not have access",
-    "description": "Your account lacks the permission this page needs.",
-    "home": "Back to home"
-  },
-  "loading": "Loading"
+  "forbidden": "You do not have access"
 }

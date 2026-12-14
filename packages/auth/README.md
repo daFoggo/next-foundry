@@ -1,11 +1,24 @@
 # @workspace/auth
 
-Session and sign-in for the apps. Exports: `./config`, `./errors`, `./permissions`, `./types`, `./server`, `./proxy`.
+The dashboard uses this package to verify sessions and check role permissions. [Dashboard configuration](../../apps/dashboard/config/auth.ts) registers the providers and sets the cookie name. `AUTH_PROVIDER` selects one provider at startup.
 
-- `AUTH_PROVIDER` picks an entry of the registry (`src/registry.ts`): `oidc` (any OpenID Connect provider, by discovery), `keycloak` (OIDC plus identity provider hints, account actions, realm and client roles), `jwt` (a backend that issues its own JWTs, FastAPI style).
-- A provider is an `Engine` (`src/engine.ts`). Cookie handling (`server.ts`) and the session refresh (`proxy.ts`) are written once against it.
-- Keycloak methods: authorization code + PKCE (login page, social, MFA, WebAuthn), password grant, device grant, client credentials, refresh, RP-initiated logout. Grants beyond the redirect flow are opt-in with `AUTH_GRANTS`.
-- Every call to the identity provider has a timeout (`AUTH_TIMEOUT_MS`). `AuthError.expected` marks what is safe to show.
-- Roles come from the verified access token (`AUTH_ROLES_CLAIM`); `definePermissions` turns a role matrix into `can(roles, permission)`.
+Import the public module that matches your task.
 
-Variables and the contract: [docs/auth-providers.md](../../docs/auth-providers.md), [docs/authentication.md](../../docs/authentication.md).
+| Import                           | Purpose                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `@workspace/auth/provider`       | Register definitions with `resolveAuth` or create one with `defineAuthProvider` and `commonAuthEnv`. |
+| `@workspace/auth/providers/oidc` | Register `oidc` or `keycloak` for OpenID Connect.                                                    |
+| `@workspace/auth/providers/jwt`  | Register `jwt` for a backend that issues JSON Web Tokens.                                            |
+| `@workspace/auth/server`         | Call `getAuthProvider(auth, options)` on the server.                                                 |
+| `@workspace/auth/proxy`          | Refresh tokens with `updateSession` and preserve cookies with `redirectWithSession`.                 |
+| `@workspace/auth/permissions`    | Map roles to permissions with `definePermissions`.                                                   |
+| `@workspace/auth/errors`         | Classify `AuthError` and `TokenError` with `isExpectedAuthError` and `isRejectedGrant`.              |
+| `@workspace/auth/types`          | Import `Session`, `AuthProvider`, `AuthOptions`, and `AuthCapabilities`.                             |
+
+For dashboard features, use the [session checks](../../docs/07-authentication.md#4-session-checks) in `apps/dashboard/lib/dal.ts`. For integration work, [configure an existing provider](../../docs/08-auth-providers.md) or [add a provider](../../docs/09-add-an-auth-provider.md).
+
+Run the package tests from the repository root.
+
+```sh
+pnpm turbo run test --filter=@workspace/auth
+```

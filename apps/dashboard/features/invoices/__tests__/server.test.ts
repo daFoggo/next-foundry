@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 const apiFetch = vi.hoisted(() => vi.fn())
 vi.mock("@/lib/http", () => ({ apiFetch }))
 
-import { fetchInvoices, postInvoice } from "../server"
+import { fetchInvoices } from "../server"
 
 const invoice = {
   id: "1",
@@ -40,22 +40,5 @@ describe("fetchInvoices", () => {
   it("throws on a response that breaks the schema instead of returning rows", async () => {
     apiFetch.mockResolvedValue([{ id: 1 }])
     await expect(fetchInvoices("tok")).rejects.toThrow()
-  })
-})
-
-describe("postInvoice", () => {
-  it("posts JSON and parses the created invoice", async () => {
-    apiFetch.mockResolvedValue(invoice)
-    const input = {
-      number: "INV-1",
-      customer: "Acme",
-      amountCents: 1000,
-      currency: "USD",
-    } as const
-    await expect(postInvoice("tok", input)).resolves.toEqual(invoice)
-    expect(apiFetch).toHaveBeenCalledWith(
-      "/invoices",
-      expect.objectContaining({ method: "POST", body: JSON.stringify(input) })
-    )
   })
 })

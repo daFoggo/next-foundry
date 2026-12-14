@@ -10,7 +10,3 @@ allowBuilds:
   unrs-resolver: true
   "@parcel/watcher": false
   "@swc/core": false
-
-minimumReleaseAgeExclude:
-  - lucide-react@1.90.0
-  - fumadocs-mdx@16.1.2

@@ -41,13 +41,13 @@
       "directAccessGrantsEnabled": true,
       "serviceAccountsEnabled": false,
       "implicitFlowEnabled": false,
-      "rootUrl": "${DASHBOARD_URL:http://localhost:3000}",
+      "rootUrl": "${DASHBOARD_URL:http://localhost:3001}",
       "baseUrl": "/",
-      "redirectUris": ["${DASHBOARD_URL:http://localhost:3000}/auth/callback"],
-      "webOrigins": ["${DASHBOARD_URL:http://localhost:3000}"],
+      "redirectUris": ["${DASHBOARD_URL:http://localhost:3001}/auth/callback"],
+      "webOrigins": ["${DASHBOARD_URL:http://localhost:3001}"],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "${DASHBOARD_URL:http://localhost:3000}/sign-in##${DASHBOARD_URL:http://localhost:3000}/vi/sign-in"
+        "post.logout.redirect.uris": "${DASHBOARD_URL:http://localhost:3001}/sign-in##${DASHBOARD_URL:http://localhost:3001}/vi/sign-in"
       },
       "defaultClientScopes": ["web-origins", "profile", "roles", "email"],
       "optionalClientScopes": ["offline_access"]
@@ -62,13 +62,13 @@
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
       "implicitFlowEnabled": false,
-      "rootUrl": "${DASHBOARD_URL:http://localhost:3000}",
+      "rootUrl": "${DASHBOARD_URL:http://localhost:3001}",
       "baseUrl": "/",
-      "redirectUris": ["${DASHBOARD_URL:http://localhost:3000}/auth/callback"],
-      "webOrigins": ["${DASHBOARD_URL:http://localhost:3000}"],
+      "redirectUris": ["${DASHBOARD_URL:http://localhost:3001}/auth/callback"],
+      "webOrigins": ["${DASHBOARD_URL:http://localhost:3001}"],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "${DASHBOARD_URL:http://localhost:3000}/sign-in##${DASHBOARD_URL:http://localhost:3000}/vi/sign-in"
+        "post.logout.redirect.uris": "${DASHBOARD_URL:http://localhost:3001}/sign-in##${DASHBOARD_URL:http://localhost:3001}/vi/sign-in"
       },
       "defaultClientScopes": ["web-origins", "profile", "roles", "email"],
       "optionalClientScopes": ["offline_access"]

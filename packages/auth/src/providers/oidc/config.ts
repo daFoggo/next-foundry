@@ -13,7 +13,7 @@ const grants = z
   )
   .pipe(z.array(z.enum(["password", "device", "client_credentials"])))
 
-/** Variables of `oidc` and `keycloak` (docs/auth-providers.md). */
+/** Variables of `oidc` and `keycloak` (docs/08-auth-providers.md). */
 export const oidcSchema = z.object({
   ...commonAuthEnv,
   /** The issuer URL; for Keycloak the realm URL. */

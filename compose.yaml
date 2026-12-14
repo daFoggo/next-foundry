@@ -1,14 +1,14 @@
 # Profiles: mock (mock API + dashboard, jwt provider), keycloak (Keycloak + Postgres + dashboard),
-# sites (public site and docs), theme (builds the Keycloak login theme jar). See docs/deployment.md.
+# sites (public site), theme (builds the Keycloak login theme jar). See docs/13-deployment.md.
 # Secrets come from .env (copy .env.example). Nothing here is production-ready.
 
 x-dashboard-build: &dashboard-build
   context: .
   args:
     APP: dashboard
-    PORT: "3000"
+    PORT: "3001"
     HEALTH_PATH: /sign-in
-    NEXT_PUBLIC_APP_URL: http://localhost:${DASHBOARD_PORT:-3000}
+    NEXT_PUBLIC_APP_URL: http://localhost:${DASHBOARD_PORT:-3001}
 
 services:
   mock-api:
@@ -32,7 +32,7 @@ services:
       AUTH_JWT_LOGIN_URL: http://mock-api:4010/auth/login
       AUTH_JWT_LOGIN_FORMAT: json
       API_BASE_URL: http://mock-api:4010
-    ports: ["${DASHBOARD_PORT:-3000}:3000"]
+    ports: ["${DASHBOARD_PORT:-3001}:3001"]
     depends_on:
       mock-api: { condition: service_healthy }
 
@@ -75,7 +75,7 @@ services:
       KC_HEALTH_ENABLED: "true"
       # Substituted into realm.json at import.
       DASHBOARD_CLIENT_SECRET: ${DASHBOARD_CLIENT_SECRET:?copy .env.example to .env}
-      DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-3000}
+      DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-3001}
       KEYCLOAK_LOGIN_THEME: ${KEYCLOAK_LOGIN_THEME:-keycloak.v2}
     volumes:
       - ./deploy/keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
@@ -113,7 +113,7 @@ services:
       AUTH_GRANTS: password
       # No backend in this profile: point this at yours. Keycloak tokens are not mock-api tokens.
       API_BASE_URL: ${API_BASE_URL:-http://localhost:4010}
-    ports: ["${DASHBOARD_PORT:-3000}:3000"]
+    ports: ["${DASHBOARD_PORT:-3001}:3001"]
     depends_on:
       keycloak: { condition: service_healthy }
 
@@ -123,22 +123,11 @@ services:
       context: .
       args:
         APP: web
-        PORT: "3001"
-        NEXT_PUBLIC_SITE_URL: http://localhost:${WEB_PORT:-3001}
-        NEXT_PUBLIC_DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-3000}
+        PORT: "3000"
+        NEXT_PUBLIC_SITE_URL: http://localhost:${WEB_PORT:-3000}
+        NEXT_PUBLIC_DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-3001}
     image: next-foundry/web
-    ports: ["${WEB_PORT:-3001}:3001"]
-
-  docs:
-    profiles: [sites]
-    build:
-      context: .
-      args:
-        APP: docs
-        PORT: "3002"
-        NEXT_PUBLIC_REGISTRY_URL: http://localhost:${DOCS_PORT:-3002}
-    image: next-foundry/docs
-    ports: ["${DOCS_PORT:-3002}:3002"]
+    ports: ["${WEB_PORT:-3000}:3000"]
 
 volumes:
   keycloak-db:

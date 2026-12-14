@@ -8,32 +8,31 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Monorepo conventions
+# Working in next-foundry
 
-- pnpm workspace + Turborepo. `apps/*` are runnable, `packages/*` are shared (`@workspace/*`). Do not nest packages.
-- Run tasks via `pnpm turbo run <task> [--filter=<pkg>]`; verify with `pnpm check` and `pnpm build` (`verify` does not build: `build` runs in CI or by hand).
-- Dependencies go in the package that uses them; root holds only repo tooling. No root `tsconfig.json`.
-- Turbopack compiles workspace packages automatically; do not add `transpilePackages` for them.
-- Import workspace packages through their `exports` (e.g. `@workspace/ui/components/button`); do not add tsconfig `paths` for them.
-- Cache Components (`cacheComponents` + `partialPrefetching`) are enabled in `apps/dashboard/next.config.ts`. Wrap runtime APIs (`cookies()`, `headers()`, `params`, `searchParams`) in `<Suspense>`; use `"use cache"` + `cacheLife` for cached data.
-- UI primitives (Base UI) are imported only inside `packages/ui`. Apps import `@workspace/ui/components/*`.
-- See `CONTRIBUTING.md` for details.
+## Read before editing
 
-# Read the doc before changing the area
+1. Open the [task index](docs/00-start-here.md). Read the first guide for your task and the guides for each affected area. Check the target app's `AGENTS.md`.
+2. For a new feature, start with [project structure](docs/01-project-structure.md), [testing strategy](docs/02-testing-strategy.md) and [the feature guide](docs/03-adding-a-feature.md).
+3. For documentation, reports, README files and commit text, follow the [writing standard](docs/15-writing-standard.md). Keep the task index current when a guide moves.
+4. Inspect the current code and tests. Distinguish illustrative features from shipped behavior. Preserve unrelated changes.
 
-The docs in `docs/` are the single source of truth for `apps/dashboard`; `apps/web` is the public site. Open the matching one first:
+## Workspace rules
 
-| Working on                                                             | Read                                                                       |
-| :--------------------------------------------------------------------- | :------------------------------------------------------------------------- |
-| Adding a feature end to end (file order, shapes, checklist)            | `docs/adding-a-feature.md`                                                 |
-| Folder layout, feature slices, lint boundaries, extracting `packages/` | `docs/project-structure.md` (summary: `apps/dashboard/features/README.md`) |
-| Data fetching, caching, mutations, Server Actions                      | `docs/data-fetching.md`                                                    |
-| Routes, layouts, parallel and intercepting routes                      | `docs/routing-and-layouts.md`                                              |
-| UI text, locales, `[locale]` routing, number/date formatting           | `docs/internationalization.md`                                             |
-| Auth, sessions, DAL, roles, `packages/auth`, provider registry, env    | `docs/authentication.md`, `docs/auth-providers.md`                         |
-| Client-only shared state (Zustand)                                     | `docs/client-state.md`                                                     |
-| Performance, code splitting, lazy loading, Core Web Vitals             | `docs/performance-optimization.md`                                         |
-| Large uploads, SSE, telemetry, instant-navigation tests                | `docs/advanced-patterns.md`                                                |
-| Writing any doc, README, report or commit text                         | `docs/writing-standard.md`                                                 |
+- Use pnpm and Turborepo. Keep runnable apps in `apps/*` and shared packages in `packages/*`. Do not nest packages.
+- Install dependencies where the code imports them. Keep root dependencies for workspace tooling. The root `tsconfig.json` extends the shared base. Keep app settings in the app.
+- Import workspace packages through `exports`. Do not add TypeScript path aliases or `transpilePackages` for workspace dependencies. Turbopack compiles them directly.
+- Import Base UI primitives only inside `packages/ui`. Apps use `@workspace/ui/components/*`.
+- Keep the static shell visible with Cache Components and partial prefetching. Put request-time work under a local `<Suspense>` boundary. Never add a page-wide loading state or `loading.tsx`.
+- Use `"use cache"` with `cacheLife` for cached reads. Follow the [data guide](docs/05-data-fetching.md) for scope and invalidation.
+- Edit skills in `.agents/skills/`. The install step runs `pnpm skills:sync` to generate `.claude/skills/`.
 
-`.agents/skills/` is the single source of skills. `.claude/skills/` is generated from it by `pnpm skills:sync` (it runs on `pnpm install`); do not edit it.
+## Work records
+
+Use the paths in [the SDLC configuration](.claude/sdlc.json). Keep deferred issues in [the debt register](docs/work/debt.md) and dated artifacts under `docs/work/`. Keep both outside the numbered guides.
+
+## Verify the outcome
+
+Run targeted tasks with `pnpm turbo run <task> --filter=<package>`. For a fix, reproduce the defect first. Cover new logic with a check that exposes the failure. Reuse or extend tests before adding cases. Preserve independent evidence for separate risks.
+
+Run `pnpm check` and `pnpm build` before handoff. Follow [Contributing](CONTRIBUTING.md#run-the-checks) for browser tests and [Review instructions](REVIEW.md) for the final review. Report unverified behavior.

@@ -1,7 +1,3 @@
 {
-  "notFound": {
-    "title": "Không tìm thấy trang",
-    "description": "Trang bạn yêu cầu không tồn tại.",
-    "home": "Về trang chủ"
-  }
+  "notFound": "Không tìm thấy trang"
 }
