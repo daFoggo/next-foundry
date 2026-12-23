@@ -1,4 +1,16 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { createServer } from "node:http"
+import type { AddressInfo } from "node:net"
+
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest"
 
 import { ApiError } from "../errors"
 
@@ -23,6 +35,7 @@ vi.mock("../dal", () => ({
 
 import { apiFetch, apiResponse } from "../http"
 
+const realFetch = globalThis.fetch
 const fetchMock = vi.fn()
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status })
@@ -121,5 +134,77 @@ describe("onUnauthorized", () => {
     await expect(
       apiResponse("/x", { token: "t", onUnauthorized: "throw" })
     ).rejects.toMatchObject({ status: 401 })
+  })
+})
+
+describe("timeout", () => {
+  const timeoutMs = 300
+  // /silent never answers; /stalled/<status> sends headers and half a body; /slow finishes after the timeout.
+  const server = createServer((req, res) => {
+    if (req.url === "/silent") return
+    res.writeHead(Number(req.url?.split("/")[2] ?? 200))
+    res.write("first ")
+    if (req.url === "/slow") setTimeout(() => res.end("last"), timeoutMs * 2)
+  })
+
+  beforeAll(
+    () => new Promise<void>((done) => void server.listen(0, "127.0.0.1", done))
+  )
+  afterAll(() => {
+    server.closeAllConnections()
+    server.close()
+  })
+  beforeEach(() => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const { port } = server.address() as AddressInfo
+    fetchMock.mockImplementation((url: URL, init: RequestInit) =>
+      realFetch(`http://127.0.0.1:${port}${url.pathname}`, init)
+    )
+  })
+
+  it("lets a streamed body outlive it", async () => {
+    const res = await apiResponse("/slow", { timeoutMs })
+    await expect(res.text()).resolves.toBe("first last")
+  })
+
+  it("still applies when the caller passes a signal", async () => {
+    const { signal } = new AbortController()
+    await expect(
+      apiResponse("/silent", { timeoutMs, signal })
+    ).rejects.toMatchObject({ status: 503 })
+  })
+
+  it("leaves the caller's signal able to cancel the stream", async () => {
+    const caller = new AbortController()
+    const res = await apiResponse("/stalled/200", {
+      timeoutMs,
+      signal: caller.signal,
+    })
+    caller.abort()
+    await expect(res.text()).rejects.toThrow()
+  })
+
+  it.each(["/silent", "/stalled/200"])(
+    "does not log a caller's cancel of %s as an outage",
+    async (path) => {
+      await expect(
+        apiFetch(path, { signal: AbortSignal.timeout(100) })
+      ).rejects.toMatchObject({ status: 503 })
+      expect(console.error).not.toHaveBeenCalled()
+    }
+  )
+
+  it("covers the whole body in apiFetch, as an ApiError", async () => {
+    const error = await apiFetch("/stalled/200", { timeoutMs }).catch(
+      (e: unknown) => e
+    )
+    expect(error).toBeInstanceOf(ApiError)
+    expect(error).toMatchObject({ status: 503 })
+  })
+
+  it("covers the body of a failed response", async () => {
+    await expect(
+      apiResponse("/stalled/500", { timeoutMs })
+    ).rejects.toMatchObject({ status: 500 })
   })
 })

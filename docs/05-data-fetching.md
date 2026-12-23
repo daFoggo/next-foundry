@@ -31,19 +31,17 @@ In `lib/http.ts`, `apiResponse` calls `io()` before `fetch`. Outside a cache sco
 
 The dashboard splits the API across these files.
 
-| Location                                                | Responsibility |
-| ------------------------------------------------------- | -------------- |
-| `app/` Choose how the next reader should see the write. |
-
-| Call queries and compose components and fallbacks. |
-| `features/invoices/schemas.ts` | Validate API input and the invoice record returned by the backend. |
-| `features/invoices/server.ts` | Perform server-only backend requests and parse the result. |
-| `lib/dal.ts` | Read sessions and enforce page, action, and API permissions. |
-| `lib/http.ts` | Send requests via `apiFetch` and `apiResponse`. Backend failures throw `ApiError`. |
-| `lib/errors.ts` | Define `ApiError` and classify failures with `isExpectedDataError` and `errorCode`. |
-| `lib/respond.ts` | Turn API failures into safe JSON via `respondError`. |
-| `lib/action-result.ts` | Share result types across Server Actions and forms. |
-| `lib/env.ts`, `lib/env.public.ts` | Validate server-only configuration and browser-safe configuration. |
+| Location                          | Responsibility                                                                      |
+| --------------------------------- | ----------------------------------------------------------------------------------- |
+| `app/`                            | Call queries and compose components and fallbacks.                                  |
+| `features/invoices/schemas.ts`    | Validate API input and the invoice record returned by the backend.                  |
+| `features/invoices/server.ts`     | Perform server-only backend requests and parse the result.                          |
+| `lib/dal.ts`                      | Read sessions and enforce page, action, and API permissions.                        |
+| `lib/http.ts`                     | Send requests via `apiFetch` and `apiResponse`. Backend failures throw `ApiError`.  |
+| `lib/errors.ts`                   | Define `ApiError` and classify failures with `isExpectedDataError` and `errorCode`. |
+| `lib/respond.ts`                  | Turn API failures into safe JSON via `respondError`.                                |
+| `lib/action-result.ts`            | Share result types across Server Actions and forms.                                 |
+| `lib/env.ts`, `lib/env.public.ts` | Validate server-only configuration and browser-safe configuration.                  |
 
 Trace a request through `app/api/invoices/route.ts`. The handler checks permission, parses input, then calls `features/invoices/server.ts`. The feature calls `apiFetch` and validates the response with Zod.
 
@@ -103,7 +101,8 @@ export const getInvoices = cache(async (status?: InvoiceStatus) => {
 The caller controls how `apiFetch` handles a rejected session.
 
 - `apiFetch` returns parsed JSON or `undefined` for an empty response. Invalid JSON raises `ApiError(502)`.
-- `apiResponse` stops waiting after `timeoutMs`, 10 seconds by default. An unreachable backend throws `ApiError(503)`, and the internal address stays in the server log.
+- `timeoutMs` is 10 seconds by default. `apiFetch` applies it to the whole request. `apiResponse` applies it until the response headers arrive, so a stream or a large file can take longer. Pass `signal` to cancel the body. For example, pass `request.signal` from a Route Handler.
+- A timeout or an unreachable backend throws `ApiError(503)`, and the internal address stays in the server log.
 - By default, a backend `401` for a token triggers `endRejectedSession`. A render redirects to `/auth/expired`, a Route Handler that clears the session, because a render cannot delete cookies. A Server Action signs out and redirects to sign-in directly, because an action can only soft-navigate to a page.
 - A Route Handler under `/api` passes `onUnauthorized: "throw"`, so a `401` throws `ApiError` and the handler answers in JSON.
 
@@ -126,7 +125,7 @@ Use sibling components with separate `<Suspense>` boundaries when each result ca
 
 ### 4.3 Deduplicating within a request
 
-Identical `fetch` GET requests with the same URL and options share one fetch during a render. This does not apply in Route Handlers. Wrap other reads in React's `cache`. Its scope is one request, and nothing is shared across requests. Reuse the same query and stable arguments across components.
+Next.js can share identical `fetch` GET requests during a render, but it skips any request that has a `signal`. `apiFetch` always sets one for its timeout, so two calls send two requests. Wrap each query in React's `cache`. Its scope is one request, and nothing is shared across requests. Reuse the same query and stable arguments across components.
 
 The DAL wraps `verifySession` and `requirePermission` in `cache`. The proposed `getInvoices` query uses the same pattern.
 
@@ -213,6 +212,7 @@ Apply these rules to each shared cache scope.
 - Arguments and return values must be serializable. No class instances, functions, or `URL` objects. JSX can be returned, and `children` and Server Actions can pass through unread.
 - The scope cannot read `cookies()`, `headers()`, or `searchParams`, directly or through a helper. On a dynamic route this can pass `next build` and fail at runtime. Read outside the scope and pass the value in.
 - Resolve request values outside the scope. A pending request promise can stall the build.
+- A cached read runs during `next build` when no request-time work comes before it. If the fetch fails there, an uncaught error fails the build. A caught error is worse to find: the static page keeps the fallback until it revalidates. When the build has no backend, call `await io()` before the cached function.
 - `"use cache"` at the top of a file caches every export. All of them must be async.
 
 Compare the built-in profiles in `app/api-reference/functions/cacheLife.md` under the installed Next.js docs.

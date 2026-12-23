@@ -26,7 +26,7 @@ type ApiFetchOptions = Omit<RequestInit, "headers"> & {
    * Server Actions); `throw` throws `ApiError(401)` (Route Handlers under `/api`, which answer in JSON).
    */
   onUnauthorized?: "redirect" | "throw"
-  /** The request gives up after this long. */
+  /** Gives up after this long: `apiFetch` on the whole request, `apiResponse` on the wait for a response. */
   timeoutMs?: number
 }
 
@@ -39,11 +39,18 @@ export async function apiFetch(
   path: string,
   options: ApiFetchOptions = {}
 ): Promise<unknown> {
-  const res = await apiResponse(path, {
+  const { res, stopTimeout } = await send(path, {
     ...options,
     headers: { Accept: "application/json", ...options.headers },
   })
-  const text = res.status === 204 ? "" : await res.text()
+  let text: string
+  try {
+    text = await res.text()
+  } catch (error) {
+    throw unavailable(error, options.signal)
+  } finally {
+    stopTimeout()
+  }
   if (!text) return undefined
   try {
     return JSON.parse(text)
@@ -55,35 +62,62 @@ export async function apiFetch(
 
 /**
  * The backend's response as it comes (a stream, a file), for a Route Handler to pass on; a failure
- * throws `ApiError` as `apiFetch` does.
+ * throws `ApiError` as `apiFetch` does. The body has no time limit: pass `signal` to cancel it.
  */
 export async function apiResponse(
+  path: string,
+  options?: ApiFetchOptions
+): Promise<Response> {
+  const { res, stopTimeout } = await send(path, options)
+  stopTimeout()
+  return res
+}
+
+function unavailable(error: unknown, signal?: AbortSignal | null) {
+  // The internal address stays in the server log; the browser gets a generic message.
+  // A cancel by the caller (a closed tab) is not an outage.
+  if (!signal?.aborted)
+    console.error(
+      `[api] backend unreachable (${new URL(env.API_BASE_URL).origin}):`,
+      error
+    )
+  return new ApiError(503, "Backend service unavailable", error)
+}
+
+async function send(
   path: string,
   {
     token,
     headers: extraHeaders,
     onUnauthorized = "redirect",
     timeoutMs = DEFAULT_TIMEOUT_MS,
+    signal,
     ...init
   }: ApiFetchOptions = {}
-): Promise<Response> {
+): Promise<{ res: Response; stopTimeout: () => void }> {
   // fetch reads the clock: run it at request time, never while prerendering. Resolves at once inside cache scopes.
   await io()
   const url = apiUrl(env.API_BASE_URL, path)
+  const timeout = new AbortController()
+  // On a failure it keeps running, so it also ends an error body that stalls.
+  const timer = setTimeout(
+    () => timeout.abort(new DOMException("Timed out", "TimeoutError")),
+    timeoutMs
+  )
   let res: Response
   try {
     res = await fetch(url, {
-      signal: AbortSignal.timeout(timeoutMs),
       ...init,
+      signal: signal
+        ? AbortSignal.any([signal, timeout.signal])
+        : timeout.signal,
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...extraHeaders,
       },
     })
   } catch (error) {
-    // The internal address stays in the server log; the browser gets a generic message.
-    console.error(`[api] backend unreachable (${url.origin}):`, error)
-    throw new ApiError(503, "Backend service unavailable", error)
+    throw unavailable(error, signal)
   }
 
   if (!res.ok) {
@@ -105,7 +139,7 @@ export async function apiResponse(
     )
   }
 
-  return res
+  return { res, stopTimeout: () => clearTimeout(timer) }
 }
 
 /**
