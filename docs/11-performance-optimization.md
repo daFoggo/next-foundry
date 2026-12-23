@@ -68,7 +68,7 @@ Import shared components through `@workspace/ui/components/*`. If the analyzer s
 
 ### 2.2 Server external packages
 
-Both apps build with `output: "standalone"`. If a server dependency needs native Node.js resolution, check the default exclusions before adding it to `serverExternalPackages`. Test the standalone output with the required native files.
+The Docker images use `output: "standalone"`, which both apps enable when `BUILD_STANDALONE=1`. If a server dependency needs native Node.js resolution, check the default exclusions before adding it to `serverExternalPackages`. Test the standalone output with the required native files.
 
 ### 2.3 Turbopack bundle analyzer
 

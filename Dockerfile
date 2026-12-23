@@ -37,7 +37,7 @@ RUN --mount=type=cache,target=/pnpm/store \
 COPY --from=prune /app/out/full/ .
 # The build does not need the auth variables; the server validates them at start.
 RUN mkdir -p apps/${APP}/public \
-    && SKIP_ENV_VALIDATION=1 pnpm turbo run build --filter="$APP"
+    && SKIP_ENV_VALIDATION=1 BUILD_STANDALONE=1 pnpm turbo run build --filter="$APP"
 
 # A local stand-in for the backend: the compose "mock" profile runs it (apps/dashboard/scripts/mock-api.mjs).
 FROM build AS mock-api

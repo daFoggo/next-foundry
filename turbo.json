@@ -15,7 +15,7 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "env": ["AUTH_*", "API_BASE_URL", "NEXT_PUBLIC_*"],
+      "env": ["AUTH_*", "API_BASE_URL", "BUILD_STANDALONE", "NEXT_PUBLIC_*"],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"]
     },
     "typecheck": {

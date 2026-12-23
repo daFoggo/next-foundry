@@ -18,7 +18,7 @@ docker build --build-arg APP=dashboard --build-arg PORT=3001 --build-arg HEALTH_
 docker build --build-arg APP=web --build-arg PORT=3000 -t next-foundry/web .
 ```
 
-The build runs `turbo prune <APP> --docker`, installs with `pnpm install --frozen-lockfile`, and builds the app with `output: "standalone"`. The final stage is `node:22-alpine`, pinned by digest, and runs as user `1000:1000` with `NODE_ENV=production`. The health check requests `HEALTH_PATH` on `PORT`. Use these build arguments to select the app and its public addresses.
+The build runs `turbo prune <APP> --docker`, installs with `pnpm install --frozen-lockfile`, and builds the app with `BUILD_STANDALONE=1`, which sets `output: "standalone"`. The final stage is `node:22-alpine`, pinned by digest, and runs as user `1000:1000` with `NODE_ENV=production`. The health check requests `HEALTH_PATH` on `PORT`. Use these build arguments to select the app and its public addresses.
 
 | Build argument  | Default | Meaning                                                                                         |
 | --------------- | ------- | ----------------------------------------------------------------------------------------------- |
@@ -28,6 +28,8 @@ The build runs `turbo prune <APP> --docker`, installs with `pnpm install --froze
 | `NEXT_PUBLIC_*` | unset   | Public URLs that `next build` inlines. Pass them with `--build-arg` and rebuild to change them. |
 
 Set `NEXT_PUBLIC_APP_URL` for the dashboard and `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_DASHBOARD_URL` for the public site. The site also accepts `NEXT_PUBLIC_THEME_URL`. Pass `AUTH_*` and `API_BASE_URL` at runtime. The Dockerfile sets `SKIP_ENV_VALIDATION=1` only during the build.
+
+A plain `pnpm build` creates no standalone output. On Windows, Turborepo restores the symlinks in that output broken, and the next build stops with `os error 123`. If an older build left your checkout in that state, delete `apps/web/.next` and `apps/dashboard/.next` once.
 
 To update the base image, inspect the index digest and replace it in `NODE_IMAGE` in both `Dockerfile` and `deploy/keycloak-theme/Dockerfile`.
 

@@ -53,6 +53,7 @@ Use [the dashboard example](../apps/dashboard/.env.example) for local app settin
 | `NEXT_PUBLIC_THEME_URL`     | Web        | Sets the preview link. Without it, the link appears only in development.               |
 | `AUTH_*`                    | Dashboard  | Configures the [selected provider](08-auth-providers.md).                              |
 | `SKIP_ENV_VALIDATION`       | Build      | Set to `1` to build without provider credentials. Supply the real settings at runtime. |
+| `BUILD_STANDALONE`          | Build      | Set to `1` to create the standalone server output. The Dockerfile sets it.             |
 | `E2E_PORT`                  | Playwright | Selects a port for a single app's test server.                                         |
 
 Check [turbo.json](../turbo.json) when adding an input that affects cached tasks. Keep secrets out of public variables.
