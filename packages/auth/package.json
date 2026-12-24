@@ -25,7 +25,7 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@workspace/typescript-config": "workspace:*",
-    "typescript": "^5",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.4"
   }
 }
