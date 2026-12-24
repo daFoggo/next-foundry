@@ -8,6 +8,7 @@ import { redirect as redirectExternal } from "next/navigation"
 import { isExpectedAuthError } from "@workspace/auth/errors"
 
 import { HOME_PATH, OAUTH_CALLBACK_PATH, SIGN_IN_PATH } from "@/config/routes"
+import { LOCALE_COOKIE } from "@/i18n/cookie-locale"
 import { getPathname, redirect } from "@/i18n/navigation"
 import type { ActionFailure } from "@/lib/action-result"
 import { getAuthProvider } from "@/lib/auth"
@@ -16,7 +17,6 @@ import { publicEnv } from "@/lib/env.public"
 import { PasswordSignInSchema } from "./schemas"
 
 /** The callback route has no `[locale]`: it reads this cookie to bring the user back in the same language. */
-const LOCALE_COOKIE = "NEXT_LOCALE"
 
 export async function signInWithPasswordAction(
   _previous: ActionFailure | undefined,
