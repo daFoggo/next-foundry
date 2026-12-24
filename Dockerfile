@@ -17,7 +17,7 @@ WORKDIR /app
 FROM base AS prune
 ARG APP
 # Keep in step with the turbo version in pnpm-lock.yaml.
-ARG TURBO_VERSION=2.11.14
+ARG TURBO_VERSION=2.11.16
 COPY . .
 RUN --mount=type=cache,target=/pnpm/store \
     test -n "$APP" && pnpm dlx turbo@${TURBO_VERSION} prune "$APP" --docker
